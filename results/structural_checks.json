@@ -1,0 +1,66 @@
+{
+  "linear_coefficients_checked": 310,
+  "quadratic_coefficients_checked": 1048,
+  "maximal_support_identities": 20,
+  "lifting_checks": [
+    {
+      "C": 1,
+      "N": 6,
+      "split": 2,
+      "R": "11760"
+    },
+    {
+      "C": 2,
+      "N": 6,
+      "split": 3,
+      "R": "109708452"
+    },
+    {
+      "C": 2,
+      "N": 7,
+      "split": 5,
+      "R": "402886624"
+    },
+    {
+      "C": 3,
+      "N": 7,
+      "split": 2,
+      "R": "212150256575040"
+    },
+    {
+      "C": 3,
+      "N": 8,
+      "split": 4,
+      "R": "3869040507925248"
+    },
+    {
+      "C": 3,
+      "N": 9,
+      "split": 7,
+      "R": "15807585297369600"
+    }
+  ],
+  "shape_counterexample": {
+    "capacity": 3,
+    "support": 6,
+    "split": 1,
+    "shape": [
+      4,
+      3,
+      1,
+      0,
+      0,
+      0
+    ],
+    "gap_monomial": [
+      4,
+      3,
+      1,
+      0,
+      0,
+      0
+    ],
+    "shape_coefficient": -6,
+    "full_coefficient": 234
+  }
+}

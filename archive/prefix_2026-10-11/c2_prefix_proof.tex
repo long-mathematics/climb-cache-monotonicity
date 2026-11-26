@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,fullpage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\begin{document}
+\title{Every prefix log-tilt increases the two-slot CLIMB hit probability}
+\author{Analytic proof for independent audit}
+\date{11 October 2026}
+\maketitle
+
+Let $p_1\ge\cdots\ge p_N>0$, $s=\sum_i p_i$, and
+$P_j=\sum_i p_i^j$. For CLIMB capacity two, an ordered pair $(i,j)$,
+$i\ne j$, has stationary weight $p_i^2p_j$. Write
+\[
+ Z=sP_2-P_3,\qquad
+ F=sP_3+P_2^2-2P_4,\qquad
+ G=sZ=s^2P_2-sP_3.
+\]
+The normalized hit probability is $H=F/G$. Define
+$\mathcal D_h=\sum_{i\le h}p_i\partial_{p_i}$.
+
+\begin{theorem}\label{thm:main}
+For every $N\ge3$ and every $1\le h<N$,
+\[
+ \mathcal D_hH\ge0.
+\]
+Equality holds precisely when all $p_i$ are equal. More strongly, for
+nonconstant ordered $p$, the individual logarithmic derivatives
+$p_i\partial_{p_i}H$ consist of a nonempty positive block, possibly
+a zero block, and a nonempty negative block, in that order.
+For $N=2$, $H=1$ and all derivatives vanish.
+\end{theorem}
+
+The proof has two parts. First the derivative of a largest item is
+positive because the direct request contribution controls the only
+negative conditional-rank contribution. A cubic identity then converts
+this largest-item statement into all the prefix inequalities.
+
+\section*{1. Largest-item derivative}
+
+Fix one largest coordinate $x$, and denote the remaining coordinates
+by $y_1,\ldots,y_{N-1}$, so that $0<y_j\le x$. Put
+\[
+ a=\sum_jy_j,\quad b=\sum_jy_j^2,\quad d=\sum_jy_j^3,
+ \quad e=\sum_jy_j^4,\quad c=ab-d.
+\]
+Then $c>0$ when $N\ge3$, and $Z=ax^2+bx+c$, $s=x+a$.
+Let $R$ be the unnormalized sum of the two cached popularities.
+The score for the log-tilt of $x$ is a random variable $L\in\{2,1,0\}$,
+according as $x$ occupies the quadratic slot, the linear slot, or is
+absent. The three unnormalized group weights and conditional rewards are
+\[
+ \begin{array}{c|ccc}
+ L&2&1&0\\ \hline
+ \text{weight}&ax^2&bx&c\\[2pt]
+ \E[R\mid L]&f_2=x+b/a&f_1=x+d/b&
+ f_0=(ad+b^2-2e)/c.
+ \end{array}
+\]
+We have $f_1\ge f_2$, since $ad\ge b^2$. Also $f_2\ge f_0$.
+To see the latter assertion, condition on $x$ being absent. The expected
+popularity in the quadratic slot is at most $x$. The expected popularity
+in the linear slot is
+\[
+ \frac{b^2-e}{c}\le\frac ba,
+\]
+because
+\[
+ ae-bd=\sum_{j<k}y_jy_k(y_j+y_k)(y_j-y_k)^2\ge0.
+\]
+Consequently the only possibly negative contribution in the three-group
+covariance is the pair $L=2,1$, and
+\begin{equation}\label{eq:covbound}
+ Z^2\Cov(R,L)\ge
+ (ax^2)(bx)(f_2-f_1)
+ =-x^3(ad-b^2)
+ =-x^3\sum_{j<k}y_jy_k(y_j-y_k)^2.
+\end{equation}
+
+Let $q_i$ denote cache inclusion probabilities. The exact hit/request
+split for the largest item's log-tilt is
+\begin{equation}\label{eq:split}
+ x\partial_xH
+ =\frac{x}{s^2}\sum_jy_j(q_x-q_j)+\frac1s\Cov(R,L).
+\end{equation}
+For capacity two, replacing one selected label gives the exact identity
+\[
+ q_x-q_j=\frac{x-y_j}{Z}
+            \sum_{k\ne j}y_k(x+y_j+y_k).
+\]
+Pairing $(j,k)$ with $(k,j)$ in the request term therefore gives
+\[
+ \frac{x}{s^2}\sum_jy_j(q_x-q_j)
+ =\frac{x}{s^2Z}\sum_{j<k}y_jy_k
+       (2x-y_j-y_k)(x+y_j+y_k).
+\]
+Together with \eqref{eq:covbound}, this yields
+\begin{equation}\label{eq:lower}
+ s^2Z^2 x\partial_xH\ge
+ x\sum_{j<k}y_jy_k
+ \left[Z(2x-y_j-y_k)(x+y_j+y_k)
+            -s x^2(y_j-y_k)^2\right].
+\end{equation}
+
+It remains to prove that each square bracket is nonnegative. For a fixed
+pair $y,z$, retain only the three coordinates $x,y,z$ and write
+\[
+ s_3=x+y+z,\qquad
+ Z_3=x^2(y+z)+x(y^2+z^2)+yz(y+z).
+\]
+The quantity $Z/s=P_2-P_3/s$ increases when an additional positive
+coordinate $u$ is included: if the old sum and third moment are $s_0,V_0$,
+the increment is
+\[
+ \frac{s_0u^2}{s_0+u}+\frac{uV_0}{s_0(s_0+u)}>0.
+\]
+Thus $Z/s\ge Z_3/s_3$. Since $2x-y-z\ge0$, the desired square bracket,
+divided by $s$, is at least
+\begin{align*}
+ &(2x-y-z)Z_3-x^2(y-z)^2\\
+ &\quad=(y+z)\left\{
+ x\bigl[(x^2-y^2)+(x^2-z^2)\bigr]
+       +yz\bigl[(x-y)+(x-z)\bigr]\right\}\\
+ &\quad\ge0.
+\end{align*}
+This is strictly positive if $y<x$ or $z<x$.
+For a nonconstant profile with $N\ge3$, at least one of the pairs in
+\eqref{eq:lower} contains such a coordinate, and all pair weights are
+positive. Therefore
+\begin{equation}\label{eq:largest}
+ x\partial_xH>0
+ \qquad\text{for every largest coordinate of a nonconstant profile.}
+\end{equation}
+
+\section*{2. A common cubic controls all derivative signs}
+
+Direct differentiation of $H=F/G$ gives
+\begin{equation}\label{eq:cubic}
+ G^2 p_i\partial_{p_i}H=p_i Q(p_i),
+ \qquad
+ Q(t)=A+Bt+3s(F+G)t^2-8Gt^3,
+\end{equation}
+where
+\[
+ A=(F+G)P_3-2FsP_2,\qquad B=4GP_2-2Fs^2.
+\]
+The constant term $A$ is strictly negative. Indeed, set
+$q=P_3/(sP_2)$. The identity
+\[
+ sP_2F-P_3G=s(P_2^3-2P_2P_4+P_3^2)
+\]
+has a strictly positive right side, since
+\[
+ P_2^3-2P_2P_4+P_3^2
+ =\sum_{i\ne j}p_i^4p_j^2
+   +2\sum_{i<j}p_i^3p_j^3
+   +6\sum_{i<j<k}p_i^2p_j^2p_k^2>0.
+\]
+Hence $q<H$. Since $H\le1$,
+\[
+ A=GsP_2\bigl[(1+H)q-2H\bigr]
+   <GsP_2H(H-1)\le0.
+\]
+
+The descending coefficient signs of $Q$ are
+$(-,+,\operatorname{sign}B,-)$, with the zero coefficient omitted if
+necessary. Descartes' rule of signs gives at most two positive roots,
+counting multiplicity. For a nonconstant profile, \eqref{eq:largest}
+gives $Q(p_1)>0$, whereas $Q(0)=A<0$ and $Q(t)\to-\infty$ as
+$t\to\infty$. Therefore $Q$ has exactly two distinct positive roots
+$r_-<p_1<r_+$, is negative below $r_-$, and is positive between the roots.
+Every actual coordinate is at most $p_1$, so \eqref{eq:cubic} gives
+the asserted single sign change in the ordered derivatives. Ties at
+$r_-$ give zero derivatives and cause no difficulty.
+
+Finally $H$ is homogeneous of degree zero, so
+$\sum_i p_i\partial_{p_i}H=0$. The positive block is nonempty by
+\eqref{eq:largest}, and thus the negative block is also nonempty.
+Every proper prefix sum is strictly positive: before the negative block
+this follows from the first positive term, and within the negative block
+it follows by subtracting a strictly negative suffix from the zero total.
+At the constant profile symmetry and homogeneity give every individual
+derivative zero. This proves Theorem~\ref{thm:main}.
+
+\paragraph{Scope.}
+The theorem is pointwise for all positive ordered profiles and all
+catalogue sizes, with the actual CLIMB exponents $(2,1)$. It does not
+assert a coefficientwise gap certificate or arbitrary unequal exponents.
+The cubic argument is specific to capacity two; no corresponding
+sign pattern or prefix theorem in higher capacity is asserted here.
+
+\end{document}

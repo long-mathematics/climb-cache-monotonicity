@@ -1,0 +1,9 @@
+{"N": 2, "C": 1, "inputs_checked": 1, "zero_start_inputs": 1}
+{"N": 3, "C": 1, "inputs_checked": 5, "zero_start_inputs": 5}
+{"N": 3, "C": 2, "inputs_checked": 50, "zero_start_inputs": 30}
+{"N": 4, "C": 1, "inputs_checked": 15, "zero_start_inputs": 15}
+{"N": 4, "C": 2, "inputs_checked": 406, "zero_start_inputs": 306}
+{"N": 4, "C": 3, "inputs_checked": 12900, "zero_start_inputs": 4896}
+{"N": 5, "C": 2, "inputs_checked": 1974, "zero_start_inputs": 1624}
+{"N": 5, "C": 3, "inputs_checked": 197050, "zero_start_inputs": 111446}
+{"total": 212401, "failures": 0}

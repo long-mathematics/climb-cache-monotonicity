@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,fullpage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\begin{document}
+\title{Prefix log-tilts: the hit/request split, radial implications, and two all-$N$ families}
+\author{Analytic derivations}
+\date{11 October 2026}
+\maketitle
+
+For positive cache exponents $b_1,\ldots,b_C$ and positive ordered
+popularities $p_1\ge\cdots\ge p_N$, write
+\[
+ w(\phi)=\prod_{r=1}^Cp_{\phi(r)}^{b_r},\quad
+ I_b=\sum_{\phi:[C]\hookrightarrow[N]}w(\phi),\quad
+ s=\sum_i p_i,
+ \qquad H=\frac{1}{s}\E\sum_{i\in\operatorname{im}\phi}p_i.
+\]
+Expectations use the normalized injection weights. Put
+$X_i=\mathbf1_{i\in\operatorname{im}\phi}$, $q_i=\E X_i$,
+$R=\sum_i p_iX_i$, and $\mathcal D_h=\sum_{i\le h}p_i\partial_{p_i}$.
+
+\section*{1. Exact split and radial implications}
+
+The score under a prefix log-tilt is
+$L_h=\sum_{r=1}^Cb_r\mathbf1_{\phi(r)\le h}$. Direct differentiation gives
+\begin{equation}\label{eq:split}
+ \boxed{\displaystyle
+ \mathcal D_hH=
+ \frac{1}{s^2}\sum_{i\le h<j}p_ip_j(q_i-q_j)
+       +\Cov(R/s,L_h).}
+\end{equation}
+The first term is nonnegative: replacing a selected label $i$ by an
+unselected $j$ pairs the weights with ratio $(p_i/p_j)^{b_r}$, so
+$q_i\ge q_j$ whenever $p_i\ge p_j$. It is strictly positive for every
+proper prefix when $1\le C<N$ and the ordered profile is nonconstant.
+The covariance in \eqref{eq:split} is not asserted to be nonnegative.
+
+Since $H$ is homogeneous of degree zero, any differentiable positive
+path with relative growth rates $v_i=\dot p_i/p_i$ satisfies Abel's identity
+\begin{equation}\label{eq:Abel}
+ \frac{d}{dt}H(p(t))
+ =\sum_{h=1}^{N-1}(v_h-v_{h+1})\mathcal D_hH.
+\end{equation}
+Thus all the prefix inequalities imply monotonicity along every path
+whose relative growth rates are ordered nonincreasingly.
+
+For affine radial concentration
+$r_i(t)=1/N+t(p_i-1/N)$, with $\sum_i p_i=1$, one has
+\[
+ v_i-v_j=\frac{(p_i-p_j)/N}{r_i(t)r_j(t)}\ge0\quad(i<j).
+\]
+For log-radial concentration $r_i(\beta)=p_i^\beta/\sum_jp_j^\beta$,
+\[
+ v_h-v_{h+1}=\log p_h-\log p_{h+1}\ge0.
+\]
+For common additive noise $r_i(t)=p_i+t$, the relative growth rates
+instead increase with the label, so the prefix inequalities imply
+$dH(r(t))/dt\le0$. These statements concern the hit probability itself,
+not the stronger additive core inequality for every top-item hit count.
+
+\section*{2. Equal cache exponents: a coefficient certificate}
+
+Assume $b_r=d>0$, and let $w_i=p_i^d$, $Z=e_C(w)$. The cache set has
+probability proportional to $\prod_{i\in S}w_i$, and $I_b=C!Z$.
+For distinct $i,j$ define
+\[
+ E_{ij}=e_{C-1}(w_{[N]\setminus\{i,j\}}),\qquad
+ Q_{ij}=E_{ij}^2-
+ e_{C-2}(w_{[N]\setminus\{i,j\}})
+ e_C(w_{[N]\setminus\{i,j\}}).
+\]
+The elementary weighted-subset identities are
+\[
+ q_i-q_j=\frac{(w_i-w_j)E_{ij}}{Z},\qquad
+ -\Cov(X_i,X_j)=\frac{w_iw_jQ_{ij}}{Z^2}.
+\]
+Since the cache cardinality is fixed,
+\[
+ \Cov\left(\sum_i p_iX_i,\sum_{i\le h}X_i\right)
+ =-\sum_{i\le h<j}(p_i-p_j)\Cov(X_i,X_j).
+\]
+Substituting into \eqref{eq:split} gives the exact certificate
+\begin{equation}\label{eq:equal}
+ \boxed{\displaystyle
+ (sZ)^2\mathcal D_hH
+ =Z\sum_{i\le h<j}p_ip_j(w_i-w_j)E_{ij}
+  +ds\sum_{i\le h<j}(p_i-p_j)w_iw_jQ_{ij}.}
+\end{equation}
+Every $Q_{ij}$ is coefficientwise nonnegative in the $w$ variables.
+For a monomial $w_A^2w_B$ with $A,B$ disjoint, $|B|=2r$,
+$|A|+r=C-1$, its coefficient is
+\[
+ \binom{2r}{r}-\binom{2r}{r-1}
+ =\frac{1}{r+1}\binom{2r}{r}.
+\]
+Consequently, if $d$ is a positive integer, the polynomial in
+\eqref{eq:equal} has nonnegative coefficients after
+$p_i=x_i+\cdots+x_N$: both $p_i-p_j$ and
+$p_i^d-p_j^d=(p_i-p_j)\sum_{a=0}^{d-1}p_i^{d-1-a}p_j^a$
+have positive gap expansions. For real $d>0$, the same identity proves
+pointwise positivity, strict for positive nonconstant profiles and
+$1\le C<N$, $0<h<N$.
+
+As a particularly short $C=1$ argument, write
+$H=P_{d+1}/(P_1P_d)$ and $u_t=\sum_{i\le h}p_i^t/P_t$.
+The ordered-profile condition makes $u_t$ nondecreasing in $t$, and
+\[
+ \mathcal D_h\log H
+ =(u_{d+1}-u_1)+d(u_{d+1}-u_d)\ge0.
+\]
+
+\section*{3. Two popularity levels: arbitrary positive exponents}
+
+Let $p_1=\cdots=p_h=u\ge v=p_{h+1}=\cdots=p_N>0$, put
+$B=\sum_r b_r$, $z=u/v$, and write
+\[
+ w=(z^{b_1},\ldots,z^{b_C},1^{N-C}),\qquad
+ Z=e_h(w),\quad c=\frac{h!(N-h)!}{(N-C)!},\quad
+ I_b=cv^B Z.
+\]
+Under the weighted $h$-subset law on positions, let $X_i$ indicate a
+position occupied by a high-popularity label, and put
+$K=\sum_{i\le C}X_i$, $T=\sum_{i\le C}b_iX_i$.
+Then
+\[
+ H=\frac{vC+(u-v)\E K}{s},\qquad s=hu+(N-h)v,
+\]
+and the prefix derivative at the popularity boundary is
+\begin{equation}\label{eq:twolevel}
+ \mathcal D_hH=u\partial_uH
+ =\frac{uv}{s^2}(N\E K-hC)
+       +\frac{u-v}{s}\Cov(K,T).
+\end{equation}
+For cache position $i\le C$ and free position $j>C$, let
+\[
+ E_{ij}=e_{h-1}(w_{[N]\setminus\{i,j\}}),\qquad
+ Q_{ij}=E_{ij}^2-
+ e_{h-2}(w_{[N]\setminus\{i,j\}})
+ e_h(w_{[N]\setminus\{i,j\}}).
+\]
+The same weighted-subset identities give
+\[
+ N\E K-hC=\frac1Z\sum_{i\le C<j}(z^{b_i}-1)E_{ij},\qquad
+ \Cov(K,T)=\frac1{Z^2}\sum_{i\le C<j}b_i z^{b_i}Q_{ij}.
+\]
+Both terms of \eqref{eq:twolevel} are nonnegative for real positive
+exponents, and the first is strictly positive when $u>v$ and $C<N$.
+The corresponding polynomial identity is
+\begin{equation}\label{eq:twolevelpoly}
+ \boxed{\displaystyle
+ (sI_b)^2\mathcal D_hH
+ =c^2v^{2B}\left[
+ uvZ\sum_{i\le C<j}(z^{b_i}-1)E_{ij}
+ +s(u-v)\sum_{i\le C<j}b_i z^{b_i}Q_{ij}\right].}
+\end{equation}
+For positive integer exponents, this has nonnegative coefficients after
+$u=v+x$. Indeed, a monomial $z^r$ of $ZE_{ij}$ has
+$0\le r\le2B-b_i$, so its first-bracket contribution contains
+\[
+ v^{2B}z^r(z^{b_i}-1)
+ =u^rv^{2B-r-b_i}(u^{b_i}-v^{b_i}).
+\]
+The second bracket uses nonnegative $z$ coefficients with exponents
+between $b_i$ and $2B-b_i$, hence homogenizes with nonnegative powers
+of $u,v$ as well.
+
+All other prefixes follow from symmetry within each popularity class
+and homogeneity:
+\[
+ \mathcal D_mH=
+ \begin{cases}
+ (m/h)\mathcal D_hH,&m\le h,\\[3pt]
+ ((N-m)/(N-h))\mathcal D_hH,&m\ge h.
+ \end{cases}
+\]
+Thus every proper prefix is strictly increasing at every nonconstant
+two-level profile when $1\le C<N$. The two-level coefficient conclusion
+is confined to a single nonconstant gap and does not establish the
+full mixed-gap conjecture.
+
+\end{document}

@@ -1,0 +1,9 @@
+PDF visual verification — 2026-11-26
+
+The final manuscript has 14 pages. Every page was rendered to PNG and visually inspected. The final wording changes were followed by re-rendering and inspection of affected pages 2, 10 and 11. Equations, tables, margins, references and page numbering are legible; no clipping or overlaps were observed. The final LaTeX log has no undefined references, overfull boxes, underfull boxes or warnings.
+
+Title: Floor paths, miss bounds, and finite-support certificates for CLIMB caches
+Author: Christopher D. Long
+Fixed manuscript date: November 26, 2026
+
+Visual QA is separate from mathematical validation. See AUDIT.md and the exact records under results/ for proof scope and verification.

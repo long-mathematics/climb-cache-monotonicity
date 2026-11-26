@@ -1,0 +1,606 @@
+{
+  "python": "3.13.18",
+  "python_flint": "0.9.0",
+  "records": [
+    {
+      "capacity": 1,
+      "support": 2,
+      "split": 1,
+      "terms": 2,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "d2c79b1618d031d63fdf4d111cc9a2701dc56116137e13fd15009a242ca08e0c",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 1,
+      "support": 3,
+      "split": 1,
+      "terms": 2,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "826d1fd04f215eac95984969350a65b952d981d21e1708157d113b83e2ee1372",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 1,
+      "support": 3,
+      "split": 2,
+      "terms": 2,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "9a44c0579daa0e2328c4fce681f45f77425d3b6f0a3ac62d64974a5d7f07c324",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 2,
+      "support": 3,
+      "split": 1,
+      "terms": 19,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "aaf520595c1099a43e4f5df0779d6437610767d9154fbd4337993b8e52fc2675",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 2,
+      "support": 3,
+      "split": 2,
+      "terms": 19,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "a493fbaf00d6826e9fa217a74e1398f8849d1bd99f43d6b708087f8775adc9a9",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 2,
+      "support": 4,
+      "split": 1,
+      "terms": 34,
+      "minimum_nonzero": 6,
+      "negative": 0,
+      "sha256": "ccc6174860c5f91456c0d9f8206ee53a6b36955813eacbaf27131adbb1154682",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 2,
+      "support": 4,
+      "split": 2,
+      "terms": 34,
+      "minimum_nonzero": 4,
+      "negative": 0,
+      "sha256": "3d2c68b6d7daf2998c171c4912cb3b05393fe069322555e5c8d8b0f471f9d3da",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 2,
+      "support": 4,
+      "split": 3,
+      "terms": 34,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "cc04b756aa34a0e866337ad4ff5249221720a20a1d00144bce5c392832255648",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 2,
+      "support": 5,
+      "split": 1,
+      "terms": 33,
+      "minimum_nonzero": 6,
+      "negative": 0,
+      "sha256": "40a331023b5585ae7293375ae8923fb453df8b871b948320e5d85de9579e1a67",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 2,
+      "support": 5,
+      "split": 2,
+      "terms": 33,
+      "minimum_nonzero": 6,
+      "negative": 0,
+      "sha256": "bb44652a4a662731d7723e975c1c68d9d539f9c8e3234e698c61a7a0b959cc98",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 2,
+      "support": 5,
+      "split": 3,
+      "terms": 33,
+      "minimum_nonzero": 4,
+      "negative": 0,
+      "sha256": "7096bcd0714ce9a9a9493131eb9074ead0ed33c332de41abd7ba07d5d8d1d62b",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 2,
+      "support": 5,
+      "split": 4,
+      "terms": 33,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "a4be0b8abc01f7e20d2096e800de06f2c0c3bb25e8fa15500208b032f438dc3c",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 4,
+      "split": 1,
+      "terms": 258,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "463632dbe6f41bf5c71d568a437d1f6b587952efef0849f9eb3622b5a28806d8",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 4,
+      "split": 2,
+      "terms": 258,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "21f3dc74358906e85806e8088324a73fbb36298cde53a08f44ee63d179d8f13a",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 4,
+      "split": 3,
+      "terms": 258,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "62b4c6e18b4b0e26851c02fe2ad7a6d5e343c8d643ce83b85e3a609371f28ec2",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 5,
+      "split": 1,
+      "terms": 699,
+      "minimum_nonzero": 6,
+      "negative": 0,
+      "sha256": "7aecc49c001acb923a1b1c566b1c5b3c65668e3ff79f867d620abda0a47f9ab1",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 5,
+      "split": 2,
+      "terms": 699,
+      "minimum_nonzero": 6,
+      "negative": 0,
+      "sha256": "1f7c314b9799f4bfe6f6fe4f39c5d6e5d80be63264dbbfd2fb4281eb2506687a",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 5,
+      "split": 3,
+      "terms": 699,
+      "minimum_nonzero": 4,
+      "negative": 0,
+      "sha256": "b2880f506829c487ccb11c909da560024b8c95490ad605e0fc3a2def3042b5c5",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 5,
+      "split": 4,
+      "terms": 699,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "315c00a29fd944f58508ea35320eba6a9200a8b8169fd505d4d4742a5411deec",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 6,
+      "split": 1,
+      "terms": 1273,
+      "minimum_nonzero": 12,
+      "negative": 0,
+      "sha256": "6d6c365d8e7510b7ee660ef070541d2ba4f09a9cb3baa06fcbff1f40d46ce51d",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 6,
+      "split": 2,
+      "terms": 1273,
+      "minimum_nonzero": 12,
+      "negative": 0,
+      "sha256": "27472968c308cec3ccac5f88e440e303635e7fd37547b0f8b427c9af534fd368",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 6,
+      "split": 3,
+      "terms": 1273,
+      "minimum_nonzero": 12,
+      "negative": 0,
+      "sha256": "ed0c6c5e527f293a185f7989bd98f7f4d37dae7114b5512815cbdb2e4b90929f",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 6,
+      "split": 4,
+      "terms": 1273,
+      "minimum_nonzero": 8,
+      "negative": 0,
+      "sha256": "6f3f0ab695f7b8b1bbb3ca5fcd2007c3fb9b64f6d28a7a535b11f53919ed3a89",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 6,
+      "split": 5,
+      "terms": 1273,
+      "minimum_nonzero": 4,
+      "negative": 0,
+      "sha256": "e1eaa0bec72334d86f4f3de753b79dce0bb5665dcef29d6df9629f53140dc27a",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 7,
+      "split": 1,
+      "terms": 1589,
+      "minimum_nonzero": 12,
+      "negative": 0,
+      "sha256": "8a4fa2d8965f3d49f0f399a8e88900f204b8419177d4ef823024ccb3b5932a48",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 7,
+      "split": 2,
+      "terms": 1589,
+      "minimum_nonzero": 12,
+      "negative": 0,
+      "sha256": "9bc17d36adb947da796e3584350890d833e1b5fe00b4efb4e711adbed139722f",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 7,
+      "split": 3,
+      "terms": 1589,
+      "minimum_nonzero": 12,
+      "negative": 0,
+      "sha256": "b675d1107443c77a92748617eb5fbed4d7181dc35c0de0d5d7854da10485df6f",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 7,
+      "split": 4,
+      "terms": 1589,
+      "minimum_nonzero": 12,
+      "negative": 0,
+      "sha256": "ebb8a9c0f50be48e0259d1d8a0ffe799b2a8ed482389d1d18e90edc3ff396283",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 7,
+      "split": 5,
+      "terms": 1589,
+      "minimum_nonzero": 8,
+      "negative": 0,
+      "sha256": "482b38790da060ff40cc2108854172f6150cb513594a058c829975335dd6dc89",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 3,
+      "support": 7,
+      "split": 6,
+      "terms": 1589,
+      "minimum_nonzero": 4,
+      "negative": 0,
+      "sha256": "43c6ef6a3840db72612be43d94c32b3c7f5a287ead4f9ae46b3be70c6dc4c2ab",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 4,
+      "support": 5,
+      "split": 1,
+      "terms": 5219,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "493d5969215b086d83c60841955a6d090dc60022868ff27dd912d92ef9e7280a",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 4,
+      "support": 5,
+      "split": 2,
+      "terms": 5219,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "d515b65d1cf2ce3109e3194dbd10c004a460c2e1937826da47f59ddc66a51039",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 4,
+      "support": 5,
+      "split": 3,
+      "terms": 5219,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "075db53fe9ccf33178271f0600e421377a4de285437f97dc8371e0383919dbba",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 4,
+      "support": 5,
+      "split": 4,
+      "terms": 5219,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "7ca18510605387411b2c3b2a8657f764e773f16bf0a314a3e02877f1d41283cc",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 4,
+      "support": 6,
+      "split": 1,
+      "terms": 19421,
+      "minimum_nonzero": 6,
+      "negative": 0,
+      "sha256": "ee0c8d998c4ca8c5ab9c2512d3ee7d0451ae7cf29f2fea8f8f52802608f31e71",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 4,
+      "support": 6,
+      "split": 2,
+      "terms": 19421,
+      "minimum_nonzero": 6,
+      "negative": 0,
+      "sha256": "076b0736358ef86a860d6d8dcb25a58fd8511501d23f2957b8651adc19e339b3",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 4,
+      "support": 6,
+      "split": 3,
+      "terms": 19421,
+      "minimum_nonzero": 6,
+      "negative": 0,
+      "sha256": "10a322fc6d69dd5fcc3b829002f3e1746e750ba6989c365119dfecbe10d5e955",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 4,
+      "support": 6,
+      "split": 4,
+      "terms": 19421,
+      "minimum_nonzero": 4,
+      "negative": 0,
+      "sha256": "895370a1c2365ae148f4f10d65075d64e8e9941dd8fe069892ddc7786e15a6c8",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 4,
+      "support": 6,
+      "split": 5,
+      "terms": 19421,
+      "minimum_nonzero": 2,
+      "negative": 0,
+      "sha256": "d67e5bea3efa28a8accd7e326665bcc4e7a0496baa58664f63980b9d04fc9142",
+      "independent_product_check": true
+    },
+    {
+      "capacity": 4,
+      "support": 7,
+      "split": 1,
+      "terms": 53195,
+      "minimum_nonzero": 12,
+      "negative": 0,
+      "sha256": "7c881c1832014b39529916508ce878a6ea55e55ec580c5db2b10414950538dbf",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 7,
+      "split": 2,
+      "terms": 53195,
+      "minimum_nonzero": 12,
+      "negative": 0,
+      "sha256": "3ba7ea273d6e2eb2bb3343fdd63fc2110ae95c4b66d7d4050c94403a86bafc90",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 7,
+      "split": 3,
+      "terms": 53195,
+      "minimum_nonzero": 12,
+      "negative": 0,
+      "sha256": "24ec885900bc438a8eeb728aa8c7ccf5fe9cd7d055989cd85875bffee6d0339d",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 7,
+      "split": 4,
+      "terms": 53195,
+      "minimum_nonzero": 12,
+      "negative": 0,
+      "sha256": "8c18c5f8e9ef69b0c9f5fafa06acce8b51bfbb2696f4e842d53ed3c837328617",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 7,
+      "split": 5,
+      "terms": 53195,
+      "minimum_nonzero": 8,
+      "negative": 0,
+      "sha256": "766cf9febe7844f22de0d48d1baf15642fec171723b719e5bc7ce8b1c2f6a3d7",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 7,
+      "split": 6,
+      "terms": 53195,
+      "minimum_nonzero": 4,
+      "negative": 0,
+      "sha256": "f79cec7a83ac1da6b349d815fe9160c4d3046cbf8dcdaa06cb6cf3d1f603454d",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "split": 1,
+      "terms": 113945,
+      "minimum_nonzero": 24,
+      "negative": 0,
+      "sha256": "b7a002094ac26cbc8d654b38d485ccca4abcfce48537441d90a9ea0cb2e201fa",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "split": 2,
+      "terms": 113945,
+      "minimum_nonzero": 24,
+      "negative": 0,
+      "sha256": "ffedf9cb6da7f1d6fb1e3c8f7ad2b1c4672f247cc3d9e26f28d2dcc26d5d4792",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "split": 3,
+      "terms": 113945,
+      "minimum_nonzero": 24,
+      "negative": 0,
+      "sha256": "7929ab8d8c83ddf75276b2548f87ea3d047c8dcd91e5af639e8e88116a9ac60e",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "split": 4,
+      "terms": 113945,
+      "minimum_nonzero": 24,
+      "negative": 0,
+      "sha256": "adb9ae7bb5237598b338112c1b69b77e8da77756260cbc6baa07f3551c8d3286",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "split": 5,
+      "terms": 113945,
+      "minimum_nonzero": 24,
+      "negative": 0,
+      "sha256": "7e105720e2a98f96c8eef25ccd05194a8ad046b14d79f5e0ba757bc5022af752",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "split": 6,
+      "terms": 113945,
+      "minimum_nonzero": 16,
+      "negative": 0,
+      "sha256": "7cea34e282b62c1e36338b8ec98553a19020f22b58639853c51c235f491342b5",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "split": 7,
+      "terms": 113945,
+      "minimum_nonzero": 8,
+      "negative": 0,
+      "sha256": "6b6e78b6afce828714d3f1cceda215e3c7eb32512e4b859ed0b8281a5dbd46f7",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 9,
+      "split": 1,
+      "terms": 182154,
+      "minimum_nonzero": 24,
+      "negative": 0,
+      "sha256": "56948311bd11eadac5bf030f6bd821810cc70085ec0ba34c36c40011193d543c",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 9,
+      "split": 2,
+      "terms": 182154,
+      "minimum_nonzero": 24,
+      "negative": 0,
+      "sha256": "d96ab77a4e3f84748bbbce14bd8c8d2aea5b4527abf79df0a4e0765977d50a92",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 9,
+      "split": 3,
+      "terms": 182154,
+      "minimum_nonzero": 24,
+      "negative": 0,
+      "sha256": "73565129d56cdfa8291fdaae967c7e1974d81d8215391c04ea278cbe8b7e6998",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 9,
+      "split": 4,
+      "terms": 182154,
+      "minimum_nonzero": 24,
+      "negative": 0,
+      "sha256": "ccfb14698ace6c20225659d34832ebcb617f30373ea36cf11d791a3a3b4b043f",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 9,
+      "split": 5,
+      "terms": 182154,
+      "minimum_nonzero": 24,
+      "negative": 0,
+      "sha256": "170b22e7253f1d6248627b88e47ad549dfb986f4024ec834d31a5dcce9608f1b",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 9,
+      "split": 6,
+      "terms": 182154,
+      "minimum_nonzero": 24,
+      "negative": 0,
+      "sha256": "ce01e5fe54e476b1030cde76fd99d7e5eee54840a7befa32ee88629218d9c67d",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 9,
+      "split": 7,
+      "terms": 182154,
+      "minimum_nonzero": 16,
+      "negative": 0,
+      "sha256": "507474d54fa490dcdf0e7dd16b335821c038c6b8e8c4f3f53eb79d3639f0dea0",
+      "independent_product_check": false
+    },
+    {
+      "capacity": 4,
+      "support": 9,
+      "split": 8,
+      "terms": 182154,
+      "minimum_nonzero": 8,
+      "negative": 0,
+      "sha256": "81af0a2711317652f00e3595bd56c91b6764e11dedb0e73d5252ecf23c2fa678",
+      "independent_product_check": false
+    }
+  ]
+}

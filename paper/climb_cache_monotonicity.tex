@@ -1,0 +1,895 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
+pdfauthor={Christopher D. Long},pdftitle={Floor paths, miss bounds, and finite-support certificates for CLIMB caches}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf1}\newcommand{\calL}{\mathcal L}
+\newcommand{\FS}{\operatorname{FS}}
+\title{Floor paths, miss bounds, and finite-support\\certificates for CLIMB caches}
+\author{Christopher D. Long}
+\date{November 26, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For weighted injective cache placements with arbitrary positive real row
+exponents and request exponent, raising a common lower floor decreases the
+hit probability. The decrease is strict off the uniform vector for a nonempty,
+nonfull cache. For standard CLIMB, an extension of Coester's word injection
+to repeated zero lengths gives the sharp factor-two comparison with the
+optimal static cache, and a bound $1+1/\beta$ when the cache law is tempered
+by $\beta\ge1$ while request weights remain fixed. We express every CLIMB
+log-gap derivative as a sum of primitive kernels on $C+1$ through $2C+1$
+labels. Exact integer certificates for 60 kernels prove strict log-gap,
+radial and log-radial monotonicity at capacities $C\le4$ for every catalogue
+size. An explicit decomposition proves maximal-support positivity at every
+capacity; the first two gap-degree layers are also positive for every support.
+The remaining all-capacity log-gap conjecture is open.
+\end{abstract}
+
+\section{Scope and relation to existing work}
+Under independent requests, CLIMB inserts a missed item at the last cache
+position and promotes a hit by one position, leaving a first-position hit
+unchanged. Its product-form stationary law and the failure of general
+majorization monotonicity are established in earlier caching work
+\cite{VanichpunMakowski}. This paper studies a weaker order obtained by
+increasing sorted log-popularity gaps, together with a monotone equalization
+path valid for all capacities. No mixing-time assertion is made.
+
+The word injection used in Section~\ref{sec:miss} is explicitly based on
+Coester's Algorithm~1 \cite{Coester}. The additional step treats repeated
+zero word lengths (uncached items); the finite-cache miss comparison follows
+from it. We do not claim the original injection or its full-list per-item
+bound as new. All computational statements below have fresh exact-arithmetic
+records supplied with the manuscript. The package distinguishes recovered
+drafts from newly assembled source and records the limits of this audit.
+
+\section{Product-form placements and lower-floor paths}
+Let $W$ contain $N$ items with strengths $p_i>0$, and let $S$ be a set of
+$C\le N$ \emph{labelled} rows with exponents $b_r>0$. Equal exponents do not
+identify their rows. Define
+\[
+ I_W(S)=\sum_{\varphi:S\hookrightarrow W}\prod_{r\in S}p_{\varphi(r)}^{b_r},
+ \qquad
+ \pi_{W,S}(\varphi)=I_W(S)^{-1}\prod_{r\in S}p_{\varphi(r)}^{b_r}.
+\]
+The empty placement has weight one. Write $X=\varphi(S)$ and $u_i=\Prb(i\in X)$.
+A request exponent $\rho>0$ gives request probabilities
+$p_i^\rho/P_\rho$, where $P_\rho=\sum_i p_i^\rho$. Then
+\[
+ Y_\rho(W,S)=\sum_i p_i^\rho(1-u_i)
+ =\frac{I_W(S\cup\{\rho\})}{I_W(S)},\qquad
+ H=1-\frac{Y_\rho}{P_\rho}.
+\]
+The additional request row is labelled. If $C=N$, its partition function
+is zero and $H=1$. CLIMB has $b_r=r$ for $1\le r\le C$ and $\rho=1$.
+The function $H$ is unchanged by multiplying every strength by the same
+positive number. This Gibbs model for general exponents need not be attached
+to a specific implementation of a caching algorithm.
+
+\begin{theorem}[Tied lower block]\label{thm:floor}
+Partition $W=A\sqcup D$, where $|D|=n\ge1$. Items in $D$ have weight one;
+item $i\in A$ has weight $s\alpha_i$. On
+$J=\{s>0:s\alpha_i\ge1\text{ for all }i\in A\}$, $H(s)$ is nondecreasing.
+If $0<C<N$ and the weights are nonuniform, then $H'(s)>0$.
+\end{theorem}
+\begin{corollary}[Coalescing floor paths]\label{cor:floor}
+For $p^{\vee c}=(\max(p_i,c))_i$, the function $c\mapsto H(p^{\vee c})$
+is nonincreasing on $[\min p,\max p]$. For $0<C<N$ and nonuniform $p$,
+it is strictly decreasing on that interval. Uniform weights uniquely minimize
+$H$, with value $C/N$, up to common scaling.
+\end{corollary}
+Different floor paths can merge, so these paths are not a foliation by
+disjoint smooth leaves.
+\section{Proof of Theorem \ref{thm:floor}}
+
+\begin{lemma}[order]\label{lem:order}
+If $p_i\ge p_l$ then $u_i\ge u_l$.
+\end{lemma}
+\begin{proof}
+Composition with the transposition $(i\,l)$ is a bijection between placements with $i\in X$,
+$l\notin X$ and placements with $l\in X$, $i\notin X$. If $i$ sits in row $r$ the weight ratio is
+$(p_i/p_l)^{b_r}\ge1$. Hence $\pi(i\in X,l\notin X)\ge\pi(l\in X,i\notin X)$.
+\end{proof}
+
+\begin{lemma}[recursion]\label{lem:rec}
+If $|W\setminus i|\ge|S|$ then
+\[
+ \frac{u_i}{1-u_i}=\sum_{r\in S}\frac{p_i^{\,b_r}}{Y_{b_r}(W\setminus i,\;S\setminus r)} .
+\]
+\end{lemma}
+\begin{proof}
+Splitting on the row occupied by $i$ gives
+$I_W(S)=I_{W\setminus i}(S)+\sum_r p_i^{b_r}I_{W\setminus i}(S\setminus r)$, and
+$1-u_i=I_{W\setminus i}(S)/I_W(S)$. Divide and use
+$Y_{b_r}(V,S\setminus r)=I_V(S)/I_V(S\setminus r)$.
+\end{proof}
+
+\begin{lemma}[top items gain]\label{lem:U}
+In the setting of Theorem \ref{thm:floor}, for every $S$ and every $i\in A$ the
+inclusion probability $u_i(s)$ is nondecreasing on $J$.
+\end{lemma}
+\begin{proof}
+Induction on $|S|$; the case $S=\emptyset$ is trivial. Fix $i\in A$ and put $V=W\setminus i$,
+$A'=A\setminus i$. If $|V|<|S|$ then $u_i\equiv1$. Otherwise, by Lemma \ref{lem:rec},
+\[
+ \frac{u_i}{1-u_i}=\sum_{r\in S}\frac{\alpha_i^{\,b_r}}{\Phi_r(s)},\qquad
+ \Phi_r(s)=s^{-b_r}\,Y_{b_r}(V,S\setminus r).
+\]
+Fix $r$, write $\rho=b_r$, $S'=S\setminus r$, and let $u'_j$ be the inclusion probabilities of the
+system $(V,S')$. By symmetry the items of $D$ share one value $u'_D$, and
+$\sum_{j\in A'}u'_j+n\,u'_D=|S'|$. Hence
+\[
+ \Phi_r(s)=\sum_{j\in A'}\alpha_j^{\rho}\,(1-u'_j)+s^{-\rho}\,n\,(1-u'_D)
+ =\sum_{j\in A'}\alpha_j^\rho+s^{-\rho}(n-|S'|)-\sum_{j\in A'}\bigl(\alpha_j^\rho-s^{-\rho}\bigr)u'_j(s),
+\]
+and, differentiating and regrouping,
+\[
+ \Phi_r'(s)=-\rho\,s^{-\rho-1}\,n\,(1-u'_D)\;-\;\sum_{j\in A'}\bigl(\alpha_j^\rho-s^{-\rho}\bigr)\,\frac{d u'_j}{ds}\ \le\ 0 .
+\]
+Indeed $du'_j/ds\ge0$ by the induction hypothesis applied to $(V,S')$, and
+$\alpha_j^\rho\ge s^{-\rho}$ because $s\alpha_j\ge1$. Since $\Phi_r>0$, every summand
+$\alpha_i^{b_r}/\Phi_r(s)$ is nondecreasing, so the odds of $i$, and hence $u_i$, are nondecreasing.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:floor}]
+With $A_\rho=\sum_{A}\alpha_i^\rho$ and $n\,u_D=|S|-\sum_A u_i$,
+\[
+ H(s)=\frac{\mathcal N(s)}{\mathcal D(s)},\qquad
+ \mathcal N=|S|+\sum_{i\in A}\bigl((s\alpha_i)^\rho-1\bigr)u_i(s),\qquad \mathcal D=n+s^\rho A_\rho .
+\]
+By Lemma \ref{lem:U} and $(s\alpha_i)^\rho\ge1$ we have
+$\mathcal N'\ge\rho s^{\rho-1}\sum_A\alpha_i^\rho u_i$, so
+\[
+ \mathcal N'\mathcal D-\mathcal N\mathcal D'\ \ge\ \rho s^{\rho-1}\Bigl[n\sum_A\alpha_i^\rho u_i-A_\rho\,n\,u_D\Bigr]
+ =\rho s^{\rho-1}\,n\sum_{i\in A}\alpha_i^\rho\,(u_i-u_D)\ \ge 0
+\]
+by Lemma \ref{lem:order}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:floor}]
+Between consecutive distinct values of $p$ the set $D=\{i:p_i\le c\}$ is constant, and by
+homogeneity $H(p^{\vee c})$ is the quantity $H(s)$ of Theorem \ref{thm:floor} with $s=1/c\in J$.
+$H$ is continuous in $c$, and $p^{\vee \max p}$ is uniform, where $H=|S|/N$.
+\end{proof}
+
+
+\begin{proof}[Strictness in Theorem~\ref{thm:floor} and Corollary~\ref{cor:floor}]
+When $0<C<N$, a placement containing item $i$ but not $l$ exists and has
+positive weight. The transposition argument in Lemma~\ref{lem:order}
+therefore gives $u_i>u_l$ if $p_i>p_l$. At a nonuniform tied-floor point
+some $i\in A$ has $s\alpha_i>1$, so the final lower bound in the proof of
+Theorem~\ref{thm:floor} is strictly positive. Between consecutive distinct
+values of $p$, differentiation of $s=1/c$ gives a strictly negative floor
+derivative. Continuity joins these finitely many intervals. The uniform
+endpoint has hit probability $C/N$.
+\end{proof}
+\begin{remark}
+Uniform minimality alone also follows immediately from the inclusion-order
+lemma and the rearrangement inequality. The pathwise comparison is the
+stronger assertion here. Empty and full caches have constant hit probability
+zero and one, respectively.
+\end{remark}
+
+\section{A sharp comparison with the static cache}\label{sec:miss}
+The following section adapts Coester's word map \cite{Coester}; all changes
+needed for repeated zeros are stated, and its inverse is given explicitly.
+\subsection{The truncated staircase law}
+Fix $1\le C<N$ and positive strengths $p_1\ge\cdots\ge p_N$; normalization
+is unnecessary until interpreting costs as probabilities. Write
+\[
+ \calL_{N,C}:=\left\{\lambda\in\{0,1,\ldots,C\}^N:
+ \begin{array}{l}\text{each of $1,\ldots,C$ occurs once;}\\
+ \text{$0$ occurs $N-C$ times}\end{array}\right\},
+\]
+\[
+ Z_C(p)=\sum_{\lambda\in\calL_{N,C}}\prod_{a=1}^N p_a^{\lambda_a}.
+\]
+The finite CLIMB stationary distribution assigns probability
+$Z_C^{-1}\prod_a p_a^{\lambda_a}$ to $\lambda$.
+For completeness, detailed balance verifies this law directly. A request
+to an item at level $r<C$ exchanges it with the item at level $r+1$;
+a request to an uncached item exchanges levels zero and one with the unique
+bottom item. In either case, if item $i$ is promoted and $j$ demoted, the
+stationary weight ratio is $p_i/p_j$, while the forward and reverse request
+probabilities have the same ratio. Positive requests make the finite chain
+irreducible, so the displayed reversible law is its stationary distribution.
+
+An item is cached exactly when $\lambda_a>0$; larger $\lambda_a$ means a
+position nearer the front. In particular, uncached items have a common
+level $0$, with no imposed order among them.
+
+\begin{theorem}[Per-item bound with strict level inversions]\label{thm:strict}
+For every $j$,
+\[
+ s_j^+:=\sum_{i<j}(p_i-p_j)\Prb(\lambda_j>\lambda_i)\le p_j.
+\]
+More strongly, after $p_i=\sum_{h=i}^N x_h$, every coefficient of
+\[
+ p_jZ_C(p)-
+ \sum_{\lambda\in\calL_{N,C}}
+ \biggl[\sum_{i<j}(p_i-p_j)\one_{\lambda_i<\lambda_j}\biggr]
+ \prod_{a=1}^N p_a^{\lambda_a}
+\]
+is nonnegative.
+\end{theorem}
+
+\subsection{Coefficient sets and the extended injection}
+Let $D=C(C+1)/2$ and fix a multi-index $d$ of total degree $D+1$.
+Let $\Sigma_a=\{a,a+1,\ldots,N\}$.
+A word tuple $w=(w_1,\ldots,w_N)$ is admissible if $w_a\in\Sigma_a^*$ and
+$(|w_1|,\ldots,|w_N|)\in\calL_{N,C}$.
+Its letter counts record the monomial obtained by expanding
+$\prod_a(\sum_{h=a}^N x_h)^{|w_a|}$.
+
+The positive coefficient counts admissible tuples $w$ with letter-count
+vector $d-e_h$ for some $h\ge j$. Denote this set by $B$.
+The negative coefficient counts pairs $(w,i)$ where $i<j$,
+$|w_i|<|w_j|$, and the letter-count vector is $d-e_k$ for some
+$i\le k<j$. Denote this set by $A$.
+For any given tuple and $d$, the deficit letter is unique, so neither
+set requires an additional marked deficit letter.
+We construct an injection $A\hookrightarrow B$.
+
+\subsection*{Forward map}
+For an input $(w,i)$, recover its deficit $k\in[i,j-1]$, and set
+\[
+ L=|w_i|,\qquad U=|w_j|,\qquad m=U-L\ge1.
+\]
+Set $i_1=i$. For $t=2,\ldots,m$, let $i_t$ be the unique index with
+$|w_{i_t}|=L+t-1$. Such an index exists and is unique because every
+positive length $1,\ldots,C$ occurs once. Thus the active indices are
+\[
+ \{j,i_1,\ldots,i_m\}.
+\]
+If $L=0$, all zero words other than the marked word $w_i$ remain untouched.
+This is the sole change to Coester's forward-map setup.
+
+Split
+\[
+ w_j=\widetilde w_j b_1\cdots b_m,
+ \qquad |\widetilde w_j|=L,
+ \qquad b_t\ge j.
+\]
+Initialize a buffer $v$ to the one-letter word $k$, and process
+$t=m,m-1,\ldots,1$ as follows.
+\begin{enumerate}
+\item If $i_t>j$, leave $w_{i_t}$ unchanged and prepend $b_t$ to $v$.
+\item If $k<i_t<j$, write $w_{i_t}=u a_t$, set
+      $\widetilde w_{i_t}=u b_t$, and prepend $a_t$ to $v$.
+\item If $i_t\le k$, set $\widetilde w_{i_t}=w_{i_t}v$ and reset
+      $v$ to the one-letter word $b_t$.
+\end{enumerate}
+All other words remain unchanged.
+The exchange word in the second case is nonempty: $i_1=i\le k$, so an
+exchange step has $t\ge2$ and original length $L+t-1\ge1$.
+
+Every alphabet constraint is preserved. Exchange words receive letters
+$b_t\ge j>i_t$. Receiver words have indices at most $k$, and all letters
+that can enter the buffer are at least $k$.
+
+The receiver words cyclically take the original lengths of the next
+larger receiver words, with the largest taking $U$, while $w_j$ takes
+length $L$. Nonreceivers keep their lengths. Therefore the multiset of
+lengths is preserved, including its repeated zero lengths.
+
+Since $i_1=i\le k$, the last step is a receiver step and leaves
+$v=b_1$. All other removed letters are reinserted, while the original
+deficit letter $k$ is inserted once. The output consequently has
+letter-count vector $d-e_{b_1}$ with $b_1\ge j$, and belongs to $B$.
+
+\subsection*{Inverse and the repeated-zero issue}
+The following gives a unique preimage for every output in the image.
+First recover $b_1$ as the deficit letter of the output and set
+$L=|\widetilde w_j|$.
+Let $U$ be the smallest output length strictly larger than $L$ whose
+word ends in a letter less than $j$; let $k$ be that last letter.
+The first forward receiver step creates exactly such a word of length
+$U$, ending in $k$. Every output word of a length strictly between $L$
+and $U$ ends in a letter at least $j$. Since all these lengths are
+positive and unique, this recovers $U$ and $k$ unambiguously.
+
+Recover the active index set by the formula
+\[
+ \boxed{\quad
+ J=\{j\}\cup\{a:L<|\widetilde w_a|\le U\}.
+ \quad}
+\]
+When $L=0$, this formula excludes precisely the untouched zero words.
+When $L>0$, it is equivalent to Coester's original active-set definition,
+because $j$ is the unique output word of length $L$.
+
+The receiver indices are $J\cap\{1,\ldots,k\}$. Write them as
+$r_1,\ldots,r_s$ in order of increasing output length.
+Recover the marked input index as $i=r_1$ and the original lengths by
+\[
+ \ell_{\rm old}(r_1)=L,
+ \qquad \ell_{\rm old}(r_{q+1})=|\widetilde w_{r_q}| (q<s),
+ \qquad \ell_{\rm old}(j)=U.
+\]
+Nonreceiver active indices keep their output lengths.
+These rules recover the unique indices $i_t$ of original lengths
+$L+t-1$.
+
+Initialize a reverse buffer to $b_1$ and process $t=1,\ldots,m$.
+For a receiver, the current buffer is the one-letter word $b_t$;
+split its output word at the recovered original length, retain the
+prefix as the original word, and set the buffer to the removed suffix.
+For a tail step, take $b_t$ from the first buffer letter, remove it,
+and keep the word unchanged.
+For an exchange, take $b_t$ from the output word's final letter,
+replace that letter by the first buffer letter $a_t$, and remove
+$a_t$ from the buffer.
+Finally restore $w_j=\widetilde w_jb_1\cdots b_m$ and leave all indices
+outside $J$ unchanged. Each operation reverses its corresponding
+forward step. Thus the preimage is unique.
+
+This proves $|A|\le|B|$ for each coefficient and establishes
+Theorem~\ref{thm:strict}.
+
+\subsection{The miss-ratio bound}
+Let $A=\{1,\ldots,C\}$ be the optimal static cache, and let
+$T=\sum_{j>C}p_j$. Write $M=\E\sum_{i:\lambda_i=0}p_i$ for the
+unnormalized CLIMB miss rate; actual miss probabilities divide $M$
+and $T$ by the common total strength $\sum_i p_i$.
+
+\begin{corollary}[Sharp miss-ratio bound]\label{cor:two}
+For all $N>C\ge1$ and all positive request probabilities,
+\[
+ \boxed{\qquad M\le 2T,\qquad
+ \frac{\textnormal{CLIMB miss probability}}
+      {\textnormal{optimal static miss probability}}\le2.\qquad}
+\]
+For every fixed $N>C\ge1$, the supremum of this ratio is $2$.
+Moreover, if $G=Z_CM$ is the miss numerator, the polynomial
+$2TZ_C-G$ has nonnegative coefficients in ordered gap variables.
+\end{corollary}
+
+\begin{proof}
+In any cache state, the set $A\setminus\mathrm{cache}$ of omitted
+top-$C$ items and the set $\mathrm{cache}\setminus A$ of cached tail
+items have the same cardinality. Match them by any bijection.
+For every matched pair $(i,j)$, $i\le C<j$ and
+$\lambda_i=0<\lambda_j$, so $p_i-p_j\ge0$.
+Consequently, statewise,
+\begin{align*}
+ \sum_{i\in A\setminus\mathrm{cache}}p_i
+ -\sum_{j\in\mathrm{cache}\setminus A}p_j
+ &=\sum_{(i,j)\,\mathrm{matched}}(p_i-p_j)\\
+ &\le \sum_{j>C}\sum_{i<j}
+       (p_i-p_j)\one_{\lambda_i<\lambda_j}.
+\end{align*}
+Taking expectations and using Theorem~\ref{thm:strict} gives
+\[
+ M-T\le\sum_{j>C}s_j^+\le\sum_{j>C}p_j=T.
+\]
+For the coefficient assertion, fix any matching rule depending only
+on the cache state and labels. Subtracting the matched pairs from
+the full tail inversion sum leaves a sum of individual differences
+$p_i-p_j$ with $i<j$. Each has nonnegative gap coefficients, as does
+every state weight. Thus
+\[
+ 2TZ_C-G
+ =\sum_{j>C}(p_jZ_C-Z_Cs_j^+)
+  +Z_C\sum_{j>C}s_j^+-(G-TZ_C)
+\]
+is a sum of polynomials with nonnegative gap coefficients, by
+Theorem~\ref{thm:strict} and the statewise remainder just described.
+
+For sharpness, fix positive top weights $u_1,\ldots,u_C$ and positive
+tail weights $v_{C+1},\ldots,v_N$, put $p_i=u_i$ for $i\le C$ and
+$p_j=\varepsilon v_j$ for $j>C$, and let $V=\sum_{j>C}v_j$.
+For sufficiently small $\varepsilon$, these top items are the static
+optimum. The top-only partition is
+\[
+ Z_0=\operatorname{per}\bigl[u_i^r\bigr]_{i,r=1}^C>0.
+\]
+Then $Z_C=Z_0+O(\varepsilon)$.
+The direct tail requests from top-only states contribute
+$\varepsilon VZ_0$ to the miss numerator.
+Every first-order state containing a tail item places that item in
+the unique exponent-$1$ slot. If top item $i$ is omitted, its
+contribution to the good-item miss numerator is
+\[
+ \varepsilon V u_i
+ \operatorname{per}\bigl[u_a^r\bigr]_{a\ne i,\ r=2,\ldots,C}.
+\]
+Summing over $i$ gives another $\varepsilon VZ_0$ by expansion of the
+exponent-$1$ column. All other contributions are $O(\varepsilon^2)$.
+Thus the full miss numerator is
+$2\varepsilon VZ_0+O(\varepsilon^2)$, while
+$T Z_C=\varepsilon VZ_0+O(\varepsilon^2)$.
+Their ratio tends to $2$. Normalizing the weights does not change it.
+\end{proof}
+
+\begin{corollary}[A bound depending on inverse temperature]
+Keep the request strengths $p$ fixed and replace the cache law by
+\[
+ \Prb_\beta(\lambda)\ \propto\ \prod_i p_i^{\beta\lambda_i},
+ \qquad \beta\ge1.
+\]
+Then
+\[
+ \sum_{i<j}(p_i-p_j)\Prb_\beta(\lambda_j>\lambda_i)
+ \le\frac{p_j}{\beta},
+ \qquad
+ \frac{M_\beta}{T}\le1+\frac1\beta.
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:strict} to $q_i=p_i^\beta$ and divide its
+per-item inequality by $q_j$. Since $r^\beta-1\ge\beta(r-1)$ for
+$r\ge1$ and $\beta\ge1$, the first assertion follows. Repeat the
+matching argument in Corollary~\ref{cor:two} for the second.
+\end{proof}
+This changes the Gibbs law while keeping the weights used to assess
+miss cost equal to $p$. The assertion is a family of bounds at fixed
+temperatures, and does not assert monotonicity of $M_\beta$.
+For $0<\beta<1$, even the two-item capacity-one model has unbounded
+static-miss ratio as $p_2/p_1\downarrow0$.
+
+
+\section{Log-gap derivatives and finite-support lifting}\label{sec:lift}
+For the rest of the paper the cache is standard CLIMB unless otherwise
+stated. Sort $p_1\ge\cdots\ge p_N>0$ and write
+$g_k=\log p_k-\log p_{k+1}$, $1\le k<N$. Increasing $g_k$ alone multiplies
+the first $k$ strengths by a common factor. Consequently
+\[
+ \partial_{g_k}H=E_kH,\qquad E_k=\sum_{i\le k}p_i\partial_{p_i}.
+\]
+Set $b=(1,\ldots,C)$ and
+\[
+ Z=I_{N,b},\quad P=\sum_i p_i,\quad F=ZP,\quad
+ G=I_{N,(b,1)},\quad K=F-G=\sum_{r=1}^C I_{N,b+e_r}.
+\]
+The identity for $K$ partitions the independent request according to its
+collision with a cache row. It preserves labelled multiplicities even when
+two exponents agree. Both $G$ and $K$ have degree
+$d=C(C+1)/2+1$, and
+\begin{equation}\label{eq:R}
+ F^2\partial_{g_k}H=G E_kF-F E_kG
+ =G E_kK-K E_kG=:R_{N,C,k}.
+\end{equation}
+Every monomial of $G$ uses $C+1$ labels and every monomial of $K$ uses $C$.
+Thus a term of $R$ uses between $C+1$ and $2C+1$ labels.
+
+Let $\FS_m$ retain the monomials using all $m$ variables, and define
+\[
+ Q_{m,C,\ell}(p)=\frac{\FS_m R_{m,C,\ell}(p)}{p_1\cdots p_m},
+ \quad C+1\le m\le2C+1,\quad1\le\ell<m.
+\]
+These are integral polynomials; set $Q_{m,C,0}=Q_{m,C,m}=0$.
+For $U=\{u_1<\cdots<u_m\}$ put $p_U=(p_{u_1},\ldots,p_{u_m})$ and
+$\ell(U)=|U\cap\{1,\ldots,k\}|$.
+\begin{theorem}[Support lifting]\label{thm:lift}
+For every $N>C$,
+\begin{equation}\label{eq:lift}
+ R_{N,C,k}(p)=
+ \sum_{m=C+1}^{\min(N,2C+1)}\ \sum_{\substack{U\subseteq[N]\\|U|=m}}
+ \left(\prod_{i\in U}p_i\right)Q_{m,C,\ell(U)}(p_U).
+\end{equation}
+Therefore nonnegative primitive kernels on the ordered positive chamber,
+for a fixed $C$, prove log-gap monotonicity for every $N>C$.
+\end{theorem}
+\begin{proof}
+Expand the two labelled placements in each product of \eqref{eq:R} and group
+them by the union $U$ of their labels. Increasing relabelling of $U$ as
+$[m]$ preserves exponents and multiplicities, and turns $E_k$ into
+$E_{\ell(U)}$. This contribution is the full-support part of
+$R_{m,C,\ell(U)}$. It vanishes when $\ell(U)=0$. When $\ell(U)=m$, the
+Euler operator multiplies both $G$ and $K$ by their common degree $d$, so
+it also vanishes. Factoring out the product of the variables proves the
+identity, and all factors outside $Q$ are positive.
+\end{proof}
+
+Put $p_i=x_i+\cdots+x_m$ and denote the resulting polynomial by
+$\widehat Q_{m,C,\ell}(x)$. Nonnegative coefficients suffice for chamber
+nonnegativity. They also lift coefficientwise to the ambient gaps:
+$p_{u_j}-p_{u_{j+1}}$ and $p_{u_m}$ are sums of ambient gaps, and
+$\prod_{i\in U}p_i$ has nonnegative ambient-gap coefficients.
+This is a sufficient condition, not a proved equivalence.
+
+\begin{theorem}[Certified capacities]\label{thm:cert}
+For $1\le C\le4$, all $N>C$, every nonuniform positive ordered $p$, and
+every $1\le k<N$, one has $\partial_{g_k}H_{N,C}(p)>0$.
+At uniformity every such derivative is zero.
+\end{theorem}
+\begin{proof}
+The exact certificate computation in Section~\ref{sec:cert} verifies
+coefficient nonnegativity of all required primitive kernels. Support lifting
+gives nonnegativity of every derivative. For strictness take $m=C+1$.
+The first-layer formula of Theorem~\ref{thm:layers} gives
+\[
+ [x_jx_m^{D-1}]\widehat Q_{m,C,\ell}
+ =(m!)^2\bigl(m\min(\ell,j)-\ell j\bigr)>0,
+ \qquad D=C(C+1)+2-m.
+\]
+Since $x_m>0$, this makes the smallest-support kernel positive at every
+nonuniform ordered vector. Given $k$, choose $U$ of size $C+1$ containing
+both indices $1$ and $N$. It crosses the cut and is nonuniform, so its
+contribution to \eqref{eq:lift} is positive. Symmetry and homogeneity give
+zero derivatives at uniformity.
+\end{proof}
+
+\begin{corollary}[Radial and log-radial paths]\label{cor:radial}
+For $1\le C\le\min(4,N-1)$ and a nonuniform positive probability vector $p$, both
+\[
+ \theta\longmapsto H\left((1-\theta)\frac{\one}{N}+\theta p\right)
+ \quad(0\le\theta\le1),\qquad
+ \beta\longmapsto H\left(\frac{(p_i^\beta)_i}{\sum_i p_i^\beta}\right)
+ \quad(\beta\ge0)
+\]
+are strictly increasing; derivatives are positive away from their uniform
+endpoints. For two-level vectors both statements hold at every nonempty,
+nonfull capacity $1\le C<N$.
+\end{corollary}
+\begin{proof}
+For $q_i=(1-\theta)/N+\theta p_i$,
+\[
+ \frac{d}{d\theta}\log\frac{q_k}{q_{k+1}}
+ =\frac{p_k-p_{k+1}}{Nq_kq_{k+1}}\ge0.
+\]
+For the second path the gap derivative is
+$\log(p_k/p_{k+1})\ge0$. At least one is positive; combine the chain rule
+with Theorem~\ref{thm:cert}. For two-level vectors, homogeneity turns either
+path into the tied-floor family of Theorem~\ref{thm:floor}.
+\end{proof}
+\section{A positive decomposition at maximal support}
+For $r\in[C]$ and a set $V$ of size $2C-2$, define
+\[
+ J_r(V)=I_{V,(t-1,t-1:\ t\in[C]\setminus\{r\})}.
+\]
+Zero exponents are permitted here; the rows remain labelled. In particular,
+$J_1(\varnothing)=1$ at $C=1$.
+
+\begin{theorem}[All capacities, maximal support]\label{thm:max}
+Let $m=2C+1$. Then
+\begin{align}
+ Q_{m,C,\ell}(p)
+ ={}&\sum_{r=1}^C\ \sum_{i\le\ell<j}
+       \sum_{z\notin\{i,j\}}J_r([m]\setminus\{i,j,z\})\notag\\
+ &\quad\times\left[
+ r(p_i p_j)^{r-1}(p_i-p_j)
+ +p_z^{r-1}(p_i^r-p_j^r)\right].\label{eq:max}
+\end{align}
+Consequently $\widehat Q_{2C+1,C,\ell}$ has nonnegative integer coefficients
+for every $C\ge1$ and $1\le\ell<2C+1$.
+\end{theorem}
+\begin{proof}
+Fix the collision row $r$. At maximal support the $C$ hit slots and $C+1$
+miss slots have disjoint labels. After division by $\prod p_i$, each ordinary
+row $t\ne r$ occurs twice with exponent $t-1$, once with score $+t$ and
+once with score $-t$. Swapping the labels of those two slots preserves their
+monomial weight and cancels their score contribution.
+
+The three remaining distinguished slots, denoted $A,B,D$, have exponents
+$r,r-1,0$ and scores $r+1,-r,-1$. Their score in the upper block is
+\[
+ (r+1)\mathbf1_{A\le\ell}-r\mathbf1_{B\le\ell}
+ -\mathbf1_{D\le\ell}
+ =r(\mathbf1_{A\le\ell}-\mathbf1_{B\le\ell})
+ +(\mathbf1_{A\le\ell}-\mathbf1_{D\le\ell}).
+\]
+For the first difference, pair assignments obtained by swapping $A,B$.
+Only pairs straddling the cut survive. Their contribution, with $D=z$, is
+$r(p_i p_j)^{r-1}(p_i-p_j)$. For the second difference, swap $A,D$;
+with $B=z$, the contribution is $p_z^{r-1}(p_i^r-p_j^r)$.
+Summing all assignments of the remaining labelled slots gives $J_r$ and
+proves \eqref{eq:max}, with no factorial normalization.
+
+For $i<j$, $p_i-p_j=x_i+\cdots+x_{j-1}$ and
+\[
+ p_i^r-p_j^r=(p_i-p_j)\sum_{a=0}^{r-1}p_i^{r-1-a}p_j^a.
+\]
+Every factor in \eqref{eq:max} therefore has nonnegative gap coefficients.
+\end{proof}
+
+\begin{proposition}[Arbitrary exponents at maximal support]
+Let $b_1,\ldots,b_C,\rho$ be positive integers and use request exponent $\rho$.
+The corresponding maximal-support primitive kernel also has nonnegative
+gap coefficients. In \eqref{eq:max}, replace the bracket for row $r$ by
+\begin{align*}
+ &b_r p_z^{\rho-1}(p_i p_j)^{b_r-1}(p_i^\rho-p_j^\rho)\\
+ &\hspace{1cm}+\rho p_z^{b_r-1}(p_i p_j)^{\rho-1}(p_i^{b_r}-p_j^{b_r}),
+\end{align*}
+and let $J_r$ have two labelled copies of each exponent $b_t-1$, $t\ne r$.
+For arbitrary positive real exponents, the same formula proves pointwise
+nonnegativity on the positive ordered chamber, without asserting polynomial
+coefficient positivity.
+\end{proposition}
+\begin{proof}
+The three distinguished exponents after division are
+$b_r+\rho-1,b_r-1,\rho-1$, with scores $b_r+\rho,-b_r,-\rho$.
+The two transposition pairings in the preceding proof give the displayed
+bracket. For integer exponents the remaining powers are nonnegative integers;
+for real exponents all monomial factors are positive and both power
+differences have the required sign.
+\end{proof}
+
+\section{Matching compression}
+Set $h=2C+1-m$, the intersection size of a hit placement and a miss placement.
+Take $C$ red slots and $C+1$ blue slots. Choose a collision row $r\in[C]$;
+the red exponents are $(1,\ldots,r+1,\ldots,C)$ and the blue exponents are
+$(1,\ldots,C,1)$, with the last entry a distinguished request slot.
+
+Choose a partial matching $M$ of size $h$ from red to blue slots. Each matched
+pair is one item; each unmatched slot is one item. There are exactly $m$
+components. For a component $v$, let $e_v$ and $f_v$ be its red and blue
+exponents, with the absent color assigned zero, and put
+\[
+ t_v=e_v+f_v-1,\qquad s_v=e_v-f_v.
+\]
+Assign these $m$ components bijectively to the ordered item labels. A direct
+expansion gives
+\begin{equation}\label{eq:matching}
+ Q_{m,C,\ell}(p)=
+ \sum_{r,M,\sigma}
+ \left(\sum_{i\le\ell}s_{\sigma(i)}\right)
+ \prod_{i=1}^m p_i^{t_{\sigma(i)}}.
+\end{equation}
+Every full-support hit/miss pair determines exactly one matching and one
+assignment, so this identity preserves all multiplicities.
+
+There are only
+\[
+ B_h=\binom Ch(C+1)_h
+\]
+matchings before assignment of item labels, where $(q)_h=q!/(q-h)!$.
+They can be collected into exponent shapes. For a descending shape $\lambda$,
+write $n_a$ for the multiplicity of exponent $a$, and let
+\[
+ V_\lambda(a)=\sum_{\substack{r,M:\operatorname{sort}(t)=\lambda}}
+                   \sum_{v:t_v=a}s_v.
+\]
+Define the pointed coefficient
+\[
+ w_\lambda(a)=\frac{\prod_b n_b!}{n_a}V_\lambda(a).
+\]
+For every exponent vector $u$ of shape $\lambda$,
+\begin{equation}\label{eq:orbit}
+ [p^u]Q_{m,C,\ell}=\sum_{i\le\ell}w_\lambda(u_i).
+\end{equation}
+Indeed, fixing the component at a specified label leaves
+$(n_a-1)!\prod_{b\ne a}n_b!$ assignments producing that exponent vector.
+The current verifier \texttt{scripts/certify.py} implements \eqref{eq:orbit}.
+
+\section{All first and second gap layers}
+Set
+\[
+ d=\frac{C(C+1)}2+1,\quad D=2d-m=C(C-1)+1+h,
+\]
+\[
+ \kappa=(m-2)!\binom Ch(C+1)_h C(C+1),\qquad
+ \tau=C+\frac{hd}{C(C+1)},
+ \qquad L_j=m\min(\ell,j)-\ell j.
+\]
+Here $D$ is the total degree of $Q$. A gap layer counts only the factors
+$x_1,\ldots,x_{m-1}$, not the baseline variable $x_m$.
+
+\begin{theorem}[Positive first and second layers]\label{thm:layers}
+For every allowed $C,m,\ell$, the baseline coefficient vanishes and
+\[
+ [x_jx_m^{D-1}]\widehat Q_{m,C,\ell}=\kappa L_j>0
+ \qquad(1\le j<m).
+\]
+For $C\ge2$ and $1\le a\le b<m$,
+\begin{align}
+ &[x_a x_b x_m^{D-2}]\widehat Q_{m,C,\ell}\notag\\
+ &\quad=\frac{\kappa}{1+\mathbf1_{a=b}}
+ \left[(\tau-1)L_a+
+ \frac{D-\tau}{m-2}\bigl((b-2)L_a+aL_b\bigr)\right]>0.
+ \label{eq:quadratic}
+\end{align}
+For $C=1,m=2$, $\widehat Q=2x_1^2+4x_1x_2$; for $C=1,m=3$,
+the kernels have degree one.
+\end{theorem}
+\begin{proof}
+In \eqref{eq:matching}, sample $r,M,\sigma$ uniformly; there are
+$T=C B_h m!$ triples. The component powers satisfy
+$\sum_v t_v=D$ and $\sum_v s_v=0$. Write
+\[
+ S_1=\sum_v s_vt_v,\qquad S_2=\sum_v s_vt_v^2.
+\]
+Before averaging over the collision row, a direct calculation gives
+\[
+ S_1=\sum_v(e_v^2-f_v^2)=2r,
+\]
+\[
+ S_2=3r^2-r+\sum_{v\text{ matched}}e_vf_v(e_v-f_v).
+\]
+A given red/blue pair belongs to a uniform size-$h$ matching with probability
+$h/[C(C+1)]$. Since both exponent lists have sum $d$,
+\[
+ \sum_{i,j}e_i f_j(e_i-f_j)
+ =d\left(\sum_i e_i^2-\sum_j f_j^2\right)=2rd.
+\]
+Averaging first over $M$ and then over $r$ yields
+\[
+ \E S_1=C+1,\qquad
+ \E S_2=C(C+1)+\frac{hd}{C}=(C+1)\tau.
+\]
+In particular $T\E S_1/[m(m-1)]=\kappa$.
+
+For $C\ge2$ (hence $m\ge3$), exchangeability of item labels gives the following
+first and second derivatives of $Q$ at $p=\mathbf1$, with
+$\chi_i=\mathbf1_{i\le\ell}$:
+\[
+ \partial_i Q=\kappa(m\chi_i-\ell),\qquad
+ \partial_i^2 Q=\kappa(\tau-1)(m\chi_i-\ell),
+\]
+\[
+ \partial_i\partial_j Q
+ =\frac{\kappa(D-\tau)}{m-2}
+       \left(m(\chi_i+\chi_j)-2\ell\right)\quad(i\ne j).
+\]
+For example, the off-diagonal formula follows from
+$\sum_{i\ne j}s_i t_i t_j=DS_1-S_2$; the contributions of a score at a
+third, distinct label sum to $-2(DS_1-S_2)$.
+Since $\partial_{x_a}=\sum_{i\le a}\partial_{p_i}$ at fixed baseline,
+summing these formulas proves the linear and quadratic coefficient formulas.
+The repeated-variable Taylor coefficient is divided by two.
+
+Finally $L_j>0$ for $1\le j,\ell<m$, and
+\[
+ \tau-1=C-1+h\left(\frac12+\frac1{C(C+1)}\right)>0,
+\]
+\[
+ D-\tau=(C-1)^2+h\left(\frac12-\frac1{C(C+1)}\right)\ge0
+ \qquad(C\ge2).
+\]
+When $b\ge2$, both summands in the bracket of \eqref{eq:quadratic} are
+nonnegative and the first is positive. When $a=b=1$, the second summand
+vanishes and the first is positive. The $C=1$ cases follow directly.
+\end{proof}
+
+Thus a negative coefficient, should one exist, must have overlap $h\ge1$
+and non-baseline gap degree at least three. This is a localization of the
+remaining problem, not a proof of the remaining coefficients.
+
+\section{Why individual exponent shapes do not suffice}
+An attempted proof that treats each exponent shape separately fails. At
+$C=3,m=6,\ell=1$, the shape
+\[
+ \lambda=(4,3,1,0,0,0)
+\]
+has pointed coefficients
+\[
+ w_\lambda(4)=-6,\quad w_\lambda(3)=24,\quad
+ w_\lambda(1)=-12,\quad w_\lambda(0)=-2.
+\]
+Its contribution to $[x_1^4x_2^3x_3]\widehat Q$ is $-6$. In the complete
+kernel the same coefficient is $234$, with exactly the contributions
+\[
+ \begin{array}{c|r}
+ \text{shape}&\text{contribution}\\\hline
+ (6,1,1,0,0,0)&180\\
+ (5,2,1,0,0,0)&60\\
+ (4,3,1,0,0,0)&-6
+ \end{array}
+\]
+This is not a counterexample to primitive-kernel positivity. It shows that
+cancellation between shapes is necessary for this particular proof route.
+A successful sign-eliminating map must be allowed to change the exponent
+shape, hence the overlap arrangement or row assignments.
+
+The general idea of interpreting gap coefficients as word counts and proving
+positivity by a sign-eliminating injection has a precedent in Coester's
+transposition-rule analysis \cite{Coester}. That theorem concerns a different
+polynomial and does not imply the kernel inequalities here.
+
+
+\section{Exact certificates and audit record}\label{sec:cert}
+The fresh verifier constructs primitive polynomials from partial matchings
+and exponent orbits using \eqref{eq:matching}--\eqref{eq:orbit}. Its independent
+reference construction forms $F=ZP$, $G$, and $GE_\ell F-FE_\ell G$ directly,
+then retains full-support monomials and divides by $p_1\cdots p_m$.
+These constructions agree coefficient by coefficient for every support at
+$C\le3$ and for $C=4$, $m=5,6$. The maximal-support formula is separately
+checked for all 20 cuts at $C\le4$.
+
+Every required gap polynomial through $C=4$ was regenerated from scratch
+using arbitrary-precision integers in Python~3.14 and python-flint~0.9.0:
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$C$&support sizes&kernels&nonzero coefficients&negative\\\midrule
+1&2--3&3&6&0\\
+2&3--5&9&272&0\\
+3&4--7&18&19,469&0\\
+4&5--9&30&2,691,998&0\\\midrule
+Total&&60&2,711,745&0\\\bottomrule
+\end{tabular}
+\end{center}
+Each record stores the number of terms, minimum nonzero coefficient and a
+SHA-256 digest of its complete coefficient table. A digest is an integrity
+record, not a substitute for evaluating every coefficient; the verifier
+performs the latter. The formulas prove an infinite family in $N$ only
+because Theorem~\ref{thm:lift} reduces fixed capacity to these finite cases.
+
+The standard-library word-map checker exhausts 212,401 negative coefficient
+objects over
+\[
+ (N,C)=(2,1),(3,1),(3,2),(4,1),(4,2),(4,3),(5,2),(5,3).
+\]
+It verifies alphabet constraints, the length multiset, the output deficit,
+the exact inverse and collision freedom for each fixed coefficient problem.
+This supplements the general injection proof. Independent rational checks
+also cover 150 tied-floor/odds-recursion instances and 180 miss comparisons
+at integer temperatures. Random or finite checks do not establish the
+real-exponent floor theorem or the unrestricted conjectures.
+
+The original whole-catalogue checker was also replayed for every
+$2\le N\le7$, $1\le C<N$, and proper cut: all 91 derivative polynomials
+had nonnegative gap coefficients, covering 83,951,246 nonzero coefficients.
+Equation~\eqref{eq:R} therefore also proves nondecreasing log-gap behavior in
+these finite catalogue regimes, including $C=5,6$ where applicable. This
+does not yield arbitrary-catalogue-size statements at those capacities.
+
+The structural checker verifies the first two layer formulas against exact
+gap expansions and checks the support identity at catalogue sizes larger
+than the primitive supports. Complete commands, version information,
+machine-readable records and preserved original drafts accompany this paper.
+
+\section{Counterexamples, qualifications, and open problems}
+Ordinary majorization is too strong. For $C=3,N=4$, set
+\[
+ p=(4/5,9/50,1/100,1/100),\qquad
+ q=(9/10,2/25,1/100,1/100).
+\]
+Then $q$ majorizes $p$, yet exact computation gives
+\[
+ H(p)-H(q)=\frac{7229787433884}{15346933948827845}>0.
+\]
+This is an exact instance of the known obstruction in
+\cite{VanichpunMakowski}; it is not claimed as a new phenomenon.
+
+The sharp factor-two result concerns standard CLIMB. For a one-slot Gibbs
+law with strengths $(1,\varepsilon)$, cache exponent $\beta\in(0,1)$ and
+ordinary requests, the static-miss ratio is
+\[
+ \frac{\varepsilon^\beta+\varepsilon}
+ {\varepsilon(1+\varepsilon^\beta)}\longrightarrow\infty.
+\]
+Thus the temperature restriction is substantive. Also, the per-item inversion
+comparison uses strict levels: two uncached items are never an inversion.
+Artificially ordering the zeros can invalidate that comparison.
+
+The two temperature paths in this paper are different. The bound
+$M_\beta/T\le1+1/\beta$ changes the cache Gibbs law but keeps request weights
+fixed. Log-radial monotonicity changes both cache and request popularities.
+The first bound does not prove monotonicity in temperature.
+
+\begin{conjecture}
+All primitive CLIMB kernels have nonnegative coefficients after ordered-gap
+substitution, at every capacity and support size.
+\end{conjecture}
+This would imply unrestricted strict log-gap, radial and log-radial
+monotonicity by support lifting and the first-layer formula. The maximal
+support and first two layers are proved above; a possible negative coefficient
+must have overlapping placements and at least three non-baseline gap factors.
+The individual-shape counterexample shows that a shape-preserving positivity
+argument cannot suffice.
+
+Historical capacity-five computations cover supports $m=6,7$, and the
+maximal-support theorem covers $m=11$. They do not cover all the required
+supports $m=8,9,10$. This paper therefore makes no all-$N$ capacity-five claim.
+The broader assertion that two independent positive-exponent placements have
+decreasing disjointness probability in every log-gap remains conjectural too.
+Floor monotonicity does not imply either of these unrestricted assertions.
+
+\begin{thebibliography}{9}
+\bibitem{Coester} C. Coester, \emph{Transposition Is Nearly Optimal for IID
+List Update}, arXiv:2603.10244, 2026. The repeated-zero adaptation uses
+Algorithm~1 of version~1; version~2, November~9, 2026, was also consulted.
+\url{https://arxiv.org/abs/2603.10244}.
+\bibitem{VanichpunMakowski} S. Vanichpun and A. M. Makowski,
+\emph{Comparing strength of locality of reference: Popularity, majorization,
+and some folk theorems}, IEEE INFOCOM, 2004, Section~IX.
+\url{https://www.cs.kent.edu/~javed/class-IAD06S/papers-2004/17_4.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\FS}{\operatorname{FS}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\title{Primitive CLIMB kernels: maximal support and the first two gap layers}
+\author{Working research addendum}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove coefficientwise positivity of the maximal-support primitive kernels
+$m=2C+1$ for every capacity, by an explicit positive decomposition. The same
+argument applies to arbitrary positive integer row and request exponents.
+For all support sizes, we compute the entire first and second non-baseline
+gap-degree layers and prove that they are positive. We give an exact matching
+and exponent-orbit compression, check it against the earlier generator, and
+certify eleven additional capacity-five kernels. The full primitive-kernel
+positivity conjecture remains unresolved: these results do not establish
+unrestricted CLIMB radial or log-radial monotonicity.
+\end{abstract}
+
+\section{Definitions and the remaining target}
+All rows are labelled, including rows with identical exponents. Put
+\[
+ I_{N,b}(p)=\sum_{\varphi:[|b|]\hookrightarrow[N]}
+               \prod_r p_{\varphi(r)}^{b_r},
+ \quad b=(1,2,\ldots,C),\quad
+ G=I_{N,(b,1)},\quad K=\sum_{r=1}^C I_{N,b+e_r}.
+\]
+Let $E_\ell=\sum_{i\le\ell}p_i\partial_{p_i}$ and
+\[
+ R_{N,C,\ell}=G E_\ell K-K E_\ell G.
+\]
+For $C+1\le m\le2C+1$, define
+\[
+ Q_{m,C,\ell}=\frac{\FS_m R_{m,C,\ell}}{p_1\cdots p_m},\qquad
+ \widehat Q_{m,C,\ell}(x)=Q_{m,C,\ell}(x_1+\cdots+x_m,\ldots,x_m).
+\]
+The earlier support-lifting identity shows that nonnegative coefficients of
+all these kernels, at a fixed $C$, imply log-gap monotonicity for every
+catalogue size $N>C$. This note uses that sufficient criterion, rather than
+claiming it is necessary. The all-capacity target is
+$\widehat Q_{m,C,\ell}\in\mathbb Z_{\ge0}[x_1,\ldots,x_m]$.
+
+\section{A positive decomposition at maximal support}
+For $r\in[C]$ and a set $V$ of size $2C-2$, define
+\[
+ J_r(V)=I_{V,(t-1,t-1:\ t\in[C]\setminus\{r\})}.
+\]
+Zero exponents are permitted here; the rows remain labelled. In particular,
+$J_1(\varnothing)=1$ at $C=1$.
+
+\begin{theorem}[All capacities, maximal support]\label{thm:max}
+Let $m=2C+1$. Then
+\begin{align}
+ Q_{m,C,\ell}(p)
+ ={}&\sum_{r=1}^C\ \sum_{i\le\ell<j}
+       \sum_{z\notin\{i,j\}}J_r([m]\setminus\{i,j,z\})\notag\\
+ &\quad\times\left[
+ r(p_i p_j)^{r-1}(p_i-p_j)
+ +p_z^{r-1}(p_i^r-p_j^r)\right].\label{eq:max}
+\end{align}
+Consequently $\widehat Q_{2C+1,C,\ell}$ has nonnegative integer coefficients
+for every $C\ge1$ and $1\le\ell<2C+1$.
+\end{theorem}
+\begin{proof}
+Fix the collision row $r$. At maximal support the $C$ hit slots and $C+1$
+miss slots have disjoint labels. After division by $\prod p_i$, each ordinary
+row $t\ne r$ occurs twice with exponent $t-1$, once with score $+t$ and
+once with score $-t$. Swapping the labels of those two slots preserves their
+monomial weight and cancels their score contribution.
+
+The three remaining distinguished slots, denoted $A,B,D$, have exponents
+$r,r-1,0$ and scores $r+1,-r,-1$. Their score in the upper block is
+\[
+ (r+1)\mathbf1_{A\le\ell}-r\mathbf1_{B\le\ell}
+ -\mathbf1_{D\le\ell}
+ =r(\mathbf1_{A\le\ell}-\mathbf1_{B\le\ell})
+ +(\mathbf1_{A\le\ell}-\mathbf1_{D\le\ell}).
+\]
+For the first difference, pair assignments obtained by swapping $A,B$.
+Only pairs straddling the cut survive. Their contribution, with $D=z$, is
+$r(p_i p_j)^{r-1}(p_i-p_j)$. For the second difference, swap $A,D$;
+with $B=z$, the contribution is $p_z^{r-1}(p_i^r-p_j^r)$.
+Summing all assignments of the remaining labelled slots gives $J_r$ and
+proves \eqref{eq:max}, with no factorial normalization.
+
+For $i<j$, $p_i-p_j=x_i+\cdots+x_{j-1}$ and
+\[
+ p_i^r-p_j^r=(p_i-p_j)\sum_{a=0}^{r-1}p_i^{r-1-a}p_j^a.
+\]
+Every factor in \eqref{eq:max} therefore has nonnegative gap coefficients.
+\end{proof}
+
+\begin{proposition}[Arbitrary exponents at maximal support]
+Let $b_1,\ldots,b_C,\rho$ be positive integers and use request exponent $\rho$.
+The corresponding maximal-support primitive kernel also has nonnegative
+gap coefficients. In \eqref{eq:max}, replace the bracket for row $r$ by
+\begin{align*}
+ &b_r p_z^{\rho-1}(p_i p_j)^{b_r-1}(p_i^\rho-p_j^\rho)\\
+ &\hspace{1cm}+\rho p_z^{b_r-1}(p_i p_j)^{\rho-1}(p_i^{b_r}-p_j^{b_r}),
+\end{align*}
+and let $J_r$ have two labelled copies of each exponent $b_t-1$, $t\ne r$.
+For arbitrary positive real exponents, the same formula proves pointwise
+nonnegativity on the positive ordered chamber, without asserting polynomial
+coefficient positivity.
+\end{proposition}
+\begin{proof}
+The three distinguished exponents after division are
+$b_r+\rho-1,b_r-1,\rho-1$, with scores $b_r+\rho,-b_r,-\rho$.
+The two transposition pairings in the preceding proof give the displayed
+bracket. For integer exponents the remaining powers are nonnegative integers;
+for real exponents all monomial factors are positive and both power
+differences have the required sign.
+\end{proof}
+
+\section{Matching compression}
+Set $h=2C+1-m$, the intersection size of a hit placement and a miss placement.
+Take $C$ red slots and $C+1$ blue slots. Choose a collision row $r\in[C]$;
+the red exponents are $(1,\ldots,r+1,\ldots,C)$ and the blue exponents are
+$(1,\ldots,C,1)$, with the last entry a distinguished request slot.
+
+Choose a partial matching $M$ of size $h$ from red to blue slots. Each matched
+pair is one item; each unmatched slot is one item. There are exactly $m$
+components. For a component $v$, let $e_v$ and $f_v$ be its red and blue
+exponents, with the absent color assigned zero, and put
+\[
+ t_v=e_v+f_v-1,\qquad s_v=e_v-f_v.
+\]
+Assign these $m$ components bijectively to the ordered item labels. A direct
+expansion gives
+\begin{equation}\label{eq:matching}
+ Q_{m,C,\ell}(p)=
+ \sum_{r,M,\sigma}
+ \left(\sum_{i\le\ell}s_{\sigma(i)}\right)
+ \prod_{i=1}^m p_i^{t_{\sigma(i)}}.
+\end{equation}
+Every full-support hit/miss pair determines exactly one matching and one
+assignment, so this identity preserves all multiplicities.
+
+There are only
+\[
+ B_h=\binom Ch(C+1)_h
+\]
+matchings before assignment of item labels, where $(q)_h=q!/(q-h)!$.
+They can be collected into exponent shapes. For a descending shape $\lambda$,
+write $n_a$ for the multiplicity of exponent $a$, and let
+\[
+ V_\lambda(a)=\sum_{\substack{r,M:\operatorname{sort}(t)=\lambda}}
+                   \sum_{v:t_v=a}s_v.
+\]
+Define the pointed coefficient
+\[
+ w_\lambda(a)=\frac{\prod_b n_b!}{n_a}V_\lambda(a).
+\]
+For every exponent vector $u$ of shape $\lambda$,
+\begin{equation}\label{eq:orbit}
+ [p^u]Q_{m,C,\ell}=\sum_{i\le\ell}w_\lambda(u_i).
+\end{equation}
+Indeed, fixing the component at a specified label leaves
+$(n_a-1)!\prod_{b\ne a}n_b!$ assignments producing that exponent vector.
+The script \texttt{primitive\_orbits.py} implements \eqref{eq:orbit}.
+
+\section{All first and second gap layers}
+Set
+\[
+ d=\frac{C(C+1)}2+1,\quad D=2d-m=C(C-1)+1+h,
+\]
+\[
+ \kappa=(m-2)!\binom Ch(C+1)_h C(C+1),\qquad
+ \tau=C+\frac{hd}{C(C+1)},
+ \qquad L_j=m\min(\ell,j)-\ell j.
+\]
+Here $D$ is the total degree of $Q$. A gap layer counts only the factors
+$x_1,\ldots,x_{m-1}$, not the baseline variable $x_m$.
+
+\begin{theorem}[Positive first and second layers]\label{thm:layers}
+For every allowed $C,m,\ell$, the baseline coefficient vanishes and
+\[
+ [x_jx_m^{D-1}]\widehat Q_{m,C,\ell}=\kappa L_j>0
+ \qquad(1\le j<m).
+\]
+For $C\ge2$ and $1\le a\le b<m$,
+\begin{align}
+ &[x_a x_b x_m^{D-2}]\widehat Q_{m,C,\ell}\notag\\
+ &\quad=\frac{\kappa}{1+\mathbf1_{a=b}}
+ \left[(\tau-1)L_a+
+ \frac{D-\tau}{m-2}\bigl((b-2)L_a+aL_b\bigr)\right]>0.
+ \label{eq:quadratic}
+\end{align}
+For $C=1,m=2$, $\widehat Q=2x_1^2+4x_1x_2$; for $C=1,m=3$,
+the kernels have degree one.
+\end{theorem}
+\begin{proof}
+In \eqref{eq:matching}, sample $r,M,\sigma$ uniformly; there are
+$T=C B_h m!$ triples. The component powers satisfy
+$\sum_v t_v=D$ and $\sum_v s_v=0$. Write
+\[
+ S_1=\sum_v s_vt_v,\qquad S_2=\sum_v s_vt_v^2.
+\]
+Before averaging over the collision row, a direct calculation gives
+\[
+ S_1=\sum_v(e_v^2-f_v^2)=2r,
+\]
+\[
+ S_2=3r^2-r+\sum_{v\text{ matched}}e_vf_v(e_v-f_v).
+\]
+A given red/blue pair belongs to a uniform size-$h$ matching with probability
+$h/[C(C+1)]$. Since both exponent lists have sum $d$,
+\[
+ \sum_{i,j}e_i f_j(e_i-f_j)
+ =d\left(\sum_i e_i^2-\sum_j f_j^2\right)=2rd.
+\]
+Averaging first over $M$ and then over $r$ yields
+\[
+ \E S_1=C+1,\qquad
+ \E S_2=C(C+1)+\frac{hd}{C}=(C+1)\tau.
+\]
+In particular $T\E S_1/[m(m-1)]=\kappa$.
+
+For completeness, exchangeability of item labels gives the following
+first and second derivatives of $Q$ at $p=\mathbf1$, with
+$\chi_i=\mathbf1_{i\le\ell}$:
+\[
+ \partial_i Q=\kappa(m\chi_i-\ell),\qquad
+ \partial_i^2 Q=\kappa(\tau-1)(m\chi_i-\ell),
+\]
+\[
+ \partial_i\partial_j Q
+ =\frac{\kappa(D-\tau)}{m-2}
+       \left(m(\chi_i+\chi_j)-2\ell\right)\quad(i\ne j).
+\]
+For example, the off-diagonal formula follows from
+$\sum_{i\ne j}s_i t_i t_j=DS_1-S_2$; the contributions of a score at a
+third, distinct label sum to $-2(DS_1-S_2)$.
+Since $\partial_{x_a}=\sum_{i\le a}\partial_{p_i}$ at fixed baseline,
+summing these formulas proves the linear and quadratic coefficient formulas.
+The repeated-variable Taylor coefficient is divided by two.
+
+Finally $L_j>0$ for $1\le j,\ell<m$, and
+\[
+ \tau-1=C-1+h\left(\frac12+\frac1{C(C+1)}\right)>0,
+\]
+\[
+ D-\tau=(C-1)^2+h\left(\frac12-\frac1{C(C+1)}\right)\ge0
+ \qquad(C\ge2).
+\]
+When $b\ge2$, both summands in the bracket of \eqref{eq:quadratic} are
+nonnegative and the first is positive. When $a=b=1$, the second summand
+vanishes and the first is positive. The $C=1$ cases follow directly.
+\end{proof}
+
+Thus a negative coefficient, should one exist, must have overlap $h\ge1$
+and non-baseline gap degree at least three. This is a localization of the
+remaining problem, not a proof of the remaining coefficients.
+
+\section{Why individual exponent shapes do not suffice}
+An attempted proof that treats each exponent shape separately fails. At
+$C=3,m=6,\ell=1$, the shape
+\[
+ \lambda=(4,3,1,0,0,0)
+\]
+has pointed coefficients
+\[
+ w_\lambda(4)=-6,\quad w_\lambda(3)=24,\quad
+ w_\lambda(1)=-12,\quad w_\lambda(0)=-2.
+\]
+Its contribution to $[x_1^4x_2^3x_3]\widehat Q$ is $-6$. In the complete
+kernel the same coefficient is $234$, with exactly the contributions
+\[
+ \begin{array}{c|r}
+ \text{shape}&\text{contribution}\\\hline
+ (6,1,1,0,0,0)&180\\
+ (5,2,1,0,0,0)&60\\
+ (4,3,1,0,0,0)&-6
+ \end{array}
+\]
+This is not a counterexample to primitive-kernel positivity. It shows that
+cancellation between shapes is necessary for this particular proof route.
+A successful sign-eliminating map must be allowed to change the exponent
+shape, hence the overlap arrangement or row assignments.
+
+The general idea of interpreting gap coefficients as word counts and proving
+positivity by a sign-eliminating injection has a precedent in Coester's
+transposition-rule analysis \cite{Coester}. That theorem concerns a different
+polynomial and does not imply the kernel inequalities here.
+
+\section{Exact verification and remaining capacity-five cases}
+The matching/orbit generator was checked coefficient-for-coefficient against
+the earlier hit/miss-pair generator for every support size at $C\le4$:
+14 $(C,m)$ instances. The maximal-support identity was checked exactly for
+all 20 cuts at $C\le4$. Direct gap expansions at $C\le3$ checked 120 linear
+and 324 quadratic coefficients against Theorem~\ref{thm:layers}.
+These finite checks audit implementations; the theorems have the proofs above.
+
+New capacity-five computations give:
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$m$&nonzero exponent shapes&kernels&gap coefficients checked&negative\\\midrule
+6&225&5&721,650&0\\
+7&399&6&4,119,978&0\\\midrule
+Total&&11&4,841,628&0\\\bottomrule
+\end{tabular}
+\end{center}
+All arithmetic is arbitrary-precision integer arithmetic. The $m=6$ kernels
+were also checked against the independent $F/G$ construction without collision
+cancellation. Each expanded polynomial has a SHA-256 record.
+
+At $C=5$, Theorem~\ref{thm:max} proves the ten $m=11$ kernels analytically.
+The remaining finite target consists of 24 kernels at $m=8,9,10$ (respectively
+7, 8, and 9 cuts). Those kernels were not fully certified in this note.
+In particular, this work does not yet prove all-$N$ monotonicity at capacity
+five, and does not prove the full all-capacity conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{Coester} C. Coester, \emph{Transposition is Nearly Optimal for IID List
+Update}, arXiv:2603.10244v1 (2026), Sections 4--5.
+\end{thebibliography}
+\end{document}

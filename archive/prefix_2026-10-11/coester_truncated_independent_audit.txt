@@ -1,0 +1,80 @@
+Independent mathematical audit -- 11 October 2026
+Auditor: temperature_reciprocal branch
+Source audited: coester_truncated_extension.tex, including the appended
+coefficientwise factor-two miss bound.
+
+VERDICT: No required mathematical corrections. The source was not edited.
+
+1. Coefficient objects.
+For a fixed degree vector d of total degree C(C+1)/2+1, an admissible
+word tuple determines its missing letter uniquely. Therefore the positive
+coefficient really counts tuples, and the negative coefficient counts
+(tuple, marked index) pairs, with no omitted multiplicity. Repeated zero
+lengths are naturally indistinguishable in the state law but belong to
+distinct labeled words; marking i in the negative objects retains exactly
+the needed information.
+
+2. Forward map.
+When L=0, the marked zero word is a receiver and acquires a positive length.
+The word at j acquires length zero. Every other zero word is untouched.
+All positive lengths L+1,...,U are unique, and the receiver length cycle
+preserves the complete length multiset. Exchange steps cannot act on an
+empty word, because the length-zero step is the marked receiver. Buffer
+letters are all at least k, so receiver alphabet constraints are preserved.
+The net letter-count change replaces deficit k<j by deficit b_1>=j.
+
+3. Unique inverse.
+The output word at j recovers L. The first output length above L whose
+word ends in a letter below j is precisely U, and its last letter is k.
+This is unaffected by zero ties because every scanned length is positive.
+The active set {j} union {a: L<output_length(a)<=U} contains exactly the
+moved indices. In the L=0 case it excludes all untouched zeros; j is
+retained explicitly. Receiver indices are recovered by their labels <=k.
+Their increasing output-length order has the marked input word first.
+The cyclic length reconstruction therefore recovers the original zero
+receiver uniquely, after which every buffer operation is reversible.
+This proves injection, not merely existence of a preimage.
+
+4. Miss bound and its coefficient strengthening.
+For each state, any fixed label-based matching of omitted top-C labels
+with cached tail labels uses strict inversions 0=lambda_i<lambda_j.
+Every matched difference occurs once in the full tail inversion sum.
+The statewise remainder is consequently a literal sum of unpaired
+differences p_i-p_j with i<j, multiplied by the state weight.
+This proves both M<=2T and nonnegative ordered-gap coefficients of
+2 T Z_C-G. Ordering the repeated zero labels is neither used nor allowed.
+
+5. Sharpness.
+For p_top=u and p_tail=epsilon*v, all first-order non-top-only states
+contain a single tail in the exponent-one slot. Summing the missed top
+item's weight times its cofactor is the Laplace expansion of that column
+of Z_0. Thus the miss numerator is 2 epsilon V Z_0+O(epsilon^2), and
+T Z_C=epsilon V Z_0+O(epsilon^2). This includes C=1 using the empty
+permanent convention, and proves supremum two for each fixed N>C.
+
+6. Temperature corollary.
+Applying the per-item theorem at q=p^beta and using
+r^beta-1>=beta(r-1) for r>=1, beta>=1 proves the stated fixed-request-cost
+bound M_beta/T<=1+1/beta. It does not imply monotonicity in beta.
+For 0<beta<1, the two-item, capacity-one ratio diverges like
+(p_2/p_1)^(beta-1), as claimed.
+
+7. Companion facts.
+The capacity-one additive maximum follows from Cauchy--Schwarz and a
+quadratic maximization, with the stated feasible maximizer. Independent
+exact state enumeration confirms the two capacity-gap examples:
+  (2/5,2/5,1/5): 1/25, 3/35;
+  (41/100,39/100,1/5): 249/5000, 2396/27995.
+The artificially ordered zero-level example has inversion probabilities
+1/8 and 9/20, hence value 111/800, as stated.
+The real-exponent gap-one-half example gives 1/5>1/10 correctly.
+The C=N-1 chain equivalence, full-list excess bound <=1-p_1, monotonicity
+of the supremum a_N under appending a vanishing item, and the fixed-block
+factorization arguments are mathematically consistent with their stated
+scope. None supplies a uniform limit argument when the number or sizes
+of blocks grow.
+
+The proof establishes a sharp performance-ratio theorem and a coefficient
+certificate. It does not establish the universal prefix/radial derivative
+or conditional-entropy covariance conjecture, and the source keeps this
+distinction explicit.

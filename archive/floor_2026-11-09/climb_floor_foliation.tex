@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue,
+  pdfauthor={Christopher D. Long},
+  pdftitle={CLIMB: monotonicity along the floor foliation and the log-gap conjecture}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+
+\title{CLIMB caches: monotonicity along the floor foliation,\\ and the log-gap conjecture}
+\author{Working note (draft, 9 November 2026)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For CLIMB and every product-form cache we prove that the stationary hit probability is monotone
+along the \emph{floor foliation} $c\mapsto \max(p,c)$, which joins every popularity vector to the
+uniform one. The proof is a short induction on the cache size and holds for all $N$, all $C$ and all
+positive real exponent systems. The theorem is the boundary case of a stronger statement,
+\emph{log-gap monotonicity}: the hit probability is nondecreasing in each gap of the sorted
+log-popularities. Log-gap monotonicity implies both radial and log-radial monotonicity. We certify it by
+exact integer arithmetic for CLIMB in the cases listed in Theorem~\ref{thm:cert}. Radial and
+log-radial monotonicity for general $(N,C)$ remain open.
+\end{abstract}
+
+\section{Setting}
+Let $W$ be a finite set of items with weights $p_j>0$, and let $S$ be a finite multiset of positive
+reals $b_r$ (``rows''), $|S|\le |W|$. Put
+\[
+ I_W(S)=\sum_{\varphi:S\hookrightarrow W}\ \prod_{r\in S}p_{\varphi(r)}^{\,b_r},
+ \qquad \pi_{W,S}(\varphi)=\frac{\prod_r p_{\varphi(r)}^{b_r}}{I_W(S)},
+\]
+and write $X=\varphi(S)$ for the cached set and $u_j=\pi_{W,S}(j\in X)$. For a request exponent
+$\rho>0$ let
+\[
+ Y_\rho(W,S)=\sum_{j\in W}p_j^{\rho}(1-u_j)=\frac{I_W(S\cup\{\rho\})}{I_W(S)},\qquad
+ H=\frac{\sum_j p_j^\rho u_j}{\sum_j p_j^\rho}=1-\frac{Y_\rho(W,S)}{P_\rho(W)} .
+\]
+CLIMB with cache size $C$ on $N$ items is $S=\{C,C-1,\dots,1\}$, $\rho=1$. $H$ is homogeneous of
+degree $0$ in $p$.
+
+Sort $p_1\ge\dots\ge p_N$, write $a_i=\log p_i$ and $g_k=a_k-a_{k+1}\ge 0$ ($1\le k<N$) for the
+log-gaps. Increasing $g_k$ alone means multiplying $p_1,\dots,p_k$ by a common factor $s>1$.
+
+\section{Results}
+
+\begin{theorem}[tied floor]\label{thm:floor}
+Let $W=A\sqcup D$ with $|D|=n\ge 1$, where every item of $D$ has weight $1$ and item $i\in A$ has
+weight $s\alpha_i$. On the range $J=\{s>0: s\alpha_i\ge 1\ \forall i\in A\}$ the hit probability
+$H(s)$ is nondecreasing, for every row multiset $S$ and every $\rho>0$.
+Equivalently, $\partial H/\partial g_k\ge 0$ at every point of the chamber with
+$p_{k+1}=\dots=p_N$.
+\end{theorem}
+
+\begin{corollary}[floor foliation]\label{cor:floor}
+For $p\in\R^N_{>0}$ and $c\in[\min p,\max p]$ let $p^{\vee c}=(\max(p_i,c))_i$. Then
+$c\mapsto H(p^{\vee c})$ is nonincreasing, from $H(p)$ at $c=\min p$ to $|S|/N$ at $c=\max p$.
+In log-gap coordinates this is the staircase path from uniform that opens $g_1$ to its final value,
+then $g_2$, and so on up to $g_{N-1}$; $H$ increases on every leg.
+\end{corollary}
+
+\begin{theorem}[exact certificates, CLIMB]\label{thm:cert}
+For CLIMB with $N\le 7$ and every $1\le C<N$, and for $N=8$ with $C\le 4$, the hit
+probability is nondecreasing in every log-gap $g_k$ on the whole chamber. Consequently, for these
+$(N,C)$, it is nondecreasing along every log-radial path $p\mapsto p^{\beta}$ ($\beta\ge0$ increasing),
+along every ray from uniform, and along every Box--Cox path.
+\end{theorem}
+
+\begin{conjecture}[log-gap monotonicity]\label{conj:gap}
+For all $W$, $S$, $\rho$ and all $k$, $\partial H/\partial g_k\ge0$ on the chamber. More generally,
+for row multisets $S,T$ the disjointness probability $I_W(S\cup T)/(I_W(S)I_W(T))$ of two independent
+placements is nonincreasing in every $g_k$.
+\end{conjecture}
+
+\section{Proof of Theorem \ref{thm:floor}}
+
+\begin{lemma}[order]\label{lem:order}
+If $p_i\ge p_l$ then $u_i\ge u_l$.
+\end{lemma}
+\begin{proof}
+Composition with the transposition $(i\,l)$ is a bijection between placements with $i\in X$,
+$l\notin X$ and placements with $l\in X$, $i\notin X$. If $i$ sits in row $r$ the weight ratio is
+$(p_i/p_l)^{b_r}\ge1$. Hence $\pi(i\in X,l\notin X)\ge\pi(l\in X,i\notin X)$.
+\end{proof}
+
+\begin{lemma}[recursion]\label{lem:rec}
+If $|W\setminus i|\ge|S|$ then
+\[
+ \frac{u_i}{1-u_i}=\sum_{r\in S}\frac{p_i^{\,b_r}}{Y_{b_r}(W\setminus i,\;S\setminus r)} .
+\]
+\end{lemma}
+\begin{proof}
+Splitting on the row occupied by $i$ gives
+$I_W(S)=I_{W\setminus i}(S)+\sum_r p_i^{b_r}I_{W\setminus i}(S\setminus r)$, and
+$1-u_i=I_{W\setminus i}(S)/I_W(S)$. Divide and use
+$Y_{b_r}(V,S\setminus r)=I_V(S)/I_V(S\setminus r)$.
+\end{proof}
+
+\begin{lemma}[top items gain]\label{lem:U}
+In the setting of Theorem \ref{thm:floor}, for every $S$ and every $i\in A$ the
+inclusion probability $u_i(s)$ is nondecreasing on $J$.
+\end{lemma}
+\begin{proof}
+Induction on $|S|$; the case $S=\emptyset$ is trivial. Fix $i\in A$ and put $V=W\setminus i$,
+$A'=A\setminus i$. If $|V|<|S|$ then $u_i\equiv1$. Otherwise, by Lemma \ref{lem:rec},
+\[
+ \frac{u_i}{1-u_i}=\sum_{r\in S}\frac{\alpha_i^{\,b_r}}{\Phi_r(s)},\qquad
+ \Phi_r(s)=s^{-b_r}\,Y_{b_r}(V,S\setminus r).
+\]
+Fix $r$, write $\rho=b_r$, $S'=S\setminus r$, and let $u'_j$ be the inclusion probabilities of the
+system $(V,S')$. By symmetry the items of $D$ share one value $u'_D$, and
+$\sum_{j\in A'}u'_j+n\,u'_D=|S'|$. Hence
+\[
+ \Phi_r(s)=\sum_{j\in A'}\alpha_j^{\rho}\,(1-u'_j)+s^{-\rho}\,n\,(1-u'_D)
+ =\sum_{j\in A'}\alpha_j^\rho+s^{-\rho}(n-|S'|)-\sum_{j\in A'}\bigl(\alpha_j^\rho-s^{-\rho}\bigr)u'_j(s),
+\]
+and, differentiating and regrouping,
+\[
+ \Phi_r'(s)=-\rho\,s^{-\rho-1}\,n\,(1-u'_D)\;-\;\sum_{j\in A'}\bigl(\alpha_j^\rho-s^{-\rho}\bigr)\,\frac{d u'_j}{ds}\ \le\ 0 .
+\]
+Indeed $du'_j/ds\ge0$ by the induction hypothesis applied to $(V,S')$, and
+$\alpha_j^\rho\ge s^{-\rho}$ because $s\alpha_j\ge1$. Since $\Phi_r>0$, every summand
+$\alpha_i^{b_r}/\Phi_r(s)$ is nondecreasing, so the odds of $i$, and hence $u_i$, are nondecreasing.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:floor}]
+With $A_\rho=\sum_{A}\alpha_i^\rho$ and $n\,u_D=|S|-\sum_A u_i$,
+\[
+ H(s)=\frac{\mathcal N(s)}{\mathcal D(s)},\qquad
+ \mathcal N=|S|+\sum_{i\in A}\bigl((s\alpha_i)^\rho-1\bigr)u_i(s),\qquad \mathcal D=n+s^\rho A_\rho .
+\]
+By Lemma \ref{lem:U} and $(s\alpha_i)^\rho\ge1$ we have
+$\mathcal N'\ge\rho s^{\rho-1}\sum_A\alpha_i^\rho u_i$, so
+\[
+ \mathcal N'\mathcal D-\mathcal N\mathcal D'\ \ge\ \rho s^{\rho-1}\Bigl[n\sum_A\alpha_i^\rho u_i-A_\rho\,n\,u_D\Bigr]
+ =\rho s^{\rho-1}\,n\sum_{i\in A}\alpha_i^\rho\,(u_i-u_D)\ \ge 0
+\]
+by Lemma \ref{lem:order}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:floor}]
+Between consecutive distinct values of $p$ the set $D=\{i:p_i\le c\}$ is constant, and by
+homogeneity $H(p^{\vee c})$ is the quantity $H(s)$ of Theorem \ref{thm:floor} with $s=1/c\in J$.
+$H$ is continuous in $c$, and $p^{\vee \max p}$ is uniform, where $H=|S|/N$.
+\end{proof}
+
+\section{The log-gap cone}
+Let $\mathcal K$ be the cone of directions $da$ that are similarly ordered to $a$, i.e.\ nonnegative
+combinations of the block indicators $e_{[k]}$, $k<N$, modulo constants. Conjecture \ref{conj:gap} says
+$H$ is nondecreasing along every chamber path with velocity in $\mathcal K$. The following all lie
+in $\mathcal K$:
+\begin{itemize}\itemsep0pt
+\item log-radial (tempering) paths, $da_i=a_i\,d\beta$;
+\item rays away from uniform, $p-t\mathbf 1$: $da_i=-dt/p_i$, which is increasing in $p_i$;
+\item Box--Cox paths $(p^{1/m}+\varepsilon)^m$, traversed toward smaller $\varepsilon$;
+\item both one-sided clipping paths $\max(p,c)$ and $\min(p,c)$.
+\end{itemize}
+Schur-convexity in $a$ would mean $\partial_{a_1}H\ge\dots\ge\partial_{a_N}H$, which is strictly
+stronger than nonnegative partial sums and is false (about a quarter of random instances violate it).
+So the log-gap order is the natural weakening of majorization that survives.
+
+\paragraph{Certificates.}
+Write $M=G/F$ with $F=I(S)\,P_\rho$, $G=I(S\cup\{\rho\})$, and $E_k=\sum_{i\le k}p_i\partial_{p_i}$.
+Then $\partial M/\partial g_k\le0$ iff $R_k:=G\,E_kF-F\,E_kG\ge0$. In the gap variables
+$p_i=x_i+\dots+x_N$ (used by Coester for the transposition rule, arXiv:2603.10244) every coefficient
+of every $R_k$ is a nonnegative integer in all cases of Theorem \ref{thm:cert}; this is its proof.
+The script \texttt{gapcert.py} reproduces the computation; the largest case, $(N,C)=(7,6)$, has about $1.1\times10^{7}$ gap monomials for each $k$.
+
+\section{What blocks the general case}
+For a general (untied) lower block $B$ the gap derivative is
+\[
+ \frac{\partial H}{\partial g_k}\ \propto\ P_\rho\sum_j p_j^\rho\,\partial u_j
+ \;+\;\rho\Bigl[P_\rho^B\sum_{A}p_i^\rho u_i-P_\rho^A\sum_{B}p_l^\rho u_l\Bigr].
+\]
+The bracket is $\ge0$ by Lemma \ref{lem:order}. Numerically:
+\begin{itemize}\itemsep0pt
+\item $\partial u_i\ge 0$ for every $i\in A$ always (Lemma \ref{lem:U} appears to hold without ties);
+\item $\partial u_l>0$ occurs for some $l\in B$ in roughly one instance in six, so the first sum
+$\sum_j p_j^\rho\partial u_j$ is negative in about $3\%$ of instances. The cache-content term and the
+request term must therefore be combined; neither is signed alone.
+\end{itemize}
+In terms of $Y_\rho$, Conjecture \ref{conj:gap} is the sharp bound
+$\partial_{\log s}\log Y_\rho(W,S)\le\rho\,\theta$, with $\theta=P^A_\rho/P_\rho$, while the induction
+above proves the weak bound $\partial_{\log s}\log Y_\rho\le\rho$ when $B$ is tied (this is
+$\Phi_r'\le0$). Both bounds hold in all random trials for general $B$. Lemma \ref{lem:rec} expresses
+$Y_\rho(W,S)$ through the quantities $Y_{b_r}(W\setminus j,S\setminus r)$, so an induction for the sharp
+bound is conceivable, but it must be exact at the uniform point, where equality holds.
+
+\section{Numerical record}
+\texttt{verify\_floor.py} checks Lemma \ref{lem:rec} to $10^{-9}$, Lemmas \ref{lem:order} and
+\ref{lem:U} and Theorem \ref{thm:floor} on $6000$ random instances with real exponents ($N\le7$), and
+$3000$ whole floor paths, with no violations. Lemma \ref{lem:U} fails in about $16\%$ of instances if
+the scaled block lies \emph{below} the tied block, so the ordering hypothesis is needed.
+Conjecture \ref{conj:gap} was tested on $80{,}000$ random CLIMB instances ($N\le7$), $12{,}000$
+instances with random real exponents, $12{,}000$ instances of the two-placement form, and by
+Nelder--Mead minimisation over the chamber for $N\le6$; no violation was found.
+\end{document}

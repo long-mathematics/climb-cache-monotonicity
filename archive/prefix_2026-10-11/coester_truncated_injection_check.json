@@ -1,0 +1,65 @@
+[
+  {
+    "N": 3,
+    "C": 1,
+    "word_tuples": 6,
+    "negative_objects_checked": 5,
+    "all_outputs_valid": true,
+    "all_inverses_exact": true,
+    "no_collisions": true
+  },
+  {
+    "N": 3,
+    "C": 2,
+    "word_tuples": 48,
+    "negative_objects_checked": 50,
+    "all_outputs_valid": true,
+    "all_inverses_exact": true,
+    "no_collisions": true
+  },
+  {
+    "N": 4,
+    "C": 1,
+    "word_tuples": 10,
+    "negative_objects_checked": 15,
+    "all_outputs_valid": true,
+    "all_inverses_exact": true,
+    "no_collisions": true
+  },
+  {
+    "N": 4,
+    "C": 2,
+    "word_tuples": 200,
+    "negative_objects_checked": 406,
+    "all_outputs_valid": true,
+    "all_inverses_exact": true,
+    "no_collisions": true
+  },
+  {
+    "N": 4,
+    "C": 3,
+    "word_tuples": 6160,
+    "negative_objects_checked": 12900,
+    "all_outputs_valid": true,
+    "all_inverses_exact": true,
+    "no_collisions": true
+  },
+  {
+    "N": 5,
+    "C": 2,
+    "word_tuples": 600,
+    "negative_objects_checked": 1974,
+    "all_outputs_valid": true,
+    "all_inverses_exact": true,
+    "no_collisions": true
+  },
+  {
+    "N": 5,
+    "C": 3,
+    "word_tuples": 55810,
+    "negative_objects_checked": 197050,
+    "all_outputs_valid": true,
+    "all_inverses_exact": true,
+    "no_collisions": true
+  }
+]

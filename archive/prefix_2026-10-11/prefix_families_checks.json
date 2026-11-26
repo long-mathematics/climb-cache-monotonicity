@@ -1,0 +1,12 @@
+{
+  "status": "all exact direct-injection identity checks passed",
+  "N_range": [
+    2,
+    6
+  ],
+  "equal_exponent_profiles": 60,
+  "equal_exponent_prefixes": 330,
+  "two_level_profiles": 140,
+  "two_level_prefixes": 840,
+  "includes_full_cache_and_zero_total_prefix_boundaries": true
+}

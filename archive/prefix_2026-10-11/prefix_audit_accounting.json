@@ -1,0 +1,66 @@
+{
+  "definition": "K_h=G L_h F-F L_h G; identity=(N,sorted cache exponent tuple,rho,h).",
+  "files": {
+    "prefix_claimed_results.json": {
+      "system_runs": 9,
+      "prefix_polynomial_runs": 32,
+      "distinct_prefix_polynomials": 32,
+      "nonzero_coefficients_across_runs": 447140,
+      "negative_coefficients": 0,
+      "minimum_nonzero_coefficient": 2,
+      "largest_expanded_polynomial": 70070,
+      "independent_original_and_gap_derivative_checks": 7
+    },
+    "prefix_small_results.json": {
+      "system_runs": 52,
+      "prefix_polynomial_runs": 134,
+      "distinct_prefix_polynomials": 134,
+      "nonzero_coefficients_across_runs": 69294,
+      "negative_coefficients": 0,
+      "minimum_nonzero_coefficient": 1,
+      "largest_expanded_polynomial": 2099,
+      "independent_original_and_gap_derivative_checks": 66
+    },
+    "prefix_stress_results.json": {
+      "system_runs": 32,
+      "prefix_polynomial_runs": 101,
+      "distinct_prefix_polynomials": 101,
+      "nonzero_coefficients_across_runs": 3606654,
+      "negative_coefficients": 0,
+      "minimum_nonzero_coefficient": 1,
+      "largest_expanded_polynomial": 338648,
+      "independent_original_and_gap_derivative_checks": 0
+    }
+  },
+  "pairwise_overlaps": [
+    {
+      "files": [
+        "prefix_claimed_results.json",
+        "prefix_small_results.json"
+      ],
+      "prefix_polynomials": 10
+    },
+    {
+      "files": [
+        "prefix_claimed_results.json",
+        "prefix_stress_results.json"
+      ],
+      "prefix_polynomials": 0
+    },
+    {
+      "files": [
+        "prefix_small_results.json",
+        "prefix_stress_results.json"
+      ],
+      "prefix_polynomials": 0
+    }
+  ],
+  "triple_overlap": 0,
+  "union": {
+    "distinct_systems": 89,
+    "distinct_prefix_polynomials": 257,
+    "nonzero_coefficients": 4121157,
+    "negative_coefficients": 0
+  },
+  "all_duplicate_hashes_agree": true
+}

@@ -1,0 +1,19 @@
+# Source provenance
+
+The release combines research from October 11 through November 10, 2026, recovered and audited on November 26, 2026.
+
+| Archive directory | Recovered material | Treatment |
+|---|---|---|
+| `archive/floor_2026-11-09/` | Original uploaded `climb_floor_foliation.tex`, `gapcert.py`, `gapcert_results.log`, `verify_floor.py` | Original bytes preserved; “foliation” terminology corrected in current manuscript |
+| `archive/prefix_2026-10-11/` | Files from the original `climb_prefix_sources_2026_10_11.zip`, recovered through the author's authenticated conversation attachment | Original proofs, scripts and records preserved; repeated-zero injection and miss bound audited |
+| `archive/primitive_2026-11/` | Files from the original `climb_primitive_kernel_progress.zip`, recovered through the author's authenticated conversation attachment | Original structural proofs, support-lifting verifier and partial C=5 records preserved |
+
+`archive/SHA256.json` identifies every preserved file. These files are historical working drafts, not the current claim ledger. Their broad or numerical assertions should not be read independently of `AUDIT.md`.
+
+The consolidated `paper/climb_cache_monotonicity.tex` is newly assembled, not a recovered original. It incorporates audited original arguments, adds a self-contained support-lifting proof reconstructed from the research record, and corrects scope and terminology. Its author and fixed date are Christopher D. Long and November 26, 2026.
+
+The verification scripts were independently reconstructed during the present audit, except `check_whole.py`, which wraps the recovered original whole-catalogue checker and asserts that every reported negative-coefficient count is zero. The floor and injection arguments were read and rederived, and the primitive generator and direct F/G comparison were written before the original later ZIPs were recovered. The resulting primitive coefficient counts agree exactly with the historical table. Fresh records in `results/` are distinct from historical records under `archive/`.
+
+The original separate support-lifting ZIP was not required for this reconstruction: the structural ZIP contains its exact verifier, and the support identity is fully restated and proved in the current paper.
+
+The third-party Coester paper is cited, not redistributed. Private conversation transcripts, browser state, local paths, virtual environments and temporary assets are excluded from this repository.

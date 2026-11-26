@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and this accompanying exact-verification package."
+title: "Floor paths, miss bounds, and finite-support certificates for CLIMB caches"
+authors:
+  - family-names: Long
+    given-names: Christopher D.
+version: 0.1.0
+date-released: 2026-11-26
+type: software
+repository-code: "https://github.com/long-mathematics/climb-cache-monotonicity"
+abstract: "Analytic floor-path and miss-comparison proofs, finite-support lifting, and exact CLIMB log-gap certificates through capacity four. The unrestricted-capacity conjecture remains open."

@@ -1,0 +1,112 @@
+[
+  {
+    "C": 5,
+    "m": 6,
+    "ell": 1,
+    "orbits": 225,
+    "terms": 144330,
+    "negative": 0,
+    "min_nonzero": 2,
+    "sha256": "06c86298356cded2bd19af7f17d1aa07f85d60f3ed53aea549891d2acd129c16"
+  },
+  {
+    "C": 5,
+    "m": 6,
+    "ell": 2,
+    "orbits": 225,
+    "terms": 144330,
+    "negative": 0,
+    "min_nonzero": 2,
+    "sha256": "3da33e0833e1a909e155a550a4e24b5c75ad9f54c1bcf087392ce0b6109f91d4"
+  },
+  {
+    "C": 5,
+    "m": 6,
+    "ell": 3,
+    "orbits": 225,
+    "terms": 144330,
+    "negative": 0,
+    "min_nonzero": 2,
+    "sha256": "2dded06ddf745da62b196f43ee3bbcd8272b4c14235482bb7a32475fc62bd975"
+  },
+  {
+    "C": 5,
+    "m": 6,
+    "ell": 4,
+    "orbits": 225,
+    "terms": 144330,
+    "negative": 0,
+    "min_nonzero": 2,
+    "sha256": "61ebcc9a54b2a2e920d4665baf319929ddb73fb9e1dacf69a26effff35d06aeb"
+  },
+  {
+    "C": 5,
+    "m": 6,
+    "ell": 5,
+    "orbits": 225,
+    "terms": 144330,
+    "negative": 0,
+    "min_nonzero": 2,
+    "sha256": "1cb5ebca62c6725df45a103ca19be4af7c6f776b50b910622a236cbb282e8239"
+  },
+  {
+    "C": 5,
+    "m": 7,
+    "ell": 1,
+    "orbits": 399,
+    "terms": 686663,
+    "negative": 0,
+    "min_nonzero": 6,
+    "sha256": "44816289f126ba088e2779259b0b37dd9a22a611682858afe81e24524bfafb34"
+  },
+  {
+    "C": 5,
+    "m": 7,
+    "ell": 2,
+    "orbits": 399,
+    "terms": 686663,
+    "negative": 0,
+    "min_nonzero": 6,
+    "sha256": "2679ec363523d657a347c85545951289b1aaab4fad4cc2c501d2fec2e7493fda"
+  },
+  {
+    "C": 5,
+    "m": 7,
+    "ell": 3,
+    "orbits": 399,
+    "terms": 686663,
+    "negative": 0,
+    "min_nonzero": 6,
+    "sha256": "cd8dab991f93a77c34de0d86402942b252c99a0b0ac95bdbd372a503cfa6c886"
+  },
+  {
+    "C": 5,
+    "m": 7,
+    "ell": 4,
+    "orbits": 399,
+    "terms": 686663,
+    "negative": 0,
+    "min_nonzero": 6,
+    "sha256": "08c8bbc0f9655ca339873c62410be90bf93de15ffc02dc3489cfc47216c24d68"
+  },
+  {
+    "C": 5,
+    "m": 7,
+    "ell": 5,
+    "orbits": 399,
+    "terms": 686663,
+    "negative": 0,
+    "min_nonzero": 4,
+    "sha256": "7856717b758a81dea3486a4f61a3a416f1afd5aaa8c16dda564f5141ec5d1ba9"
+  },
+  {
+    "C": 5,
+    "m": 7,
+    "ell": 6,
+    "orbits": 399,
+    "terms": 686663,
+    "negative": 0,
+    "min_nonzero": 2,
+    "sha256": "83ee6dc16fe0707ced5b2530b3d6659dc1c6809980abae7c2ae057cd2d08208b"
+  }
+]

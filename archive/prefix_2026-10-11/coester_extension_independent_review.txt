@@ -1,0 +1,89 @@
+Independent review of the repeated-zero Coester extension
+11 October 2026
+
+Reviewer: temperature_countersearch branch
+Reviewed source: coester_truncated_extension.tex
+
+VERDICT: the injection, the strict-level per-item consequence, the
+factor-two miss bound, its fixed-(N,C) sharpness, and the stated beta>=1
+fixed-request extension are mathematically sound. No correction is needed
+to these arguments.
+
+1. The new issue, repeated zero lengths, is handled correctly. If the
+marked lower word has length L=0, it is the only zero word included in
+the forward active chain; all intermediate positive lengths are unique.
+Receiver words cyclically acquire the next receiver's old length, and
+the highest receiver acquires U. The word j acquires L. Thus the length
+multiset, including zero multiplicity, is preserved.
+
+2. Alphabet constraints are preserved. Tail-step buffer letters are >=j;
+exchange-step buffer letters are >=i_t>k; the original inserted letter
+is k. Hence every buffer letter is >=k, making concatenation to a receiver
+indexed <=k admissible. Exchanged words receive b_t>=j>i_t. Word j only
+loses a suffix, so its alphabet remains valid.
+
+3. The inverse identifies U without ambiguity. The highest receiver's
+new word has length U and ends in k<j. Every output word of length strictly
+between L and U ends at least j: receivers other than the highest end in
+a removed b_t, exchange words end in b_t, and tail-index words have their
+own alphabet index >j. All these positive lengths are unique. Consequently
+the smallest output length >L ending below j is exactly U.
+
+4. The recovered active set {j} union {a:L<new_length(a)<=U} is exact.
+For L=0 it excludes all untouched zero words. Its receiver indices are
+precisely those <=k. Ordering receivers by new length identifies the marked
+input i as the first receiver and recovers each old receiver length by
+shifting the new lengths down one receiver. Reverse buffer operations then
+recover all exchanged letters and the suffix of word j uniquely.
+This establishes injectivity within each fixed coefficient problem (j,d).
+
+5. The coefficient sets have the correct multiplicities. For fixed d,
+the missing letter is uniquely determined by a word tuple's count vector.
+The negative side retains the marked lower item i, and summing possible
+i correctly represents the coefficient of sum_(i<j)(p_i-p_j) times the
+strict-inversion indicator. The positive side needs no extra marked slot
+or zero-word ordering. The model's zero levels are genuinely tied.
+
+6. The statewise matching bound has the correct direction. Match each
+omitted top-C item i to a cached tail item j. Every pair has i<j and
+lambda_i=0<lambda_j, and its cost p_i-p_j is nonnegative. Each matched
+term appears in the full tail strict-inversion sum. Subtracting matched
+terms leaves a sum of nonnegative ordered differences. Therefore
+M-T <= sum_(j>C) s_j^+ <= T, proving M<=2T.
+
+The same subtraction proves the stronger coefficient statement:
+    2TZ-G = sum_(j>C)(p_j Z-Z s_j^+)
+             + [sum_(j>C)Z s_j^+-(G-TZ)].
+The first sum is gap-positive by the injection. Choose the matching
+deterministically from label sets; it is independent of p. The bracket
+is then a sum, state by state, of leftover differences p_i-p_j with i<j,
+each multiplied by a monomial having nonnegative gap coefficients.
+Thus 2TZ-G has nonnegative gap coefficients.
+
+7. The sharpness argument is valid for every fixed N>C>=1. As tail
+weights are epsilon times fixed positive constants of sum V, the top-only
+partition is Z_0>0. The first-order tail-request term is epsilon V Z_0.
+The first-order cache-tail term must put that item at exponent 1. Summing
+the omitted top request's weight expands the exponent 1 column of Z_0 and
+gives a second epsilon V Z_0. Thus the miss/static ratio tends to 2.
+For C=1 the displayed minor permanent is the empty permanent, equal to 1.
+
+8. The beta>=1 extension is valid for real beta. Apply the per-item
+theorem to q_i=p_i^beta, divide by q_j, and use
+    (p_i/p_j)^beta-1 >= beta*(p_i/p_j-1).
+It yields the fixed-request bound s_j^+(p)<=p_j/beta and M_beta/T<=1+1/beta.
+The theorem on q requires positive strengths, not integer strengths, so
+noninteger beta creates no gap in this reasoning. The statement keeps
+request cost weights p fixed. It neither proves monotonicity in beta nor
+the local thermal half-unit inequality. Sharpness for beta>1 is not claimed.
+
+Independent finite checks, not using the injection implementation:
+- 29 complete per-item gap polynomials for six systems, including N6,C4
+  and repeated-zero systems N5,C1 and N6,C1;
+- 6 complete gap polynomials for 2TZ-G formed directly from states;
+- 27 exact profiles checking 133 per-item inequalities, including
+  beta=1,2,3,3/2,5/4, with direct statewise cost matching checks;
+- 4 exact sparse-tail examples whose miss/static ratios approach2.
+All pass. See coester_extension_independent_audit.py/.json for the precise
+counts and reproducible arithmetic. These checks supplement the written
+proof and are not used as substitutes for it.

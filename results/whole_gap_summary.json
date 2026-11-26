@@ -1,0 +1,6 @@
+{
+  "whole_derivative_polynomials": 91,
+  "nonzero_coefficients": 83951246,
+  "negative_coefficients": 0,
+  "scope": "Every 2 <= N <= 7 and 1 <= C < N, every proper cut."
+}

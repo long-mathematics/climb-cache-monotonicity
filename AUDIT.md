@@ -1,0 +1,52 @@
+# Proof audit and claim ledger
+
+Audit date: November 26, 2026. Author: Christopher D. Long. The current manuscript consolidates recovered October and November drafts. The proofs were read line by line, key identities rederived, and independent implementations written before comparison with the recovered later code. This is a mathematical and computational audit within the research workflow, not a report of external peer review.
+
+| Claim | Status and evidence | Limits |
+|---|---|---|
+| CLIMB stationary product law | Established background; detailed-balance proof included | Finite positive request probabilities; stationary performance |
+| Inclusion probabilities ordered like strengths | Transposition bijection; strict when strengths differ and 0 < C < N | Positive row exponents |
+| Tied-floor scaling and floor paths | Analytic induction audited; odds recursion and derivative regrouping rederived; 150 exact checks | Lower block must be tied and minimal; empty/full caches constant |
+| Unique uniform minimum | Proved; also follows directly from inclusion order and rearrangement | Not advertised as the main novelty |
+| Repeated-zero per-item bound | Coester's injection adapted with explicit inverse; 212,401 exhaustive input checks | Strict level inversions only; zeros are not artificially ranked |
+| Sharp factor-two static miss ratio | Statewise matching plus per-item bound; permanent expansion proves sharpness for each fixed N > C | Standard CLIMB, same-capacity static comparator |
+| Tempered ratio ≤ 1 + 1/β | Convexity inequality applied to per-item bound; 180 exact comparisons include integer β | β ≥ 1; requests fixed; no temperature-monotonicity conclusion |
+| Finite-support lifting | Exact grouping by union of hit and miss supports; six larger-catalogue checks | Fixed C needs all supports C+1 through 2C+1 |
+| Strict log-gap monotonicity, C ≤ 4, all N | Computer-assisted proof: all 60 required kernels; 2,711,745 nonzero coefficients; no negatives | General C remains open |
+| Radial and log-radial monotonicity, C ≤ 4 | Chain rule and increasing log-gaps; strict away from uniform | Floor theorem also proves two-level cases at every C |
+| Nonnegative log-gap derivatives, all N ≤ 7 | Original whole-polynomial checker replayed: 91 derivatives, 83,951,246 nonzero coefficients, no negatives | Includes C=5,6 only for these finite catalogue sizes; does not prove all-N capacity five |
+| Maximal-support kernel positivity | Explicit analytic positive decomposition; 20 exact polynomial identities checked | Handles no-overlap family, not all kernels |
+| First two non-baseline gap layers | Analytic matching-moment calculation independently rederived; 310 linear and 1,048 quadratic coefficients checked | Does not control degree-three-or-higher layers |
+| Capacity-five certificates at supports 6,7 | Original sources and historical records recovered; not a premise of the main theorem | Supports 8,9,10 remain uncertified in this release; no all-N C=5 claim |
+| General log-gap/radial/log-radial monotonicity | Open | Finite evidence is not promoted to a theorem |
+| Arbitrary two-placement disjointness log-gap monotonicity | Open | Single-request floor theorem does not prove it |
+| Monotonicity in cache temperature with requests fixed | Open in this work | A decreasing upper bound is not a monotonicity proof |
+
+## Proof issues resolved or explicitly prevented
+
+1. **Repeated exponents remain labelled.** Partition functions count injective assignments of labelled rows. Treating equal exponents as an unlabelled set would change multiplicities in the request partition and certificates.
+2. **Floor paths coalesce.** For example, the paths from `(4,2,1)` and `(4,2,3/2)` meet when the floor reaches 2. They are not a global foliation by disjoint leaves. Strict decrease only holds on the nontrivial interval for a nonuniform vector and 0 < C < N.
+3. **The floor induction uses a tied minimum block.** It cannot be applied at an arbitrary interior log-gap cut. The theorem therefore does not settle general log-gap monotonicity by itself.
+4. **Repeated zero words need a different active set.** The inverse uses `{j} ∪ {a : L < |w̃_a| ≤ U}`. Using the full closed length interval when L=0 would incorrectly include untouched zeros. The exchange step is nonempty because its step index is at least 2.
+5. **Finite-cache CLIMB is not the front-C marginal of a full Transposition list.** Its exponents are `C,...,1,0,...,0`. The new consequence is obtained by adapting Coester's map, not by assuming equality of these two laws.
+6. **Support components require their own checks.** Nonnegative coefficients of a whole derivative polynomial after gap substitution do not imply nonnegativity of every support component. The fresh verifier checks the primitive kernels separately.
+7. **The number 2 is not a bound for arbitrary request/cache exponent combinations.** For a one-slot law with cache exponent β<1 and ordinary requests, strengths `(1,ε)` give an unbounded static-miss ratio as ε→0. The paper supplies the exact expression.
+8. **Capacity-five scope was overstated in one historical summary.** The actual structural draft covers supports 6,7 and analytically 11; it explicitly leaves 8,9,10. The consolidated text retains the narrower valid statement.
+
+## Exact counterexamples
+
+- **Ordinary majorization:** for C=3 and the probability vectors `p=(4/5,9/50,1/100,1/100)` and `q=(9/10,2/25,1/100,1/100)`, q majorizes p, but `H(p)-H(q)=7229787433884/15346933948827845 > 0`. This is an exact example of a previously known failure, not a novelty claim.
+- **Individual exponent-shape positivity:** C=3, support 6, split 1, shape `(4,3,1,0,0,0)` contributes −6 to the coefficient of `x1^4 x2^3 x3`. The complete primitive kernel has coefficient +234 there. A proof must permit compensation between shapes.
+- **Ranking uncached zeros:** the recovered October draft gives a strict-level versus artificial-rank counterexample; the current theorem avoids artificial order among uncached labels.
+
+## Verification mechanics
+
+The primary orbit generator and direct F/G reference use different combinatorial constructions. Both use FLINT for exact polynomial arithmetic. Thus agreement is meaningful implementation evidence but is not a formally verified proof assistant development. Coefficient signs and integer multiplicities are the computational theorem's trusted finite calculation. SHA-256 hashes provide integrity records, not mathematical proof by themselves.
+
+The floor theorem and repeated-zero injection are analytic proofs. Their finite checks supplement the arguments and do not establish universal quantifiers by extrapolation. Real exponents in the floor theorem are covered analytically; the exact rational test suite deliberately uses integral exponents to avoid numerical approximations.
+
+The full current `make check` also passed in a fresh CPython 3.13.18 environment with python-flint 0.9.0 after the initial CPython 3.14 run. The committed machine-readable certificate metadata records the fresh replay environment.
+
+## Attribution and priority
+
+Coester's Algorithm 1 is credited precisely. The only adaptation claimed for that argument is repeated zero lengths and the resulting finite-cache consequences. The standard CLIMB law, non-Schur behavior and previous eventual-Zipf result are credited to earlier work. The audit checked these primary sources and the current Coester version but did not establish exhaustive priority for every consequence. A specialist literature review remains appropriate before a journal submission.

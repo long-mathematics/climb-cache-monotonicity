@@ -1,0 +1,61 @@
+# CLIMB cache monotonicity
+
+Research manuscript and exact verification code by Christopher D. Long, November 26, 2026.
+
+[Read the manuscript](paper/climb_cache_monotonicity.pdf) · [LaTeX source](paper/climb_cache_monotonicity.tex) · [Claim ledger and proof audit](AUDIT.md) · [Source provenance](PROVENANCE.md)
+
+The manuscript establishes:
+
+- **Every capacity:** strict monotonicity along coalescing lower-floor paths for product-form injective placements, with arbitrary positive real row and request exponents. Empty/full caches are degenerate constant cases.
+- **Standard CLIMB:** a sharp miss-probability ratio of at most **2** against the optimal static cache of the same capacity. This extends Christian Coester's word injection to repeated zero lengths; the injection is credited to Coester.
+- **Tempered cache laws:** ratio at most **1 + 1/β**, for β ≥ 1, with request weights held fixed. This bound does not prove temperature monotonicity.
+- **Every catalogue size, capacities 1–4:** strict log-gap monotonicity, hence radial and log-radial monotonicity, via support lifting and 60 exact polynomial certificates.
+- **Every capacity:** positive maximal-support primitive kernels and positive first and second non-baseline gap-degree layers.
+
+The unrestricted log-gap conjecture remains open. Capacity five is **not** established for every catalogue size. A false individual-exponent-shape strengthening and an exact majorization counterexample are documented.
+
+## Reproduce
+
+Use Python 3.10 or newer, `python-flint==0.9.0`, and (for the PDF) a TeX installation with `latexmk`.
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+make check PYTHON=.venv/bin/python
+make pdf
+```
+
+`make check` regenerates the 60 primitive certificates, verifies the word injection and inverse exhaustively on the listed finite domains, performs rational floor/odds/miss checks, and verifies structural identities. It writes machine-readable records to `results/`. The complete check uses exact integers or rational numbers; floating-point sampling is not a premise of a theorem.
+
+Fresh verification totals:
+
+| Check | Result |
+|---|---:|
+| Required primitive kernels through capacity 4 | 60 |
+| Nonzero gap coefficients checked | 2,711,745 |
+| Negative coefficients | 0 |
+| Word-map inputs, exact inverse and collision checks | 212,401 |
+| First / second layer coefficients | 310 / 1,048 |
+| Maximal-support polynomial identities | 20 |
+| Larger-catalogue support-lifting evaluations | 6 |
+| Exact floor/odds-recursion instances | 150 |
+| Exact miss comparisons at β = 1, 2, 3 | 180 |
+| Additional whole derivatives for every N ≤ 7 | 91 |
+| Nonzero coefficients in additional whole checks | 83,951,246 |
+
+The primary generator uses overlap matchings and exponent-orbit multiplicities. An independent reference implementation constructs `F = Z P`, `G`, and the derivative polynomial directly, without the hit-numerator cancellation. Full polynomial equality is checked for all supports through capacity 3 and for capacity 4 at supports 5 and 6.
+
+Coefficient hashes serialize nonzero terms in descending lexicographic exponent order, as comma-separated exponents, a colon, the integer coefficient, and a newline. SHA-256 records identify the checked polynomial; the verifier actually checks every coefficient's sign.
+
+```sh
+# Optional historical whole-catalogue check, considerably slower:
+make extended-check PYTHON=.venv/bin/python
+```
+
+## Attribution and scope
+
+CLIMB's stationary law and its failure of ordinary majorization monotonicity are established background; see Vanichpun and Makowski, *Comparing strength of locality of reference*, INFOCOM 2004. The per-item comparison uses the sign-eliminating word injection of [Christian Coester, arXiv:2603.10244](https://arxiv.org/abs/2603.10244). The adaptation here singles out one active zero-length word and excludes untouched zeros when constructing the inverse. No claim is made to originate Coester's injection or his full-list comparison.
+
+The archive contains recovered earlier research drafts and code. Those files are preserved unchanged and may contain superseded terminology or broader historical claims. The consolidated manuscript and `AUDIT.md` govern this release. Mathematical audit and exact replay do not constitute an exhaustive priority search or external peer review.
+
+No private chat exports, local environment, browser downloads, or credentials are included in this repository.

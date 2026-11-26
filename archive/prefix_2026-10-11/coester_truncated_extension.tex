@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calL}{\mathcal L}
+\title{Coester's injection with repeated zero lengths:\\a sharp factor-two bound for finite CLIMB}
+\author{Working proof and audit}
+\date{11 October 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Attribution and scope.}
+The injection below is Christian Coester's Algorithm 1 from
+\emph{Transposition is Nearly Optimal for IID List Update},
+\href{https://arxiv.org/abs/2603.10244}{arXiv:2603.10244v1},
+with one extension: zero word lengths may be repeated. The active-set
+definition in the inverse excludes untouched zero words. This extension
+gives a finite-cache consequence that is not asserted in the cited paper.
+It concerns a performance ratio, and does not prove the radial derivative
+or conditional-entropy covariance conjectures.
+
+\section{The truncated staircase law}
+Fix $1\le C<N$ and positive strengths $p_1\ge\cdots\ge p_N$; normalization
+is unnecessary until interpreting costs as probabilities. Write
+\[
+ \calL_{N,C}:=\left\{\lambda\in\{0,1,\ldots,C\}^N:
+ \begin{array}{l}\text{each of $1,\ldots,C$ occurs once;}\\
+ \text{$0$ occurs $N-C$ times}\end{array}\right\},
+\]
+\[
+ Z_C(p)=\sum_{\lambda\in\calL_{N,C}}\prod_{a=1}^N p_a^{\lambda_a}.
+\]
+The finite CLIMB stationary distribution assigns probability
+$Z_C^{-1}\prod_a p_a^{\lambda_a}$ to $\lambda$.
+An item is cached exactly when $\lambda_a>0$; larger $\lambda_a$ means a
+position nearer the front. In particular, uncached items have a common
+level $0$, with no imposed order among them.
+
+\begin{theorem}[Per-item bound with strict level inversions]\label{thm:strict}
+For every $j$,
+\[
+ s_j^+:=\sum_{i<j}(p_i-p_j)\Prb(\lambda_j>\lambda_i)\le p_j.
+\]
+More strongly, after $p_i=\sum_{h=i}^N x_h$, every coefficient of
+\[
+ p_jZ_C(p)-
+ \sum_{\lambda\in\calL_{N,C}}
+ \biggl[\sum_{i<j}(p_i-p_j)\one_{\lambda_i<\lambda_j}\biggr]
+ \prod_{a=1}^N p_a^{\lambda_a}
+\]
+is nonnegative.
+\end{theorem}
+
+\section{Coefficient sets and the extended injection}
+Let $D=C(C+1)/2$ and fix a multi-index $d$ of total degree $D+1$.
+Let $\Sigma_a=\{a,a+1,\ldots,N\}$.
+A word tuple $w=(w_1,\ldots,w_N)$ is admissible if $w_a\in\Sigma_a^*$ and
+$(|w_1|,\ldots,|w_N|)\in\calL_{N,C}$.
+Its letter counts record the monomial obtained by expanding
+$\prod_a(\sum_{h=a}^N x_h)^{|w_a|}$.
+
+The positive coefficient counts admissible tuples $w$ with letter-count
+vector $d-e_h$ for some $h\ge j$. Denote this set by $B$.
+The negative coefficient counts pairs $(w,i)$ where $i<j$,
+$|w_i|<|w_j|$, and the letter-count vector is $d-e_k$ for some
+$i\le k<j$. Denote this set by $A$.
+For any given tuple and $d$, the deficit letter is unique, so neither
+set requires an additional marked deficit letter.
+We construct an injection $A\hookrightarrow B$.
+
+\subsection*{Forward map}
+For an input $(w,i)$, recover its deficit $k\in[i,j-1]$, and set
+\[
+ L=|w_i|,\qquad U=|w_j|,\qquad m=U-L\ge1.
+\]
+Set $i_1=i$. For $t=2,\ldots,m$, let $i_t$ be the unique index with
+$|w_{i_t}|=L+t-1$. Such an index exists and is unique because every
+positive length $1,\ldots,C$ occurs once. Thus the active indices are
+\[
+ \{j,i_1,\ldots,i_m\}.
+\]
+If $L=0$, all zero words other than the marked word $w_i$ remain untouched.
+This is the sole change to Coester's forward-map setup.
+
+Split
+\[
+ w_j=\widetilde w_j b_1\cdots b_m,
+ \qquad |\widetilde w_j|=L,
+ \qquad b_t\ge j.
+\]
+Initialize a buffer $v$ to the one-letter word $k$, and process
+$t=m,m-1,\ldots,1$ as follows.
+\begin{enumerate}
+\item If $i_t>j$, leave $w_{i_t}$ unchanged and prepend $b_t$ to $v$.
+\item If $k<i_t<j$, write $w_{i_t}=u a_t$, set
+      $\widetilde w_{i_t}=u b_t$, and prepend $a_t$ to $v$.
+\item If $i_t\le k$, set $\widetilde w_{i_t}=w_{i_t}v$ and reset
+      $v$ to the one-letter word $b_t$.
+\end{enumerate}
+All other words remain unchanged.
+The exchange word in the second case is nonempty: $i_1=i\le k$, so an
+exchange step has $t\ge2$ and original length $L+t-1\ge1$.
+
+Every alphabet constraint is preserved. Exchange words receive letters
+$b_t\ge j>i_t$. Receiver words have indices at most $k$, and all letters
+that can enter the buffer are at least $k$.
+
+The receiver words cyclically take the original lengths of the next
+larger receiver words, with the largest taking $U$, while $w_j$ takes
+length $L$. Nonreceivers keep their lengths. Therefore the multiset of
+lengths is preserved, including its repeated zero lengths.
+
+Since $i_1=i\le k$, the last step is a receiver step and leaves
+$v=b_1$. All other removed letters are reinserted, while the original
+deficit letter $k$ is inserted once. The output consequently has
+letter-count vector $d-e_{b_1}$ with $b_1\ge j$, and belongs to $B$.
+
+\subsection*{Inverse and the repeated-zero issue}
+The following gives a unique preimage for every output in the image.
+First recover $b_1$ as the deficit letter of the output and set
+$L=|\widetilde w_j|$.
+Let $U$ be the smallest output length strictly larger than $L$ whose
+word ends in a letter less than $j$; let $k$ be that last letter.
+The first forward receiver step creates exactly such a word of length
+$U$, ending in $k$. Every output word of a length strictly between $L$
+and $U$ ends in a letter at least $j$. Since all these lengths are
+positive and unique, this recovers $U$ and $k$ unambiguously.
+
+Recover the active index set by the formula
+\[
+ \boxed{\quad
+ J=\{j\}\cup\{a:L<|\widetilde w_a|\le U\}.
+ \quad}
+\]
+When $L=0$, this formula excludes precisely the untouched zero words.
+When $L>0$, it is equivalent to Coester's original active-set definition,
+because $j$ is the unique output word of length $L$.
+
+The receiver indices are $J\cap\{1,\ldots,k\}$. Write them as
+$r_1,\ldots,r_s$ in order of increasing output length.
+Recover the marked input index as $i=r_1$ and the original lengths by
+\[
+ \ell_{\rm old}(r_1)=L,
+ \qquad \ell_{\rm old}(r_{q+1})=|\widetilde w_{r_q}| (q<s),
+ \qquad \ell_{\rm old}(j)=U.
+\]
+Nonreceiver active indices keep their output lengths.
+These rules recover the unique indices $i_t$ of original lengths
+$L+t-1$.
+
+Initialize a reverse buffer to $b_1$ and process $t=1,\ldots,m$.
+For a receiver, the current buffer is the one-letter word $b_t$;
+split its output word at the recovered original length, retain the
+prefix as the original word, and set the buffer to the removed suffix.
+For a tail step, take $b_t$ from the first buffer letter, remove it,
+and keep the word unchanged.
+For an exchange, take $b_t$ from the output word's final letter,
+replace that letter by the first buffer letter $a_t$, and remove
+$a_t$ from the buffer.
+Finally restore $w_j=\widetilde w_jb_1\cdots b_m$ and leave all indices
+outside $J$ unchanged. Each operation reverses its corresponding
+forward step. Thus the preimage is unique.
+
+This proves $|A|\le|B|$ for each coefficient and establishes
+Theorem~\ref{thm:strict}.
+
+\section{A sharp universal factor-two miss bound}
+Let $A=\{1,\ldots,C\}$ be the optimal static cache, and let
+$T=\sum_{j>C}p_j$. Write $M=\E\sum_{i:\lambda_i=0}p_i$ for the
+unnormalized CLIMB miss rate; actual miss probabilities divide $M$
+and $T$ by the common total strength $\sum_i p_i$.
+
+\begin{corollary}[Sharp miss-ratio bound]\label{cor:two}
+For all $N>C\ge1$ and all positive request probabilities,
+\[
+ \boxed{\qquad M\le 2T,\qquad
+ \frac{\textnormal{CLIMB miss probability}}
+      {\textnormal{optimal static miss probability}}\le2.\qquad}
+\]
+For every fixed $N>C\ge1$, the supremum of this ratio is $2$.
+Moreover, if $G=Z_CM$ is the miss numerator, the polynomial
+$2TZ_C-G$ has nonnegative coefficients in ordered gap variables.
+\end{corollary}
+
+\begin{proof}
+In any cache state, the set $A\setminus\mathrm{cache}$ of omitted
+top-$C$ items and the set $\mathrm{cache}\setminus A$ of cached tail
+items have the same cardinality. Match them by any bijection.
+For every matched pair $(i,j)$, $i\le C<j$ and
+$\lambda_i=0<\lambda_j$, so $p_i-p_j\ge0$.
+Consequently, statewise,
+\begin{align*}
+ \sum_{i\in A\setminus\mathrm{cache}}p_i
+ -\sum_{j\in\mathrm{cache}\setminus A}p_j
+ &=\sum_{(i,j)\,\mathrm{matched}}(p_i-p_j)\\
+ &\le \sum_{j>C}\sum_{i<j}
+       (p_i-p_j)\one_{\lambda_i<\lambda_j}.
+\end{align*}
+Taking expectations and using Theorem~\ref{thm:strict} gives
+\[
+ M-T\le\sum_{j>C}s_j^+\le\sum_{j>C}p_j=T.
+\]
+For the coefficient assertion, fix any matching rule depending only
+on the cache state and labels. Subtracting the matched pairs from
+the full tail inversion sum leaves a sum of individual differences
+$p_i-p_j$ with $i<j$. Each has nonnegative gap coefficients, as does
+every state weight. Thus
+\[
+ 2TZ_C-G
+ =\sum_{j>C}(p_jZ_C-Z_Cs_j^+)
+  +Z_C\sum_{j>C}s_j^+-(G-TZ_C)
+\]
+is a sum of polynomials with nonnegative gap coefficients, by
+Theorem~\ref{thm:strict} and the statewise remainder just described.
+
+For sharpness, fix positive top weights $u_1,\ldots,u_C$ and positive
+tail weights $v_{C+1},\ldots,v_N$, put $p_i=u_i$ for $i\le C$ and
+$p_j=\varepsilon v_j$ for $j>C$, and let $V=\sum_{j>C}v_j$.
+For sufficiently small $\varepsilon$, these top items are the static
+optimum. The top-only partition is
+\[
+ Z_0=\operatorname{per}\bigl[u_i^r\bigr]_{i,r=1}^C>0.
+\]
+Then $Z_C=Z_0+O(\varepsilon)$.
+The direct tail requests from top-only states contribute
+$\varepsilon VZ_0$ to the miss numerator.
+Every first-order state containing a tail item places that item in
+the unique exponent-$1$ slot. If top item $i$ is omitted, its
+contribution to the good-item miss numerator is
+\[
+ \varepsilon V u_i
+ \operatorname{per}\bigl[u_a^r\bigr]_{a\ne i,\ r=2,\ldots,C}.
+\]
+Summing over $i$ gives another $\varepsilon VZ_0$ by expansion of the
+exponent-$1$ column. All other contributions are $O(\varepsilon^2)$.
+Thus the full miss numerator is
+$2\varepsilon VZ_0+O(\varepsilon^2)$, while
+$T Z_C=\varepsilon VZ_0+O(\varepsilon^2)$.
+Their ratio tends to $2$. Normalizing the weights does not change it.
+\end{proof}
+
+\begin{corollary}[A bound depending on inverse temperature]
+Keep the request strengths $p$ fixed and replace the cache law by
+\[
+ \Prb_\beta(\lambda)\ \propto\ \prod_i p_i^{\beta\lambda_i},
+ \qquad \beta\ge1.
+\]
+Then
+\[
+ \sum_{i<j}(p_i-p_j)\Prb_\beta(\lambda_j>\lambda_i)
+ \le\frac{p_j}{\beta},
+ \qquad
+ \frac{M_\beta}{T}\le1+\frac1\beta.
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:strict} to $q_i=p_i^\beta$ and divide its
+per-item inequality by $q_j$. Since $r^\beta-1\ge\beta(r-1)$ for
+$r\ge1$ and $\beta\ge1$, the first assertion follows. Repeat the
+matching argument in Corollary~\ref{cor:two} for the second.
+\end{proof}
+This changes the Gibbs law while keeping the weights used to assess
+miss cost equal to $p$. The assertion is a family of bounds at fixed
+temperatures, and does not assert monotonicity of $M_\beta$.
+For $0<\beta<1$, even the two-item capacity-one model has unbounded
+static-miss ratio as $p_2/p_1\downarrow0$.
+
+\paragraph{What this rules out.}
+An $86$-fold ratio, or an unbounded ratio as either $N$ or $C$ varies,
+is incompatible with the standard finite CLIMB stationary law and
+the static cache using the same capacity. No parameters for the
+quoted numerical example were supplied, so the source of that
+discrepancy cannot be identified from the claim alone.
+The qualification ``standard'' matters: in the generalized model
+with capacity $1$, cache exponent $1$, and request exponent $\rho>1$,
+strengths $(1,\varepsilon)$ give a static-miss ratio asymptotic to
+$\varepsilon^{1-\rho}$, which is unbounded. Thus the parameters of
+the quoted experiment are needed before diagnosing it as an error.
+
+\section{Companion audit facts}
+
+\begin{proposition}[Capacity one additive gap]
+For $C=1$ and normalized ordered probabilities,
+\[
+ \max_p\left(p_1-\sum_i p_i^2\right)=\frac{N-1}{4N}.
+\]
+It is attained at $p_1=(N+1)/(2N)$ and $p_i=1/(2N)$ for $i>1$.
+\end{proposition}
+\begin{proof}
+At fixed $p_1=t$, Cauchy--Schwarz gives
+$\sum_{i>1}p_i^2\ge(1-t)^2/(N-1)$, with equality at equal tails.
+Maximizing $t-t^2-(1-t)^2/(N-1)$ gives the stated point and value.
+\end{proof}
+
+\paragraph{A larger capacity can increase the additive gap.}
+For $N=3$ and $p=(2/5,2/5,1/5)$, the static-hit-minus-CLIMB-hit gap
+is $1/25$ at capacity $1$ and $3/35$ at capacity $2$.
+The strict probability vector $(41/100,39/100,1/5)$ also gives an
+increase, from $249/5000$ to $2396/27995$.
+These examples concern a fixed probability vector; they do not
+decide whether the supremum over all vectors decreases with capacity.
+
+\paragraph{Full Transposition and finite CLIMB.}
+When $C=N-1$, the cache together with its unique omitted label forms
+a full list. A hit performs the same adjacent swap as Transposition;
+a miss swaps that unique final label with its predecessor. Thus the
+Markov chains themselves coincide. The gladiator chain has the same
+stationary law, but a different transition kernel. For $C<N-1$,
+the padded exponents are $(C,\ldots,1,0,\ldots,0)$, and this is
+not the front-$C$ marginal of a full Transposition list.
+
+\paragraph{The full-list additive constant.}
+For normalized full-list probabilities, Coester's original per-item
+bound and inversion decomposition imply the pointwise refinement
+\[
+ \E[\mathrm{Cost}]-\mathrm{OPT}
+ =\sum_{j=2}^N s_j\le1-p_1\le1-1/N.
+\]
+Let $a_N$ be the supremum of this excess over all positive probability
+vectors of length $N$. Appending one vanishing-probability item shows
+$a_{N+1}\ge a_N$: the new item tends to the last position and the
+old stationary law is recovered, since shifting all old exponents
+by one contributes only a common factor.
+Thus $a_N$ has a limit in $[0,1]$. Numerical maxima through $N=7$
+do not establish that this limit is strictly below $1$.
+For fixed finite blocks with vanishing cross-block inversions, the
+conditional law on block-respecting orders factorizes into the
+Transposition laws within the blocks: exponent offsets contribute
+only common factors. The total excess then tends to a mass-weighted
+sum of the internal block excesses. Separating fixed blocks therefore
+does not sum their unweighted excess constants. This argument gives
+no uniform conclusion when the number or sizes of blocks increase.
+
+\paragraph{Why strict levels matter.}
+The theorem excludes comparisons between two uncached items at level
+$0$. If those labels are artificially ordered uniformly, the literal
+rank version can fail. For $C=1$, $N=3$, and
+$(p_1,p_2,p_3)=(16,3,1)/20$, the padded-exponent law gives
+\[
+ (p_1-p_3)\Prb(\pi(3)<\pi(1))
+ +(p_2-p_3)\Prb(\pi(3)<\pi(2))
+ =\frac{111}{800}>\frac1{20}=p_3.
+\]
+Indeed these inversion probabilities are respectively $1/8$ and
+$9/20$. This does not contradict Theorem~\ref{thm:strict}.
+
+\paragraph{Arbitrary decreasing exponents require qualification.}
+For two items, exponent gap $d>0$ and probability ratio $r=p_1/p_2$
+give inversion probability $1/(1+r^d)$. A per-item bound $s_2\le p_2$
+is equivalent to $r-1\le1+r^d$. It fails in general if $0<d<1$:
+take exponents $(3/2,1)$ and probabilities $(9/10,1/10)$ to obtain
+$s_2=1/5>1/10$.
+This counterexample does not decide the extension to strictly
+decreasing integer exponents, or to all adjacent gaps at least $1$.
+
+\section{Independent finite check}
+The accompanying script \texttt{coester\_truncated\_injection\_check.py}
+implements both directions of the map and enumerates all negative
+objects for
+\[
+ (N,C)=(3,1),(3,2),(4,1),(4,2),(4,3),(5,2),(5,3).
+\]
+Across $212{,}400$ objects it verifies the output alphabet constraints,
+length multiset, degree-vector deficit, exact inverse, and absence of
+collisions within each fixed $(j,d)$ coefficient problem.
+These checks supplement the proof; the theorem is not inferred from
+finite enumeration.
+
+\end{document}

@@ -1,0 +1,184 @@
+{
+  "provenance": "Direct labeled-slot injection enumeration, independently compared with original and gap polynomial evaluations.",
+  "records": [
+    {
+      "N": 3,
+      "b": [
+        1
+      ],
+      "p": [
+        3,
+        2,
+        1
+      ],
+      "h": 1,
+      "exact_numerator": 144,
+      "prefix_log_derivative": "1/9"
+    },
+    {
+      "N": 3,
+      "b": [
+        1
+      ],
+      "p": [
+        3,
+        2,
+        1
+      ],
+      "h": 2,
+      "exact_numerator": 96,
+      "prefix_log_derivative": "2/27"
+    },
+    {
+      "N": 4,
+      "b": [
+        1,
+        2,
+        3
+      ],
+      "p": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "h": 1,
+      "exact_numerator": 246681600,
+      "prefix_log_derivative": "876/13475"
+    },
+    {
+      "N": 4,
+      "b": [
+        1,
+        2,
+        3
+      ],
+      "p": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "h": 2,
+      "exact_numerator": 397670400,
+      "prefix_log_derivative": "15534/148225"
+    },
+    {
+      "N": 4,
+      "b": [
+        1,
+        2,
+        3
+      ],
+      "p": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "h": 3,
+      "exact_numerator": 370329600,
+      "prefix_log_derivative": "14466/148225"
+    },
+    {
+      "N": 6,
+      "b": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "p": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "h": 1,
+      "exact_numerator": 824941443907224000,
+      "prefix_log_derivative": "29228367485375/473356127049001"
+    },
+    {
+      "N": 6,
+      "b": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "p": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "h": 2,
+      "exact_numerator": 1455019834915160640,
+      "prefix_log_derivative": "51552573515985/473356127049001"
+    },
+    {
+      "N": 6,
+      "b": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "p": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "h": 3,
+      "exact_numerator": 1766439977250820032,
+      "prefix_log_derivative": "62586450441143/473356127049001"
+    },
+    {
+      "N": 6,
+      "b": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "p": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "h": 4,
+      "exact_numerator": 1538421122311343424,
+      "prefix_log_derivative": "54507551102301/473356127049001"
+    },
+    {
+      "N": 6,
+      "b": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "p": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "h": 5,
+      "exact_numerator": 683623095298416000,
+      "prefix_log_derivative": "24221339827750/473356127049001"
+    }
+  ]
+}

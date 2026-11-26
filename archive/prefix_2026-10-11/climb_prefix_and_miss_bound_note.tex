@@ -1,0 +1,673 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,51,77}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\calL}{\mathcal L}
+\title{\vspace{-1em}\textcolor{ink}{CLIMB: prefix monotonicity and a sharp miss bound}\\[.4em]
+\large A repeated-zero extension of Coester's injection,\\an all-catalogue two-slot proof, and the thermal boundary}
+\author{Research note and independent mathematical audit}
+\date{11 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the standard finite CLIMB stationary law, we extend Coester's sign-eliminating word injection to its repeated zero exponents. This proves a strict-level per-item comparison and the sharp universal bound that the CLIMB miss probability is at most twice that of the optimal static cache of the same capacity. For the cache law with exponents multiplied by $\beta\ge1$, while request weights remain fixed, the bound improves to $1+1/\beta$. Separately, we prove analytically that every proper prefix logarithmic popularity tilt strictly increases the two-slot hit probability at every nonconstant positive profile, for every catalogue size. Independent exact computations reproduce all nine reported finite prefix certificates. These results do not prove the universal conditional-entropy covariance sign or the half-unit thermal inequality. The final section gives the remaining temperature-sensitive cofactor comparison explicitly.
+\end{abstract}
+
+\paragraph{Status and attribution.}
+The universal results proved here concern the miss bound and capacity-two prefix monotonicity. The word injection is Coester's Algorithm~1, with the repeated-zero extension and inverse described below; no independent invention of his map is claimed. The finite-cache consequence and the two-slot derivative proof are derived in this investigation. A comprehensive prior-art determination for these consequences has not been completed. All numerical observations are identified as such.
+
+
+
+\paragraph{Attribution and scope.}
+The injection below is Christian Coester's Algorithm 1 from
+\emph{Transposition is Nearly Optimal for IID List Update},
+\href{https://arxiv.org/abs/2603.10244}{arXiv:2603.10244v1},
+with one extension: zero word lengths may be repeated. The active-set
+definition in the inverse excludes untouched zero words. This extension
+gives a finite-cache consequence that is not asserted in the cited paper.
+It concerns a performance ratio, and does not prove the radial derivative
+or conditional-entropy covariance conjectures.
+
+\section{The truncated staircase law}
+Fix $1\le C<N$ and positive strengths $p_1\ge\cdots\ge p_N$; normalization
+is unnecessary until interpreting costs as probabilities. Write
+\[
+ \calL_{N,C}:=\left\{\lambda\in\{0,1,\ldots,C\}^N:
+ \begin{array}{l}\text{each of $1,\ldots,C$ occurs once;}\\
+ \text{$0$ occurs $N-C$ times}\end{array}\right\},
+\]
+\[
+ Z_C(p)=\sum_{\lambda\in\calL_{N,C}}\prod_{a=1}^N p_a^{\lambda_a}.
+\]
+The finite CLIMB stationary distribution assigns probability
+$Z_C^{-1}\prod_a p_a^{\lambda_a}$ to $\lambda$.
+An item is cached exactly when $\lambda_a>0$; larger $\lambda_a$ means a
+position nearer the front. In particular, uncached items have a common
+level $0$, with no imposed order among them.
+
+\begin{theorem}[Per-item bound with strict level inversions]\label{thm:strict}
+For every $j$,
+\[
+ s_j^+:=\sum_{i<j}(p_i-p_j)\Prb(\lambda_j>\lambda_i)\le p_j.
+\]
+More strongly, after $p_i=\sum_{h=i}^N x_h$, every coefficient of
+\[
+ p_jZ_C(p)-
+ \sum_{\lambda\in\calL_{N,C}}
+ \biggl[\sum_{i<j}(p_i-p_j)\one_{\lambda_i<\lambda_j}\biggr]
+ \prod_{a=1}^N p_a^{\lambda_a}
+\]
+is nonnegative.
+\end{theorem}
+
+\section{Coefficient sets and the extended injection}
+Let $D=C(C+1)/2$ and fix a multi-index $d$ of total degree $D+1$.
+Let $\Sigma_a=\{a,a+1,\ldots,N\}$.
+A word tuple $w=(w_1,\ldots,w_N)$ is admissible if $w_a\in\Sigma_a^*$ and
+$(|w_1|,\ldots,|w_N|)\in\calL_{N,C}$.
+Its letter counts record the monomial obtained by expanding
+$\prod_a(\sum_{h=a}^N x_h)^{|w_a|}$.
+
+The positive coefficient counts admissible tuples $w$ with letter-count
+vector $d-e_h$ for some $h\ge j$. Denote this set by $B$.
+The negative coefficient counts pairs $(w,i)$ where $i<j$,
+$|w_i|<|w_j|$, and the letter-count vector is $d-e_k$ for some
+$i\le k<j$. Denote this set by $A$.
+For any given tuple and $d$, the deficit letter is unique, so neither
+set requires an additional marked deficit letter.
+We construct an injection $A\hookrightarrow B$.
+
+\subsection*{Forward map}
+For an input $(w,i)$, recover its deficit $k\in[i,j-1]$, and set
+\[
+ L=|w_i|,\qquad U=|w_j|,\qquad m=U-L\ge1.
+\]
+Set $i_1=i$. For $t=2,\ldots,m$, let $i_t$ be the unique index with
+$|w_{i_t}|=L+t-1$. Such an index exists and is unique because every
+positive length $1,\ldots,C$ occurs once. Thus the active indices are
+\[
+ \{j,i_1,\ldots,i_m\}.
+\]
+If $L=0$, all zero words other than the marked word $w_i$ remain untouched.
+This is the sole change to Coester's forward-map setup.
+
+Split
+\[
+ w_j=\widetilde w_j b_1\cdots b_m,
+ \qquad |\widetilde w_j|=L,
+ \qquad b_t\ge j.
+\]
+Initialize a buffer $v$ to the one-letter word $k$, and process
+$t=m,m-1,\ldots,1$ as follows.
+\begin{enumerate}
+\item If $i_t>j$, leave $w_{i_t}$ unchanged and prepend $b_t$ to $v$.
+\item If $k<i_t<j$, write $w_{i_t}=u a_t$, set
+      $\widetilde w_{i_t}=u b_t$, and prepend $a_t$ to $v$.
+\item If $i_t\le k$, set $\widetilde w_{i_t}=w_{i_t}v$ and reset
+      $v$ to the one-letter word $b_t$.
+\end{enumerate}
+All other words remain unchanged.
+The exchange word in the second case is nonempty: $i_1=i\le k$, so an
+exchange step has $t\ge2$ and original length $L+t-1\ge1$.
+
+Every alphabet constraint is preserved. Exchange words receive letters
+$b_t\ge j>i_t$. Receiver words have indices at most $k$, and all letters
+that can enter the buffer are at least $k$.
+
+The receiver words cyclically take the original lengths of the next
+larger receiver words, with the largest taking $U$, while $w_j$ takes
+length $L$. Nonreceivers keep their lengths. Therefore the multiset of
+lengths is preserved, including its repeated zero lengths.
+
+Since $i_1=i\le k$, the last step is a receiver step and leaves
+$v=b_1$. All other removed letters are reinserted, while the original
+deficit letter $k$ is inserted once. The output consequently has
+letter-count vector $d-e_{b_1}$ with $b_1\ge j$, and belongs to $B$.
+
+\subsection*{Inverse and the repeated-zero issue}
+The following gives a unique preimage for every output in the image.
+First recover $b_1$ as the deficit letter of the output and set
+$L=|\widetilde w_j|$.
+Let $U$ be the smallest output length strictly larger than $L$ whose
+word ends in a letter less than $j$; let $k$ be that last letter.
+The first forward receiver step creates exactly such a word of length
+$U$, ending in $k$. Every output word of a length strictly between $L$
+and $U$ ends in a letter at least $j$. Since all these lengths are
+positive and unique, this recovers $U$ and $k$ unambiguously.
+
+Recover the active index set by the formula
+\[
+ \boxed{\quad
+ J=\{j\}\cup\{a:L<|\widetilde w_a|\le U\}.
+ \quad}
+\]
+When $L=0$, this formula excludes precisely the untouched zero words.
+When $L>0$, it is equivalent to Coester's original active-set definition,
+because $j$ is the unique output word of length $L$.
+
+The receiver indices are $J\cap\{1,\ldots,k\}$. Write them as
+$r_1,\ldots,r_s$ in order of increasing output length.
+Recover the marked input index as $i=r_1$ and the original lengths by
+\[
+ \ell_{\rm old}(r_1)=L,
+ \qquad \ell_{\rm old}(r_{q+1})=|\widetilde w_{r_q}| (q<s),
+ \qquad \ell_{\rm old}(j)=U.
+\]
+Nonreceiver active indices keep their output lengths.
+These rules recover the unique indices $i_t$ of original lengths
+$L+t-1$.
+
+Initialize a reverse buffer to $b_1$ and process $t=1,\ldots,m$.
+For a receiver, the current buffer is the one-letter word $b_t$;
+split its output word at the recovered original length, retain the
+prefix as the original word, and set the buffer to the removed suffix.
+For a tail step, take $b_t$ from the first buffer letter, remove it,
+and keep the word unchanged.
+For an exchange, take $b_t$ from the output word's final letter,
+replace that letter by the first buffer letter $a_t$, and remove
+$a_t$ from the buffer.
+Finally restore $w_j=\widetilde w_jb_1\cdots b_m$ and leave all indices
+outside $J$ unchanged. Each operation reverses its corresponding
+forward step. Thus the preimage is unique.
+
+This proves $|A|\le|B|$ for each coefficient and establishes
+Theorem~\ref{thm:strict}.
+
+\section{A sharp universal factor-two miss bound}
+Let $A=\{1,\ldots,C\}$ be the optimal static cache, and let
+$T=\sum_{j>C}p_j$. Write $M=\E\sum_{i:\lambda_i=0}p_i$ for the
+unnormalized CLIMB miss rate; actual miss probabilities divide $M$
+and $T$ by the common total strength $\sum_i p_i$.
+
+\begin{corollary}[Sharp miss-ratio bound]\label{cor:two}
+For all $N>C\ge1$ and all positive request probabilities,
+\[
+ \boxed{\qquad M\le 2T,\qquad
+ \frac{\textnormal{CLIMB miss probability}}
+      {\textnormal{optimal static miss probability}}\le2.\qquad}
+\]
+For every fixed $N>C\ge1$, the supremum of this ratio is $2$.
+Moreover, if $G=Z_CM$ is the miss numerator, the polynomial
+$2TZ_C-G$ has nonnegative coefficients in ordered gap variables.
+\end{corollary}
+
+\begin{proof}
+In any cache state, the set $A\setminus\mathrm{cache}$ of omitted
+top-$C$ items and the set $\mathrm{cache}\setminus A$ of cached tail
+items have the same cardinality. Match them by any bijection.
+For every matched pair $(i,j)$, $i\le C<j$ and
+$\lambda_i=0<\lambda_j$, so $p_i-p_j\ge0$.
+Consequently, statewise,
+\begin{align*}
+ \sum_{i\in A\setminus\mathrm{cache}}p_i
+ -\sum_{j\in\mathrm{cache}\setminus A}p_j
+ &=\sum_{(i,j)\,\mathrm{matched}}(p_i-p_j)\\
+ &\le \sum_{j>C}\sum_{i<j}
+       (p_i-p_j)\one_{\lambda_i<\lambda_j}.
+\end{align*}
+Taking expectations and using Theorem~\ref{thm:strict} gives
+\[
+ M-T\le\sum_{j>C}s_j^+\le\sum_{j>C}p_j=T.
+\]
+For the coefficient assertion, fix any matching rule depending only
+on the cache state and labels. Subtracting the matched pairs from
+the full tail inversion sum leaves a sum of individual differences
+$p_i-p_j$ with $i<j$. Each has nonnegative gap coefficients, as does
+every state weight. Thus
+\[
+ 2TZ_C-G
+ =\sum_{j>C}(p_jZ_C-Z_Cs_j^+)
+  +Z_C\sum_{j>C}s_j^+-(G-TZ_C)
+\]
+is a sum of polynomials with nonnegative gap coefficients, by
+Theorem~\ref{thm:strict} and the statewise remainder just described.
+
+For sharpness, fix positive top weights $u_1,\ldots,u_C$ and positive
+tail weights $v_{C+1},\ldots,v_N$, put $p_i=u_i$ for $i\le C$ and
+$p_j=\varepsilon v_j$ for $j>C$, and let $V=\sum_{j>C}v_j$.
+For sufficiently small $\varepsilon$, these top items are the static
+optimum. The top-only partition is
+\[
+ Z_0=\operatorname{per}\bigl[u_i^r\bigr]_{i,r=1}^C>0.
+\]
+Then $Z_C=Z_0+O(\varepsilon)$.
+The direct tail requests from top-only states contribute
+$\varepsilon VZ_0$ to the miss numerator.
+Every first-order state containing a tail item places that item in
+the unique exponent-$1$ slot. If top item $i$ is omitted, its
+contribution to the good-item miss numerator is
+\[
+ \varepsilon V u_i
+ \operatorname{per}\bigl[u_a^r\bigr]_{a\ne i,\ r=2,\ldots,C}.
+\]
+Summing over $i$ gives another $\varepsilon VZ_0$ by expansion of the
+exponent-$1$ column. All other contributions are $O(\varepsilon^2)$.
+Thus the full miss numerator is
+$2\varepsilon VZ_0+O(\varepsilon^2)$, while
+$T Z_C=\varepsilon VZ_0+O(\varepsilon^2)$.
+Their ratio tends to $2$. Normalizing the weights does not change it.
+\end{proof}
+
+\begin{corollary}[A bound depending on inverse temperature]
+Keep the request strengths $p$ fixed and replace the cache law by
+\[
+ \Prb_\beta(\lambda)\ \propto\ \prod_i p_i^{\beta\lambda_i},
+ \qquad \beta\ge1.
+\]
+Then
+\[
+ \sum_{i<j}(p_i-p_j)\Prb_\beta(\lambda_j>\lambda_i)
+ \le\frac{p_j}{\beta},
+ \qquad
+ \frac{M_\beta}{T}\le1+\frac1\beta.
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:strict} to $q_i=p_i^\beta$ and divide its
+per-item inequality by $q_j$. Since $r^\beta-1\ge\beta(r-1)$ for
+$r\ge1$ and $\beta\ge1$, the first assertion follows. Repeat the
+matching argument in Corollary~\ref{cor:two} for the second.
+\end{proof}
+This changes the Gibbs law while keeping the weights used to assess
+miss cost equal to $p$. The assertion is a family of bounds at fixed
+temperatures, and does not assert monotonicity of $M_\beta$.
+For $0<\beta<1$, even the two-item capacity-one model has unbounded
+static-miss ratio as $p_2/p_1\downarrow0$.
+
+\paragraph{What this rules out.}
+An $86$-fold ratio, or an unbounded ratio as either $N$ or $C$ varies,
+is incompatible with the standard finite CLIMB stationary law and
+the static cache using the same capacity. No parameters for the
+quoted numerical example were supplied, so the source of that
+discrepancy cannot be identified from the claim alone.
+The qualification ``standard'' matters: in the generalized model
+with capacity $1$, cache exponent $1$, and request exponent $\rho>1$,
+strengths $(1,\varepsilon)$ give a static-miss ratio asymptotic to
+$\varepsilon^{1-\rho}$, which is unbounded. Thus the parameters of
+the quoted experiment are needed before diagnosing it as an error.
+
+\section{Companion audit facts}
+
+\begin{proposition}[Capacity one additive gap]
+For $C=1$ and normalized ordered probabilities,
+\[
+ \max_p\left(p_1-\sum_i p_i^2\right)=\frac{N-1}{4N}.
+\]
+It is attained at $p_1=(N+1)/(2N)$ and $p_i=1/(2N)$ for $i>1$.
+\end{proposition}
+\begin{proof}
+At fixed $p_1=t$, Cauchy--Schwarz gives
+$\sum_{i>1}p_i^2\ge(1-t)^2/(N-1)$, with equality at equal tails.
+Maximizing $t-t^2-(1-t)^2/(N-1)$ gives the stated point and value.
+\end{proof}
+
+\paragraph{A larger capacity can increase the additive gap.}
+For $N=3$ and $p=(2/5,2/5,1/5)$, the static-hit-minus-CLIMB-hit gap
+is $1/25$ at capacity $1$ and $3/35$ at capacity $2$.
+The strict probability vector $(41/100,39/100,1/5)$ also gives an
+increase, from $249/5000$ to $2396/27995$.
+These examples concern a fixed probability vector; they do not
+decide whether the supremum over all vectors decreases with capacity.
+
+\paragraph{Full Transposition and finite CLIMB.}
+When $C=N-1$, the cache together with its unique omitted label forms
+a full list. A hit performs the same adjacent swap as Transposition;
+a miss swaps that unique final label with its predecessor. Thus the
+Markov chains themselves coincide. The gladiator chain has the same
+stationary law, but a different transition kernel. For $C<N-1$,
+the padded exponents are $(C,\ldots,1,0,\ldots,0)$, and this is
+not the front-$C$ marginal of a full Transposition list.
+
+\paragraph{The full-list additive constant.}
+For normalized full-list probabilities, Coester's original per-item
+bound and inversion decomposition imply the pointwise refinement
+\[
+ \E[\mathrm{Cost}]-\mathrm{OPT}
+ =\sum_{j=2}^N s_j\le1-p_1\le1-1/N.
+\]
+Let $a_N$ be the supremum of this excess over all positive probability
+vectors of length $N$. Appending one vanishing-probability item shows
+$a_{N+1}\ge a_N$: the new item tends to the last position and the
+old stationary law is recovered, since shifting all old exponents
+by one contributes only a common factor.
+Thus $a_N$ has a limit in $[0,1]$. Numerical maxima through $N=7$
+do not establish that this limit is strictly below $1$.
+For fixed finite blocks with vanishing cross-block inversions, the
+conditional law on block-respecting orders factorizes into the
+Transposition laws within the blocks: exponent offsets contribute
+only common factors. The total excess then tends to a mass-weighted
+sum of the internal block excesses. Separating fixed blocks therefore
+does not sum their unweighted excess constants. This argument gives
+no uniform conclusion when the number or sizes of blocks increase.
+
+\paragraph{Why strict levels matter.}
+The theorem excludes comparisons between two uncached items at level
+$0$. If those labels are artificially ordered uniformly, the literal
+rank version can fail. For $C=1$, $N=3$, and
+$(p_1,p_2,p_3)=(16,3,1)/20$, the padded-exponent law gives
+\[
+ (p_1-p_3)\Prb(\pi(3)<\pi(1))
+ +(p_2-p_3)\Prb(\pi(3)<\pi(2))
+ =\frac{111}{800}>\frac1{20}=p_3.
+\]
+Indeed these inversion probabilities are respectively $1/8$ and
+$9/20$. This does not contradict Theorem~\ref{thm:strict}.
+
+\paragraph{Arbitrary decreasing exponents require qualification.}
+For two items, exponent gap $d>0$ and probability ratio $r=p_1/p_2$
+give inversion probability $1/(1+r^d)$. A per-item bound $s_2\le p_2$
+is equivalent to $r-1\le1+r^d$. It fails in general if $0<d<1$:
+take exponents $(3/2,1)$ and probabilities $(9/10,1/10)$ to obtain
+$s_2=1/5>1/10$.
+This counterexample does not decide the extension to strictly
+decreasing integer exponents, or to all adjacent gaps at least $1$.
+
+\section{Independent finite check}
+The accompanying script \texttt{coester\_truncated\_injection\_check.py}
+implements both directions of the map and enumerates all negative
+objects for
+\[
+ (N,C)=(3,1),(3,2),(4,1),(4,2),(4,3),(5,2),(5,3).
+\]
+Across $212{,}400$ objects it verifies the output alphabet constraints,
+length multiset, degree-vector deficit, exact inverse, and absence of
+collisions within each fixed $(j,d)$ coefficient problem.
+These checks supplement the proof; the theorem is not inferred from
+finite enumeration.
+
+
+\section{Prefix monotonicity for a two-slot cache}
+
+
+Let $p_1\ge\cdots\ge p_N>0$, $s=\sum_i p_i$, and
+$P_j=\sum_i p_i^j$. For CLIMB capacity two, an ordered pair $(i,j)$,
+$i\ne j$, has stationary weight $p_i^2p_j$. Write
+\[
+ Z=sP_2-P_3,\qquad
+ F=sP_3+P_2^2-2P_4,\qquad
+ G=sZ=s^2P_2-sP_3.
+\]
+The normalized hit probability is $H=F/G$. Define
+$\mathcal D_h=\sum_{i\le h}p_i\partial_{p_i}$.
+
+\begin{theorem}\label{thm:main}
+For every $N\ge3$ and every $1\le h<N$,
+\[
+ \mathcal D_hH\ge0.
+\]
+Equality holds precisely when all $p_i$ are equal. More strongly, for
+nonconstant ordered $p$, the individual logarithmic derivatives
+$p_i\partial_{p_i}H$ consist of a nonempty positive block, possibly
+a zero block, and a nonempty negative block, in that order.
+For $N=2$, $H=1$ and all derivatives vanish.
+\end{theorem}
+
+The proof has two parts. First the derivative of a largest item is
+positive because the direct request contribution controls the only
+negative conditional-rank contribution. A cubic identity then converts
+this largest-item statement into all the prefix inequalities.
+
+\subsection{The largest-item derivative}
+
+Fix one largest coordinate $x$, and denote the remaining coordinates
+by $y_1,\ldots,y_{N-1}$, so that $0<y_j\le x$. Put
+\[
+ a=\sum_jy_j,\quad b=\sum_jy_j^2,\quad d=\sum_jy_j^3,
+ \quad e=\sum_jy_j^4,\quad c=ab-d.
+\]
+Then $c>0$ when $N\ge3$, and $Z=ax^2+bx+c$, $s=x+a$.
+Let $R$ be the unnormalized sum of the two cached popularities.
+The score for the log-tilt of $x$ is a random variable $L\in\{2,1,0\}$,
+according as $x$ occupies the quadratic slot, the linear slot, or is
+absent. The three unnormalized group weights and conditional rewards are
+\[
+ \begin{array}{c|ccc}
+ L&2&1&0\\ \hline
+ \text{weight}&ax^2&bx&c\\[2pt]
+ \E[R\mid L]&f_2=x+b/a&f_1=x+d/b&
+ f_0=(ad+b^2-2e)/c.
+ \end{array}
+\]
+We have $f_1\ge f_2$, since $ad\ge b^2$. Also $f_2\ge f_0$.
+To see the latter assertion, condition on $x$ being absent. The expected
+popularity in the quadratic slot is at most $x$. The expected popularity
+in the linear slot is
+\[
+ \frac{b^2-e}{c}\le\frac ba,
+\]
+because
+\[
+ ae-bd=\sum_{j<k}y_jy_k(y_j+y_k)(y_j-y_k)^2\ge0.
+\]
+Consequently the only possibly negative contribution in the three-group
+covariance is the pair $L=2,1$, and
+\begin{equation}\label{eq:covbound}
+ Z^2\Cov(R,L)\ge
+ (ax^2)(bx)(f_2-f_1)
+ =-x^3(ad-b^2)
+ =-x^3\sum_{j<k}y_jy_k(y_j-y_k)^2.
+\end{equation}
+
+Let $q_i$ denote cache inclusion probabilities. The exact hit/request
+split for the largest item's log-tilt is
+\begin{equation}\label{eq:split}
+ x\partial_xH
+ =\frac{x}{s^2}\sum_jy_j(q_x-q_j)+\frac1s\Cov(R,L).
+\end{equation}
+For capacity two, replacing one selected label gives the exact identity
+\[
+ q_x-q_j=\frac{x-y_j}{Z}
+            \sum_{k\ne j}y_k(x+y_j+y_k).
+\]
+Pairing $(j,k)$ with $(k,j)$ in the request term therefore gives
+\[
+ \frac{x}{s^2}\sum_jy_j(q_x-q_j)
+ =\frac{x}{s^2Z}\sum_{j<k}y_jy_k
+       (2x-y_j-y_k)(x+y_j+y_k).
+\]
+Together with \eqref{eq:covbound}, this yields
+\begin{equation}\label{eq:lower}
+ s^2Z^2 x\partial_xH\ge
+ x\sum_{j<k}y_jy_k
+ \left[Z(2x-y_j-y_k)(x+y_j+y_k)
+            -s x^2(y_j-y_k)^2\right].
+\end{equation}
+
+It remains to prove that each square bracket is nonnegative. For a fixed
+pair $y,z$, retain only the three coordinates $x,y,z$ and write
+\[
+ s_3=x+y+z,\qquad
+ Z_3=x^2(y+z)+x(y^2+z^2)+yz(y+z).
+\]
+The quantity $Z/s=P_2-P_3/s$ increases when an additional positive
+coordinate $u$ is included: if the old sum and third moment are $s_0,V_0$,
+the increment is
+\[
+ \frac{s_0u^2}{s_0+u}+\frac{uV_0}{s_0(s_0+u)}>0.
+\]
+Thus $Z/s\ge Z_3/s_3$. Since $2x-y-z\ge0$, the desired square bracket,
+divided by $s$, is at least
+\begin{align*}
+ &(2x-y-z)Z_3-x^2(y-z)^2\\
+ &\quad=(y+z)\left\{
+ x\bigl[(x^2-y^2)+(x^2-z^2)\bigr]
+       +yz\bigl[(x-y)+(x-z)\bigr]\right\}\\
+ &\quad\ge0.
+\end{align*}
+This is strictly positive if $y<x$ or $z<x$.
+For a nonconstant profile with $N\ge3$, at least one of the pairs in
+\eqref{eq:lower} contains such a coordinate, and all pair weights are
+positive. Therefore
+\begin{equation}\label{eq:largest}
+ x\partial_xH>0
+ \qquad\text{for every largest coordinate of a nonconstant profile.}
+\end{equation}
+
+\subsection{A common cubic controls the signs}
+
+Direct differentiation of $H=F/G$ gives
+\begin{equation}\label{eq:cubic}
+ G^2 p_i\partial_{p_i}H=p_i Q(p_i),
+ \qquad
+ Q(t)=A+Bt+3s(F+G)t^2-8Gt^3,
+\end{equation}
+where
+\[
+ A=(F+G)P_3-2FsP_2,\qquad B=4GP_2-2Fs^2.
+\]
+The constant term $A$ is strictly negative. Indeed, set
+$q=P_3/(sP_2)$. The identity
+\[
+ sP_2F-P_3G=s(P_2^3-2P_2P_4+P_3^2)
+\]
+has a strictly positive right side, since
+\[
+ P_2^3-2P_2P_4+P_3^2
+ =\sum_{i\ne j}p_i^4p_j^2
+   +2\sum_{i<j}p_i^3p_j^3
+   +6\sum_{i<j<k}p_i^2p_j^2p_k^2>0.
+\]
+Hence $q<H$. Since $H\le1$,
+\[
+ A=GsP_2\bigl[(1+H)q-2H\bigr]
+   <GsP_2H(H-1)\le0.
+\]
+
+The descending coefficient signs of $Q$ are
+$(-,+,\operatorname{sign}B,-)$, with the zero coefficient omitted if
+necessary. Descartes' rule of signs gives at most two positive roots,
+counting multiplicity. For a nonconstant profile, \eqref{eq:largest}
+gives $Q(p_1)>0$, whereas $Q(0)=A<0$ and $Q(t)\to-\infty$ as
+$t\to\infty$. Therefore $Q$ has exactly two distinct positive roots
+$r_-<p_1<r_+$, is negative below $r_-$, and is positive between the roots.
+Every actual coordinate is at most $p_1$, so \eqref{eq:cubic} gives
+the asserted single sign change in the ordered derivatives. Ties at
+$r_-$ give zero derivatives and cause no difficulty.
+
+Finally $H$ is homogeneous of degree zero, so
+$\sum_i p_i\partial_{p_i}H=0$. The positive block is nonempty by
+\eqref{eq:largest}, and thus the negative block is also nonempty.
+Every proper prefix sum is strictly positive: before the negative block
+this follows from the first positive term, and within the negative block
+it follows by subtracting a strictly negative suffix from the zero total.
+At the constant profile symmetry and homogeneity give every individual
+derivative zero. This proves Theorem~\ref{thm:main}.
+
+\paragraph{Scope.}
+The theorem is pointwise for all positive ordered profiles and all
+catalogue sizes, with the actual CLIMB exponents $(2,1)$. It does not
+assert a coefficientwise gap certificate or arbitrary unequal exponents.
+The cubic argument is specific to capacity two; no corresponding
+sign pattern or prefix theorem in higher capacity is asserted here.
+
+
+\section{What the prefix certificates establish}
+For arbitrary positive cache exponents $b=(b_1,\ldots,b_C)$ and request exponent $\rho$, let
+\[
+ I_b(p)=\sum_{\phi:[C]\hookrightarrow[N]}\prod_{r=1}^C p_{\phi(r)}^{b_r},
+ \quad P_\rho=\sum_i p_i^\rho,
+ \quad F_*=I_bP_\rho,\quad G_*=I_{(b,\rho)},\quad H=1-G_*/F_*.
+\]
+The ordinary CLIMB case is $b=(C,\ldots,1)$ and $\rho=1$.
+Define $L_h=\sum_{i\le h}p_i\partial_{p_i}$. Its exact polynomial numerator is
+\[
+ K_h=G_*L_hF_*-F_*L_hG_*=F_*^2L_hH.
+\]
+The gap expansion uses $p_i=x_i+\cdots+x_N$. In these variables,
+\[
+ L_h=\sum_{i<h}x_i\partial_{x_i}
+      +(x_h+\cdots+x_N)\partial_{x_h}.
+\]
+Thus this is distinct from the additive uniformization derivative.
+
+\paragraph{Independent reproduction.}
+All nine reported systems were checked from their defining sums:
+\[
+ (N,C)=(3,1),(3,2),(4,2),(4,3),(5,2),(5,3),(5,4),(6,3),(6,4).
+\]
+They yield $32$ proper-prefix polynomials with $447\,140$ nonzero gap coefficients, all positive, with smallest nonzero coefficient $2$. The largest polynomial has $70\,070$ monomials. Additional small and unequal-exponent audits give, after removing overlaps, $89$ distinct exponent systems, $257$ distinct prefix polynomials, and $4\,121\,157$ nonzero coefficients with no negative coefficient. These are finite certificates, not a universal proof.
+
+\paragraph{The exact radial implication.}
+For any degree-zero differentiable $H$, put $v_i=\dot p_i/p_i$. Abel summation and homogeneity give
+\[
+ \frac{dH}{dt}=\sum_{h=1}^{N-1}(v_h-v_{h+1})L_hH.
+\]
+Therefore universal prefix positivity would cover every path with ordered relative growth $v_1\ge\cdots\ge v_N$. For log-radial paths $p_i(\beta)\propto e^{\beta a_i}$, the differences are $a_h-a_{h+1}$. For normalized ordinary radial paths $p_i(t)=N^{-1}+t(a_i-N^{-1})$, $t>0$, one has
+\[
+ v_i=\frac1t\left(1-\frac1{Np_i(t)}\right),
+\]
+which is also ordered. The analytic two-slot theorem consequently proves strict monotonicity along both nonconstant radial paths. It proves the stronger prefix statement directly; it is not being claimed as a first proof of the previously established two-slot radial case.
+
+\paragraph{Checks of the analytic proof.}
+Independent symbolic and exact state calculations verify the cubic identity, the moment identity proving its negative constant term, the three-item factorization, and the largest-coordinate bounds. The companion checker records $496$ exact profiles and $2\,693$ proper-prefix derivatives for catalogue sizes $2$ through $8$, including tied and full-cache boundary cases. The proof itself holds for every $N$ and does not depend on these finite checks.
+
+\section{The universal thermal target remains open}
+Let the tag have parameter zero and let its $C-1$ competitors have parameters $b_j\ge0$. For ranks $1,\ldots,C$, write
+\[
+ Z_r(t)=\per(e^{tb_js})_{j\in[C-1],\ s\in[C]\setminus\{r\}},
+ \quad q_r(t)=\frac{Z_r(t)}{\sum_sZ_s(t)},
+ \quad H_r(t)=\log Z_r(t)-t\partial_t\log Z_r(t).
+\]
+Here $H_r$ is the conditional Shannon entropy of the labeled competitor assignment. The desired sign is
+\[
+ (E_{\min})\qquad \Cov_{q(t)}(R,H_R(t))\le0.
+\]
+The existing reciprocal-column comparison proves log-concavity of $(Z_r(t))_r$ at every fixed $t$. Its pointwise temperature derivative does not have the needed sign. Neither the factor-two bound nor the prefix derivative certificates resolve this issue.
+
+A precise temperature-sensitive target is the normalized cofactor power-mean law
+\[
+ \nu_{t,r}=\frac{Z_r(t)^{1/t}}{\sum_sZ_s(t)^{1/t}},\qquad 0<t\le1.
+\]
+For every fixed rank function $f$,
+\[
+ \frac{d}{dt}\E_{\nu_t} f(R)
+ =-\frac1{t^2}\Cov_{\nu_t}(f(R),H_R(t)).
+\]
+The conjecture that these laws increase in increasing-concave order would give $E_{\min}$ at $t=1$; even its mean-only version would suffice. In terms of reciprocal-column slopes
+\[
+ v_j(t)=\frac1t\log\frac{Z_j(t)}{Z_{j+1}(t)},\qquad
+ W_j(t)=\Cov_{\nu_t}(R,\one_{\{R>j\}}),
+\]
+the missing assertion is the weighted derivative inequality
+\[
+ \boxed{\qquad \sum_{j=1}^{C-1}W_j(t)v_j'(t)\le0,
+ \qquad b\ge0,\quad0<t\le1.\qquad}
+\]
+The static facts $0\le v_1\le\cdots\le v_{C-1}$ and $\sum_jv_j=\sum_jb_j$ do not by themselves supply this derivative sign.
+
+\paragraph{Why a pointwise derivative shortcut fails.}
+For $C=4$ and $b=(0,0,\log4)$, put $\delta_2(t)=2\log Z_2(t)-\log Z_1(t)-\log Z_3(t)$. Direct calculation gives
+\[
+ \delta_2(1)=\log\frac{729}{644}>0,
+ \qquad \delta_2'(1)=-\frac{313}{13041}\log4<0.
+\]
+Thus a positive static reciprocal defect can decrease with inverse temperature. Any successful proof must permit compensation between ranks.
+
+\paragraph{Connection to the sharp half-unit inequality.}
+For the full assignment model with energy $L_a=\sum_i a_iR_i$, the established identity is
+\[
+ \partial_{a_i}\E L_a
+ =m+\Cov(R_i,\log q_{R_i})-\Cov(R_i,H_{R_i}),
+ \qquad m=\E R_i.
+\]
+For a minimum tag, the existing log-concavity and marginal entropy bounds give
+\[
+ m+\Cov(R_i,\log q_{R_i})\ge m-\sqrt{m(m-1)}>\tfrac12.
+\]
+Consequently $E_{\min}$ would establish the sharp half-unit bound for minimum tags. The universal sign is still unproved, and extension from minimum tags to all tags remains separate. The earlier exact all-tag results through $C=5$ are not enlarged by the present miss-ratio theorem.
+
+\paragraph{Reproducibility.}
+The source package contains this note, the complete two-slot proof, the extended injection with forward and reverse implementations, independent exact verifiers, all reported certificate metadata, and the general prefix derivative identities. The supplied Coester PDF is cited but not redistributed in the package.
+\end{document}
