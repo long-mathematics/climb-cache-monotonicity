@@ -1,0 +1,1481 @@
+{
+  "records": [
+    {
+      "C": 5,
+      "N": 6,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        4
+      ],
+      "kind": "log_radial",
+      "degree": 59,
+      "shifted_nonzero": 59,
+      "negative_coefficients": 0,
+      "min_nonzero": "9216",
+      "sha256": "693715a097485d10d932ba8ade3a2d2c01b3eb8b661afdbb4ff9ecab50db9b5e"
+    },
+    {
+      "C": 5,
+      "N": 6,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        4
+      ],
+      "kind": "radial",
+      "degree": 30,
+      "shifted_nonzero": 30,
+      "negative_coefficients": 0,
+      "min_nonzero": "10886400",
+      "sha256": "711236dc58be59886c2ea6cc0250786b38630bc665b2793e144e24833733c8fd"
+    },
+    {
+      "C": 5,
+      "N": 15,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        5,
+        5,
+        5
+      ],
+      "kind": "log_radial",
+      "degree": 62,
+      "shifted_nonzero": 62,
+      "negative_coefficients": 0,
+      "min_nonzero": "720000",
+      "sha256": "2a217cf3e34d17a90dba7066dbebe875076dcb7c668bc0c362e1ad35ba3dd468"
+    },
+    {
+      "C": 5,
+      "N": 15,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        5,
+        5,
+        5
+      ],
+      "kind": "radial",
+      "degree": 30,
+      "shifted_nonzero": 30,
+      "negative_coefficients": 0,
+      "min_nonzero": "27826999200000",
+      "sha256": "23ed4f03467bb654e6762c97e927f9b0041c13e252f1b854241fda3ebbdb088b"
+    },
+    {
+      "C": 5,
+      "N": 30,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        5,
+        10,
+        15
+      ],
+      "kind": "log_radial",
+      "degree": 93,
+      "shifted_nonzero": 93,
+      "negative_coefficients": 0,
+      "min_nonzero": "16527551040000",
+      "sha256": "d7ab47adeec28d31c1fa92fb602f6df4f7d68ab6c897d718b1d7c0fde7593112"
+    },
+    {
+      "C": 5,
+      "N": 30,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        5,
+        10,
+        15
+      ],
+      "kind": "radial",
+      "degree": 30,
+      "shifted_nonzero": 30,
+      "negative_coefficients": 0,
+      "min_nonzero": "334030928868000000",
+      "sha256": "9a9cbf707071db2cd79faa418d2cf4cb716aa25919e18fde932ab60f1097535d"
+    },
+    {
+      "C": 5,
+      "N": 10,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        2,
+        2,
+        5
+      ],
+      "kind": "log_radial",
+      "degree": 125,
+      "shifted_nonzero": 125,
+      "negative_coefficients": 0,
+      "min_nonzero": "576000",
+      "sha256": "3bae2a7db1966cefa518ce68b077a7e93dad78d885b4b51864811fea78be6c59"
+    },
+    {
+      "C": 5,
+      "N": 10,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        2,
+        2,
+        5
+      ],
+      "kind": "radial",
+      "degree": 30,
+      "shifted_nonzero": 30,
+      "negative_coefficients": 0,
+      "min_nonzero": "341397504000",
+      "sha256": "5498c7dbc3be55b0c97709c23fee9b8f24853f4560dbd68e19a3492c2d38080a"
+    },
+    {
+      "C": 6,
+      "N": 7,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        5
+      ],
+      "kind": "log_radial",
+      "degree": 83,
+      "shifted_nonzero": 83,
+      "negative_coefficients": 0,
+      "min_nonzero": "288000",
+      "sha256": "ef96b33d99e62cd97f06486a43399af7656c38a203fb8fdcccd41c1c2f7224ae"
+    },
+    {
+      "C": 6,
+      "N": 7,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        5
+      ],
+      "kind": "radial",
+      "degree": 42,
+      "shifted_nonzero": 42,
+      "negative_coefficients": 0,
+      "min_nonzero": "660441600",
+      "sha256": "f5d2e42d6386708777f38fe334ae93efc61ee5267014241b4d2ea4be87cc4dd6"
+    },
+    {
+      "C": 6,
+      "N": 18,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        6,
+        6,
+        6
+      ],
+      "kind": "log_radial",
+      "degree": 86,
+      "shifted_nonzero": 86,
+      "negative_coefficients": 0,
+      "min_nonzero": "37324800",
+      "sha256": "a74a9ed15bd02e1c5fedeb45716b22e0f01d9ffe98c65131b3297706409e704d"
+    },
+    {
+      "C": 6,
+      "N": 18,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        6,
+        6,
+        6
+      ],
+      "kind": "radial",
+      "degree": 42,
+      "shifted_nonzero": 42,
+      "negative_coefficients": 0,
+      "min_nonzero": "63558109878681600",
+      "sha256": "7b63c2d3f5114b641b2123e7a7cf2902fff803988fc4afaf3476c2cf7e42f25b"
+    },
+    {
+      "C": 6,
+      "N": 36,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        6,
+        12,
+        18
+      ],
+      "kind": "log_radial",
+      "degree": 129,
+      "shifted_nonzero": 129,
+      "negative_coefficients": 0,
+      "min_nonzero": "31662648144691200",
+      "sha256": "93e8d29e1f6c1692198fcd7e9c1f82b520f9deebfb77d3b0b73d8b864cceb26c"
+    },
+    {
+      "C": 6,
+      "N": 36,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        6,
+        12,
+        18
+      ],
+      "kind": "radial",
+      "degree": 42,
+      "shifted_nonzero": 42,
+      "negative_coefficients": 0,
+      "min_nonzero": "3752567550238084300800",
+      "sha256": "73ffe009a68ebe523ba8f9fa4c75984bda18b0d88a67f074bbbf39793feabf6b"
+    },
+    {
+      "C": 6,
+      "N": 13,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        3,
+        3,
+        6
+      ],
+      "kind": "log_radial",
+      "degree": 173,
+      "shifted_nonzero": 173,
+      "negative_coefficients": 0,
+      "min_nonzero": "37324800",
+      "sha256": "fd68cb30b57224ef7b489e5501dd030cf58dbba678e6eb1d3d9307bf75e0ec29"
+    },
+    {
+      "C": 6,
+      "N": 13,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        3,
+        3,
+        6
+      ],
+      "kind": "radial",
+      "degree": 42,
+      "shifted_nonzero": 42,
+      "negative_coefficients": 0,
+      "min_nonzero": "1018416797798400",
+      "sha256": "799c13ece2ec9259d889a7a43ce9404b32d358cc87e3126a8f3c5cbae7ca855a"
+    },
+    {
+      "C": 8,
+      "N": 9,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        7
+      ],
+      "kind": "log_radial",
+      "degree": 143,
+      "shifted_nonzero": 143,
+      "negative_coefficients": 0,
+      "min_nonzero": "711244800",
+      "sha256": "c3f625e797a7f93ea7833f72f49905c5b54840e8b720c95a4da6277e2d5df38d"
+    },
+    {
+      "C": 8,
+      "N": 9,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        7
+      ],
+      "kind": "radial",
+      "degree": 72,
+      "shifted_nonzero": 72,
+      "negative_coefficients": 0,
+      "min_nonzero": "4740548198400",
+      "sha256": "552a3fedc19df8feead85d608188fcef45a4496f8676a68a670bd3302db108b4"
+    },
+    {
+      "C": 8,
+      "N": 24,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        8,
+        8,
+        8
+      ],
+      "kind": "log_radial",
+      "degree": 146,
+      "shifted_nonzero": 146,
+      "negative_coefficients": 0,
+      "min_nonzero": "208089907200",
+      "sha256": "b8e1c60bc63d752b31d836bddddc8afd860db8418606af1a6969db169b2faa77"
+    },
+    {
+      "C": 8,
+      "N": 24,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        8,
+        8,
+        8
+      ],
+      "kind": "radial",
+      "degree": 72,
+      "shifted_nonzero": 72,
+      "negative_coefficients": 0,
+      "min_nonzero": "704720294540083829145600",
+      "sha256": "9eea4d4ab0b052d3083c0bc4a7f66336ac93c2c2c6bf099b8d74910ab723e2a8"
+    },
+    {
+      "C": 8,
+      "N": 48,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        8,
+        16,
+        24
+      ],
+      "kind": "log_radial",
+      "degree": 219,
+      "shifted_nonzero": 219,
+      "negative_coefficients": 0,
+      "min_nonzero": "264845862327155687424000",
+      "sha256": "a8c72ad7d436669cc5d161f7c98890f3b23c35bca3a77e04d0c7725c1c188730"
+    },
+    {
+      "C": 8,
+      "N": 48,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        8,
+        16,
+        24
+      ],
+      "kind": "radial",
+      "degree": 72,
+      "shifted_nonzero": 72,
+      "negative_coefficients": 0,
+      "min_nonzero": "1002389885791393734432129024000",
+      "sha256": "c60b99e7a57a782c5c65f5c6515f11a2ca67b4d419371802bcb618ea244b90db"
+    },
+    {
+      "C": 8,
+      "N": 17,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        4,
+        4,
+        8
+      ],
+      "kind": "log_radial",
+      "degree": 293,
+      "shifted_nonzero": 293,
+      "negative_coefficients": 0,
+      "min_nonzero": "208089907200",
+      "sha256": "880b331bf814e0dcf1d7ed1dca229dc2d371b296655c012fe679588b57e8fee5"
+    },
+    {
+      "C": 8,
+      "N": 17,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        4,
+        4,
+        8
+      ],
+      "kind": "radial",
+      "degree": 72,
+      "shifted_nonzero": 72,
+      "negative_coefficients": 0,
+      "min_nonzero": "1327532187882700800000",
+      "sha256": "7f917565c2c0f2376ab81aafbd6d4b71d879d4fd59d8dc2400a798a1f481cbed"
+    },
+    {
+      "C": 10,
+      "N": 11,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        9
+      ],
+      "kind": "log_radial",
+      "degree": 219,
+      "shifted_nonzero": 219,
+      "negative_coefficients": 0,
+      "min_nonzero": "4740548198400",
+      "sha256": "4c26d296f364794c0a2fb175d680ad0537a21b460497333968aa5336d776de1c"
+    },
+    {
+      "C": 10,
+      "N": 11,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        9
+      ],
+      "kind": "radial",
+      "degree": 110,
+      "shifted_nonzero": 110,
+      "negative_coefficients": 0,
+      "min_nonzero": "73294142423040000",
+      "sha256": "cabde35d3b029107cc5fec3f72bde89f061b8d74464baeca069901dd682a22c0"
+    },
+    {
+      "C": 10,
+      "N": 30,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        10,
+        10,
+        10
+      ],
+      "kind": "log_radial",
+      "degree": 222,
+      "shifted_nonzero": 222,
+      "negative_coefficients": 0,
+      "min_nonzero": "2633637888000000",
+      "sha256": "136f34b9d965fbe33e8b065ccc082a405f7ba0ba16b4e87e3539d9685d3dc571"
+    },
+    {
+      "C": 10,
+      "N": 30,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        10,
+        10,
+        10
+      ],
+      "kind": "radial",
+      "degree": 110,
+      "shifted_nonzero": 110,
+      "negative_coefficients": 0,
+      "min_nonzero": "18035392353716336062464000000000",
+      "sha256": "c60282a1104527150e23469c0149fb15430500befadf85564f53525cad8d7052"
+    },
+    {
+      "C": 10,
+      "N": 60,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        10,
+        20,
+        30
+      ],
+      "kind": "log_radial",
+      "degree": 333,
+      "shifted_nonzero": 333,
+      "negative_coefficients": 0,
+      "min_nonzero": "5434040293587259696742400000000",
+      "sha256": "0469a2ae2cfd8fa2667460ee9ff81ff9437d720b381f3403bdc384830bb95b7b"
+    },
+    {
+      "C": 10,
+      "N": 60,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        10,
+        20,
+        30
+      ],
+      "kind": "radial",
+      "degree": 110,
+      "shifted_nonzero": 110,
+      "negative_coefficients": 0,
+      "min_nonzero": "616361141642018594544022306406400000000",
+      "sha256": "c2279f7b7b82a1417d29c6bca55f600b4b0b490cf8534deedf3d1c2f0b44eebd"
+    },
+    {
+      "C": 10,
+      "N": 21,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        5,
+        5,
+        10
+      ],
+      "kind": "log_radial",
+      "degree": 445,
+      "shifted_nonzero": 445,
+      "negative_coefficients": 0,
+      "min_nonzero": "2633637888000000",
+      "sha256": "4876b481b03f25a94a8a19782503c38e98ff5652f0856b920182193d0d78d35b"
+    },
+    {
+      "C": 10,
+      "N": 21,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        5,
+        5,
+        10
+      ],
+      "kind": "radial",
+      "degree": 110,
+      "shifted_nonzero": 110,
+      "negative_coefficients": 0,
+      "min_nonzero": "4058923988106830197555200000",
+      "sha256": "14280e1897b45695153d5b434ffc124d97199a174874b91250d87c17ae2cc025"
+    },
+    {
+      "C": 12,
+      "N": 13,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        11
+      ],
+      "kind": "log_radial",
+      "degree": 311,
+      "shifted_nonzero": 311,
+      "negative_coefficients": 0,
+      "min_nonzero": "70107440578560000",
+      "sha256": "2fb59cedff0ee2b649ae5ff6e3968e38c9b8047ab13513658c7ac6e0af9f94d9"
+    },
+    {
+      "C": 12,
+      "N": 13,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        11
+      ],
+      "kind": "radial",
+      "degree": 156,
+      "shifted_nonzero": 156,
+      "negative_coefficients": 0,
+      "min_nonzero": "2171444130443427840000",
+      "sha256": "07d103be2ecedce591086ba031902a225a1024e1d2719f3f46ed0d995b30d2d1"
+    },
+    {
+      "C": 12,
+      "N": 36,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        12,
+        12,
+        12
+      ],
+      "kind": "log_radial",
+      "degree": 314,
+      "shifted_nonzero": 314,
+      "negative_coefficients": 0,
+      "min_nonzero": "66079449447137280000",
+      "sha256": "95b50c42d16df2c1f87091d4771d272953dd2036402b76f61f9f2d6d4fa8d3cd"
+    },
+    {
+      "C": 12,
+      "N": 36,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        12,
+        12,
+        12
+      ],
+      "kind": "radial",
+      "degree": 156,
+      "shifted_nonzero": 156,
+      "negative_coefficients": 0,
+      "min_nonzero": "922864617117378892293235110051840000000",
+      "sha256": "fa87d0494deb7d899fbe1d8aaf2c55592273b672e6a74cecf71976dfbe581434"
+    },
+    {
+      "C": 12,
+      "N": 72,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        12,
+        24,
+        36
+      ],
+      "kind": "log_radial",
+      "degree": 471,
+      "shifted_nonzero": 471,
+      "negative_coefficients": 0,
+      "min_nonzero": "231899314044879824217274463551488000000",
+      "sha256": "013502a0ac5452ba3c263f7b4f943d2627931da15df41902215eb2dd7dfd6d98"
+    },
+    {
+      "C": 12,
+      "N": 72,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        12,
+        24,
+        36
+      ],
+      "kind": "radial",
+      "degree": 156,
+      "shifted_nonzero": 156,
+      "negative_coefficients": 0,
+      "min_nonzero": "756772650043515185666426835020582363961753600000",
+      "sha256": "aeb1e585401bf2b61507d0ff4d8ec19b666402af40b5c1d4c3176df8debf72f8"
+    },
+    {
+      "C": 12,
+      "N": 25,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        6,
+        6,
+        12
+      ],
+      "kind": "log_radial",
+      "degree": 629,
+      "shifted_nonzero": 629,
+      "negative_coefficients": 0,
+      "min_nonzero": "66079449447137280000",
+      "sha256": "f54963d2d4c4d6c90a0ec53d5cbfdf7a0d637c1b7666c394c1b168e9a4a00b22"
+    },
+    {
+      "C": 12,
+      "N": 25,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        6,
+        6,
+        12
+      ],
+      "kind": "radial",
+      "degree": 156,
+      "shifted_nonzero": 156,
+      "negative_coefficients": 0,
+      "min_nonzero": "25041004828442446203526053888000000",
+      "sha256": "8ad679a625813a3f927895d806bec6436cdd24ccce79cb24f00a521a2ad47049"
+    },
+    {
+      "C": 16,
+      "N": 17,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        15
+      ],
+      "kind": "log_radial",
+      "degree": 543,
+      "shifted_nonzero": 543,
+      "negative_coefficients": 0,
+      "min_nonzero": "102600735163451965440000000",
+      "sha256": "8fcfc69b9069c3abd88069020a5cdee71c9e49604a450fa399618cd826988266"
+    },
+    {
+      "C": 16,
+      "N": 17,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        15
+      ],
+      "kind": "radial",
+      "degree": 272,
+      "shifted_nonzero": 272,
+      "negative_coefficients": 0,
+      "min_nonzero": "9615029534421584934076416000000",
+      "sha256": "4321e6058cdb114b1ce9fa109f417c8d064ed9fc7cf98af7cf23b9e7113c3841"
+    },
+    {
+      "C": 16,
+      "N": 48,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        16,
+        16,
+        16
+      ],
+      "kind": "log_radial",
+      "degree": 546,
+      "shifted_nonzero": 546,
+      "negative_coefficients": 0,
+      "min_nonzero": "224134725989066266902528000000",
+      "sha256": "cfa34a8e3ac14da7c7fc88c4a35dccb55f8f82739fa9f6816c2e292dff35948c"
+    },
+    {
+      "C": 16,
+      "N": 48,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        16,
+        16,
+        16
+      ],
+      "kind": "radial",
+      "degree": 272,
+      "shifted_nonzero": 272,
+      "negative_coefficients": 0,
+      "min_nonzero": "13190008784755892429164415985327408760067985506304000000",
+      "sha256": "ef3a4a6af73d18e8fb86f400cfabb56da5ba7fe7f12ba7d895e68989ccaba40b"
+    },
+    {
+      "C": 16,
+      "N": 96,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        16,
+        32,
+        48
+      ],
+      "kind": "log_radial",
+      "degree": 819,
+      "shifted_nonzero": 819,
+      "negative_coefficients": 0,
+      "min_nonzero": "2486351923329653519401313708464123843809606893568000000",
+      "sha256": "89ea5367a7f52552063085f2f652c9680e6675216969d5e9a6dcfa42d43a218c"
+    },
+    {
+      "C": 16,
+      "N": 96,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        16,
+        32,
+        48
+      ],
+      "kind": "radial",
+      "degree": 272,
+      "shifted_nonzero": 272,
+      "negative_coefficients": 0,
+      "min_nonzero": "6215352192337046287423947560284859206075323513176120975425536000000",
+      "sha256": "f72822438b2ed7a97cb90dc1580107840b8722c69402672c6b6c39db9e2e7cc2"
+    },
+    {
+      "C": 16,
+      "N": 33,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        8,
+        8,
+        16
+      ],
+      "kind": "log_radial",
+      "degree": 1093,
+      "shifted_nonzero": 1093,
+      "negative_coefficients": 0,
+      "min_nonzero": "224134725989066266902528000000",
+      "sha256": "ae42bf6abe847cfeec71da53f80b1d87774337dc366ca13a61001da60415e78e"
+    },
+    {
+      "C": 16,
+      "N": 33,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        8,
+        8,
+        16
+      ],
+      "kind": "radial",
+      "degree": 272,
+      "shifted_nonzero": 272,
+      "negative_coefficients": 0,
+      "min_nonzero": "5282004404099031912218151257331005285990400000000",
+      "sha256": "0120f431d25b1b07a3de10e2052aa1366529d0f8db6db84aab31db2bc9717549"
+    },
+    {
+      "C": 20,
+      "N": 21,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        19
+      ],
+      "kind": "log_radial",
+      "degree": 839,
+      "shifted_nonzero": 839,
+      "negative_coefficients": 0,
+      "min_nonzero": "1124612314464086260229313921024000000",
+      "sha256": "a76496428ca3e53cdcea69ef566fb2d6ba5c1d070f5e2bd3696b97b5885eed30"
+    },
+    {
+      "C": 20,
+      "N": 21,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        19
+      ],
+      "kind": "radial",
+      "degree": 420,
+      "shifted_nonzero": 420,
+      "negative_coefficients": 0,
+      "min_nonzero": "250587299711323978489832811370905600000000",
+      "sha256": "02eb97a8665382cf52fa0081d2ce06d509fbe793907874e45f728848f9d09175"
+    },
+    {
+      "C": 20,
+      "N": 60,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        20,
+        20,
+        20
+      ],
+      "kind": "log_radial",
+      "degree": 842,
+      "shifted_nonzero": 842,
+      "negative_coefficients": 0,
+      "min_nonzero": "4735209745111942148333953351680000000000",
+      "sha256": "e75818571aa41e43b3ea312be947b355255b98f1672df4f771566c372b5f7f1b"
+    },
+    {
+      "C": 20,
+      "N": 60,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        20,
+        20,
+        20
+      ],
+      "kind": "radial",
+      "degree": 420,
+      "shifted_nonzero": 420,
+      "negative_coefficients": 0,
+      "min_nonzero": "1184613898988530730826106317840969441278622514703941679185920000000000000",
+      "sha256": "ebaac3d1415ae96b67e84079134a041968f70a406f1971a6693c7530262aee75"
+    },
+    {
+      "C": 20,
+      "N": 120,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        20,
+        40,
+        60
+      ],
+      "kind": "log_radial",
+      "degree": 1263,
+      "shifted_nonzero": 1263,
+      "negative_coefficients": 0,
+      "min_nonzero": "178586392669815666505491986127477158510993266444334064992256000000000000",
+      "sha256": "c55f51386a4be443b91a4e47517e21bc9e8fc2d6b5d5dd40b88ac43607b87a24"
+    },
+    {
+      "C": 20,
+      "N": 120,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        20,
+        40,
+        60
+      ],
+      "kind": "radial",
+      "degree": 420,
+      "shifted_nonzero": 420,
+      "negative_coefficients": 0,
+      "min_nonzero": "320359294730189474218193271419834925149823756484644814483249020439288086528000000000000",
+      "sha256": "6e4945754e808c01ef80c08d0cad45577af2fd32239c6d09e216109af0a82e93"
+    },
+    {
+      "C": 20,
+      "N": 41,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        10,
+        10,
+        20
+      ],
+      "kind": "log_radial",
+      "degree": 1685,
+      "shifted_nonzero": 1685,
+      "negative_coefficients": 0,
+      "min_nonzero": "4735209745111942148333953351680000000000",
+      "sha256": "ec3514ef4b2285a127c782eba175e168830a2e6d48190b45c396c24e5641249d"
+    },
+    {
+      "C": 20,
+      "N": 41,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        10,
+        10,
+        20
+      ],
+      "kind": "radial",
+      "degree": 420,
+      "shifted_nonzero": 420,
+      "negative_coefficients": 0,
+      "min_nonzero": "7078368024410868152353032960537091745269306572039782400000000000",
+      "sha256": "68670cada558307a7075a37ee0845d8074a360b3db02aeb60c41d239aa8f238b"
+    },
+    {
+      "C": 24,
+      "N": 25,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        23
+      ],
+      "kind": "log_radial",
+      "degree": 1199,
+      "shifted_nonzero": 1199,
+      "negative_coefficients": 0,
+      "min_nonzero": "61486062791018190066763548954987803443200000000",
+      "sha256": "d439125ac44a23cce8ea18b471d3795738ae1717feca136ab82f0c24d3194624"
+    },
+    {
+      "C": 24,
+      "N": 25,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        23
+      ],
+      "kind": "radial",
+      "degree": 600,
+      "shifted_nonzero": 600,
+      "negative_coefficients": 0,
+      "min_nonzero": "27909325892966517578130932656090115997696000000000000",
+      "sha256": "a9149584325e1460bdab365a17379fddf4f5a1679f01396101f2468192183c77"
+    },
+    {
+      "C": 24,
+      "N": 72,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        24,
+        24,
+        24
+      ],
+      "kind": "log_radial",
+      "degree": 1202,
+      "shifted_nonzero": 1202,
+      "negative_coefficients": 0,
+      "min_nonzero": "443469564533757631034577026480218119025459200000000",
+      "sha256": "2ba4dcf2a75c31cd46851571f8ce8368b166e026ec9d1fa871f5b70f959de52e"
+    },
+    {
+      "C": 24,
+      "N": 72,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        24,
+        24,
+        24
+      ],
+      "kind": "radial",
+      "degree": 600,
+      "shifted_nonzero": 600,
+      "negative_coefficients": 0,
+      "min_nonzero": "473750369673015582013344094517816593786944838938206762019134899533451257446400000000000000",
+      "sha256": "d336aa2129741b431ffcae8e2e5ed37b5b5dd027b3596aad935925a90f65af94"
+    },
+    {
+      "C": 24,
+      "N": 144,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        24,
+        48,
+        72
+      ],
+      "kind": "log_radial",
+      "degree": 1803,
+      "shifted_nonzero": 1803,
+      "negative_coefficients": 0,
+      "min_nonzero": "59492733497713385333104299216319008988483004944212903584171634322364015050752000000000000",
+      "sha256": "e6f435a3796cbd3743da63d92bf2463f0b5b529db5a5cd6fe355afb821484b01"
+    },
+    {
+      "C": 24,
+      "N": 144,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        24,
+        48,
+        72
+      ],
+      "kind": "radial",
+      "degree": 600,
+      "shifted_nonzero": 600,
+      "negative_coefficients": 0,
+      "min_nonzero": "73481256853275968025137357548525611705495613370585372733750207643980338016213763034047315968000000000000000",
+      "sha256": "8f6447bd0464bd1dd67d5c7ecb7d0ce9d002565d19f67bebbcfaba532fe296db"
+    },
+    {
+      "C": 24,
+      "N": 49,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        12,
+        12,
+        24
+      ],
+      "kind": "log_radial",
+      "degree": 2405,
+      "shifted_nonzero": 2405,
+      "negative_coefficients": 0,
+      "min_nonzero": "443469564533757631034577026480218119025459200000000",
+      "sha256": "7896ae08b78dbcbc249043b5fe9cbaf5c4e59649948afe6b92c069554a03cb59"
+    },
+    {
+      "C": 24,
+      "N": 49,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        12,
+        12,
+        24
+      ],
+      "kind": "radial",
+      "degree": 600,
+      "shifted_nonzero": 600,
+      "negative_coefficients": 0,
+      "min_nonzero": "42487459949501827124608536744568445137811523115215295638826546888704000000000000",
+      "sha256": "496585c756df6db2f618e6f16ce6bac71eb0290e5bf51e7f8c7980f5ac899297"
+    },
+    {
+      "C": 32,
+      "N": 33,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        31
+      ],
+      "kind": "log_radial",
+      "degree": 2111,
+      "shifted_nonzero": 2111,
+      "negative_coefficients": 0,
+      "min_nonzero": "8384269366047681527297469403370105833158296519191402905600000000000000",
+      "sha256": "f39485065e0c9a0ec49cf9a02a41786ce95109f909e01a7e2c933844adfcf72b"
+    },
+    {
+      "C": 32,
+      "N": 33,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        1,
+        1,
+        31
+      ],
+      "kind": "radial",
+      "degree": 1056,
+      "shifted_nonzero": 1056,
+      "negative_coefficients": 0,
+      "min_nonzero": "11762400759590353165075846541395629909555728894895998275839590400000000000000",
+      "sha256": "a050ad0f70d73f54e87692cb7b8e552f4b2f4876662d6d7c38fa988d50646bd7"
+    },
+    {
+      "C": 32,
+      "N": 96,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        32,
+        32,
+        32
+      ],
+      "kind": "log_radial",
+      "degree": 2114,
+      "shifted_nonzero": 2114,
+      "negative_coefficients": 0,
+      "min_nonzero": "141799090883432479115604375437229227324351515014639427308748800000000000000",
+      "sha256": "099b050bbc3690178babc25fc77ecc3fbc54b4e737907be5afdc9abd060352db"
+    },
+    {
+      "C": 32,
+      "N": 96,
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "multiplicities": [
+        32,
+        32,
+        32
+      ],
+      "kind": "radial",
+      "degree": 1056,
+      "shifted_nonzero": 1056,
+      "negative_coefficients": 0,
+      "min_nonzero": "2781043400999363151614503593408988678489507958130410681676730452470086037834491668324146087732146337740297863168000000000000000",
+      "sha256": "b383a06c24facd2573d577cd78a5ffb70e34f0e3fd2d3613bcb5792e804fc970"
+    },
+    {
+      "C": 32,
+      "N": 192,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        32,
+        64,
+        96
+      ],
+      "kind": "log_radial",
+      "degree": 3171,
+      "shifted_nonzero": 3171,
+      "negative_coefficients": 0,
+      "min_nonzero": "261735728007807196378637721640764377375323738483718720915379934775011011136521214705331930751014937963320573952000000000000000",
+      "sha256": "5f359d96d71a4cac5179c7a82a0c075b0b12db3889b9f1e28d801945698ff906"
+    },
+    {
+      "C": 32,
+      "N": 192,
+      "values": [
+        0,
+        1,
+        3
+      ],
+      "multiplicities": [
+        32,
+        64,
+        96
+      ],
+      "kind": "radial",
+      "degree": 1056,
+      "shifted_nonzero": 1056,
+      "negative_coefficients": 0,
+      "min_nonzero": "141762547690158602484797030007256533943582716953443757023503168666833290242055543484591936038560154058918995320215330246131810163490816000000000000000",
+      "sha256": "47312933332ed08e701fa066f4281e1d3f4ae5b5f3f07f0fbd3f28b6f0663063"
+    },
+    {
+      "C": 32,
+      "N": 65,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        16,
+        16,
+        32
+      ],
+      "kind": "log_radial",
+      "degree": 4229,
+      "shifted_nonzero": 4229,
+      "negative_coefficients": 0,
+      "min_nonzero": "141799090883432479115604375437229227324351515014639427308748800000000000000",
+      "sha256": "4d8182522a9ac882069ead0735c6adaf0918ea1ba3602bf6e4738122de665d6f"
+    },
+    {
+      "C": 32,
+      "N": 65,
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "multiplicities": [
+        1,
+        16,
+        16,
+        32
+      ],
+      "kind": "radial",
+      "degree": 1056,
+      "shifted_nonzero": 1056,
+      "negative_coefficients": 0,
+      "min_nonzero": "56710893116323917036413063415094547083033876149667769433805996127622413130552285886255347812794368000000000000000",
+      "sha256": "ebc2723c9ed3522b37e696cb2818fdf277fb952834ab3c9e9f9e16f3151dbd92"
+    }
+  ],
+  "elapsed_seconds": 106.55142188072205
+}

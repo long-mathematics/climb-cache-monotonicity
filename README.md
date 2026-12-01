@@ -19,6 +19,12 @@ The manuscript establishes:
 
 The unrestricted global log-gap, radial and log-radial conjectures remain open. The local and eventual results leave an intermediate log-radial range uncontrolled. Capacity five is **not** established for every catalogue size. A false individual-exponent-shape strengthening and an exact majorization counterexample are documented.
 
+## Continuing research
+
+Post-submission developments are collected in [the global-monotonicity research notes](research/global_paths/README.md), including a [proof note](research/global_paths/progress.pdf), exact verification scripts and machine-readable results. The current notes establish the three-level case through capacity nine, with arbitrary catalogue size and multiplicities, and record the remaining arbitrary-capacity questions.
+
+The submitted manuscript in `paper/` remains fixed at Hexagon **2612.00041v1**. Continuing work belongs in `research/` until significant results warrant a manuscript revision or a follow-up paper. Research-note results are not part of the submitted version.
+
 ## Reproduce
 
 Use Python 3.10 or newer, `python-flint==0.9.0`, and (for the PDF) a TeX installation with `latexmk`.
