@@ -1,0 +1,5 @@
+November 30, 2026: all five pages rendered at 100 dpi and visually inspected.
+Equations, certificate table, references, margins and page numbering are legible.
+The final LaTeX log contains no overfull boxes, underfull boxes or unresolved references.
+Table entries and headline totals were checked against the committed JSON records.
+Mathematical scope and computational trust are stated separately in the note.

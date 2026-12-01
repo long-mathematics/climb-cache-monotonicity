@@ -1,0 +1,60 @@
+{
+  "stirling_polynomial_identities": 23,
+  "checks": [
+    {
+      "C": 1,
+      "independent_exact_points": 3,
+      "uniform_linear_coefficients": 4,
+      "certificate_sha256": "89189907d0e0f6f5ef60df736e8d517ff106242d6d4d0ad6a41cc4618a33a851"
+    },
+    {
+      "C": 2,
+      "independent_exact_points": 4,
+      "uniform_linear_coefficients": 4,
+      "certificate_sha256": "d8db39529c2a027945ea9dc88be0fffc138d423ca07de5c17bc834da4b302408"
+    },
+    {
+      "C": 3,
+      "independent_exact_points": 4,
+      "uniform_linear_coefficients": 4,
+      "certificate_sha256": "7dd1fbad3666cc84eb58e3b63995f31e3fce1ab0b6444deb639602375af8ad8f"
+    },
+    {
+      "C": 4,
+      "independent_exact_points": 4,
+      "uniform_linear_coefficients": 4,
+      "certificate_sha256": "d3f7a621f994d2c5d38d2d8c54c11543119b7664a6ec5ef56464e14dfabb63ac"
+    },
+    {
+      "C": 5,
+      "independent_exact_points": 4,
+      "uniform_linear_coefficients": 4,
+      "certificate_sha256": "0fc72dcbb4f2c65d68d77ed5aab39d33edf0f1ebeec04b973b2689907f9e36d7"
+    },
+    {
+      "C": 6,
+      "independent_exact_points": 4,
+      "uniform_linear_coefficients": 4,
+      "certificate_sha256": "b71d93037e8415775898623b1b3ec28ab9ca921e86384e4a074e37530f72f159"
+    },
+    {
+      "C": 7,
+      "independent_exact_points": 4,
+      "uniform_linear_coefficients": 4,
+      "certificate_sha256": "f62cac3d91b01fb113e1771999c993eed6d25916834387b7d675a84a2a4bc260"
+    },
+    {
+      "C": 8,
+      "independent_exact_points": 4,
+      "uniform_linear_coefficients": 4,
+      "certificate_sha256": "bfaa8c2f7015a4ab03c23004637bc93c7822cb595eeae63e9f47dec24889bd45"
+    },
+    {
+      "C": 9,
+      "independent_exact_points": 4,
+      "uniform_linear_coefficients": 4,
+      "certificate_sha256": "0678c41479a489e5fd74b1342548d845463fb57ce2ffbe414cc71d567ec0eabd"
+    }
+  ],
+  "elapsed_seconds": 225.45884895324707
+}

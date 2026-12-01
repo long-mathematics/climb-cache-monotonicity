@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdfauthor={Christopher D. Long},pdftitle={Global CLIMB monotonicity on three-level catalogues}}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\title{Global CLIMB monotonicity on three-level catalogues\\Progress beyond the endpoint regimes}
+\author{Christopher D. Long}
+\date{November 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We give an exact computer-assisted extension of the CLIMB monotonicity results: for capacities at most nine, every positive catalogue with at most three distinct strengths has strictly positive proper log-gap derivatives away from uniformity, independently of catalogue size and multiplicities. Global radial and log-radial monotonicity follow throughout this class. A falling-factorial expansion in the three multiplicities reduces infinitely many catalogues to nine finite coefficient checks, with 6,082,362 nonzero coefficients and no negatives. Further exact certificates cover 72 complete selected rays through capacity 32. The unrestricted arbitrary-capacity questions remain open.
+\end{abstract}
+
+\section{Statement and scope}
+For $N>C\ge1$ and positive strengths $p_1\ge\cdots\ge p_N$, let
+\[
+ Z=\sum_{\varphi:[C]\hookrightarrow[N]}\prod_{r=1}^C p_{\varphi(r)}^r,
+ \qquad P=\sum_i p_i,
+ \qquad G=I_{N,(1,2,\ldots,C,1)}.
+\]
+All rows, including the extra exponent-one request row in $G$, are labelled.
+CLIMB's hit probability is $H=1-G/(PZ)$. Write
+$E_k=\sum_{i\le k}p_i\partial_{p_i}$; $E_kH$ is the derivative in the $k$th sorted log-gap.
+
+\begin{theorem}[Three-level catalogues, exact computer-assisted result]\label{thm:main}
+For $1\le C\le9$, every $N>C$, and every nonuniform positive strength vector with at most three distinct entries,
+\[
+ E_kH(p)>0\qquad(1\le k<N).
+\]
+Consequently both the radial path from the uniform distribution to such a vector and the log-radial path $\beta\mapsto H(p^\beta)$ are strictly increasing away from uniformity. Multiplicities and catalogue size are unrestricted.
+\end{theorem}
+This adds capacities five through nine within the three-level class to the preceding all-vector result through capacity four. It does not settle arbitrary vectors at capacity five, or arbitrary capacity. The submitted manuscript's lower-floor theorem and uniform quadratic expansion are used below \cite{base}.
+
+\section{Finite certificate with unbounded multiplicities}
+By homogeneity, three distinct levels can be written in increasing order as
+\[
+ q_0=1,\qquad q_1=1+x,\qquad q_2=1+x+y,\qquad x,y>0,
+\]
+with positive integer multiplicities $n_0,n_1,n_2$. Allowing zero gaps covers ties.
+Set $N=n_0+n_1+n_2$, $P=\sum_j n_jq_j$, and $F=PZ$.
+At the upper group boundary,
+\[
+ E_{n_2}H=\frac{R_C}{F^2},\qquad
+ R_C=(1+x+y)(G\partial_yF-F\partial_yG).                 \tag{1}
+\]
+The factor $1+x+y$ is essential: $\partial_y$ changes the common top strength while fixing both other levels.
+
+For a list of labelled row exponents $r_1,\ldots,r_m$, compute its partition function by the recurrence
+\[
+ A_0(0,0,0)=1,\qquad
+ A_{j+1}(\mathbf k+\mathbf e_g)\mathrel{+}=
+ A_j(\mathbf k)(n_g-k_g)q_g^{r_{j+1}}\quad(g=0,1,2).       \tag{2}
+\]
+The factor $n_g-k_g$ counts the unused labels of group $g$. Summing the terminal states gives $Z$ for rows $(1,\ldots,C)$ and $G$ after appending a labelled row of exponent one. Recurrence (2) is a polynomial identity in the multiplicities: at nonnegative integer multiplicities, a branch that would overfill a group vanishes at its first zero factor.
+
+Write $\fall nk=n(n-1)\cdots(n-k+1)$, with $\fall n0=1$. Converting ordinary powers using
+\[
+ n^d=\sum_{k=0}^d S(d,k)\fall nk
+\]
+gives a unique expansion
+\[
+ R_C=\sum_{a,b,\mathbf k}c^{(C)}_{a,b,\mathbf k}\,
+ x^a y^b\prod_{g=0}^2\fall{n_g}{k_g}.                    \tag{3}
+\]
+Here $S(d,k)$ are Stirling numbers of the second kind. For every nonnegative integer $n$, $\fall nk\ge0$, including zero when $k>n$. Thus nonnegative coefficients in (3) prove $R_C\ge0$ simultaneously for all integer multiplicities, without checking catalogue sizes one at a time.
+
+The script \texttt{certify\_three\_level.py} constructs (1)--(3) in exact integer arithmetic and checks every nonzero coefficient. Its complete results are:
+\begin{center}\begin{tabular}{rrr}\toprule
+Capacity & Nonzero coefficients in (3) & Negative coefficients\\\midrule
+1&56&0\\
+2&789&0\\
+3&5,553&0\\
+4&25,988&0\\
+5&92,823&0\\
+6&273,793&0\\
+7&700,534&0\\
+8&1,606,320&0\\
+9&3,376,506&0\\\midrule
+Total&6,082,362&0\\\bottomrule
+\end{tabular}\end{center}
+The machine-readable records give full coefficient-table hashes. Hashes identify the computed tables; checking every sign, not hashing, supplies the finite calculation. All nonzero coefficients have minimum one. The support bound $k_0+k_1+k_2\le2C+1$ is also checked; it agrees with the cancellation $F=G+K$ and the union of a miss placement with a hit placement.
+
+\subsection*{Strictness and the remaining cuts}
+Put $B=C(C+1)/2$. The uniform quadratic expansion gives the linear part of (1):
+\[
+ R_C=\frac{2B(N-C)\fall NC^2 n_2}{N(N-1)}
+ \bigl(n_0x+(n_0+n_1)y\bigr)
+ +\text{terms of total gap degree at least two}.          \tag{4}
+\]
+The prefactor is positive for $N>C$ and positive multiplicities. After fixing the multiplicities, every coefficient of $R_C$ in $x,y$ is nonnegative by (3). Formula (4) therefore proves $R_C>0$ for any nonzero nonnegative gap pair.
+
+At the other group boundary, scaling the top and middle groups together relative to the tied minimum is exactly the lower-floor theorem: $E_{n_2+n_1}H>0$. By permutation symmetry, all individual logarithmic derivatives inside a tied group coincide. A proper cut inside the top or bottom group is a positive multiple of the corresponding boundary derivative. A cut inside the middle group is a convex combination of the two positive boundary derivatives. This proves every proper cut. Two-level vectors are already covered at every capacity by the lower-floor theorem.
+
+Along a nonconstant radial or log-radial path the sorted log-gaps are nondecreasing and at least one has positive derivative away from uniformity. There remain at most three distinct levels along either path. The chain rule completes the proof of Theorem~\ref{thm:main}.
+
+\section{What the endpoint results do and do not give}
+For a smooth path of strengths let $v_i=d\log p_i/dt$. Write $\mu_b(v)$ for the expected score $\sum_r r v_{\varphi(r)}$ in the cache law, $\mu_1(v)=\sum_i p_i v_i/P$, and $\mu_{b,1}(v)$ for the corresponding score in the distinct cache-plus-request placement. With $M=G/(PZ)>0$, direct differentiation gives
+\[
+ \frac{dH}{dt}=M\bigl(\mu_b(v)+\mu_1(v)-\mu_{b,1}(v)\bigr). \tag{5}
+\]
+This is an exact scalar criterion, valid at every capacity and catalogue size.
+For a log-radial path, $v_i=\log p_i$ using the fixed base vector. For an outward radial direction one can use $v_i=-1/p_i$, up to a positive factor and a common additive constant. Equivalently, global radial monotonicity is the assertion that $H(p+t\mathbf1)$ is nonincreasing in $t$ wherever positive.
+
+For each fixed nonuniform log-radial path, the near-uniform and eventual theorems make (5) positive near both parameter endpoints. A counterexample would therefore need a negative interval between at least two stationary points. These endpoint facts alone do not exclude such an interval. The eventual theorem concerns log-radial paths; it supplies no radial endpoint argument.
+
+When the logarithms are commensurate, write the strengths as $t^{a_i}$ with nonnegative integer $a_i$ and $t>1$. Both $F$ and $G$ become ordinary integer polynomials. The sign question becomes
+\[
+ D(t)=G(t)F'(t)-F(t)G'(t)\ge0\quad(t>1).                 \tag{6}
+\]
+For an affine radial ray $p_i=1+t a_i$, it is the same expression on $t>0$. Rational slopes can be reduced to integer slopes by rescaling $t$. Nonnegative coefficients of $D(1+u)$ in the first case, or $D(t)$ in the second, suffice. If coefficients have mixed signs, exact polynomial root isolation and sign evaluation between roots can decide the individual ray. A negative coefficient alone is not a counterexample.
+
+\section{Verification and additional evidence}
+The primary polynomial recurrence assigns rows to equal-strength groups. The independent verifier instead processes individual item labels and tracks the subset of occupied rows, propagating integer weights and top-group score numerators. It checks the resulting derivative numerator against both the original polynomial and its falling-factorial expansion at 35 exact parameter choices through capacity nine, including multiplicities below capacity. It separately checks 36 uniform linear coefficients and 23 exact polynomial identities for the basis conversion. These independent checks supplement the proof of the recurrence and the complete sign calculation; they are not a proof by sampling. The calculation trusts Python and FLINT and is not proof-assistant formalized.
+
+Separately, \texttt{certify\_rays.py} certifies 72 entire radial or log-radial rays, at capacities
+\[
+ 5,6,8,10,12,16,20,24,32,
+\]
+using three- and four-level profiles and catalogues as large as 192. All 41,451 nonzero transformed univariate coefficients are positive. These finite families cover all parameters along their specified rays, not all vectors at those capacities.
+
+A stable subset dynamic program evaluated (5) for both directions at 3,920 profiles, spanning capacities 5--12 and catalogue sizes through 48. It found no negative derivative. This floating-point search is only discovery evidence, not part of Theorem~\ref{thm:main}. Its partition moments were compared with direct state enumeration in 15 small cases.
+
+\section{An obstruction to a tempting proof route}
+Positive-association results for permutations require hypotheses on the measure \cite{correlation}; monotonicity of the observables alone is insufficient. In particular, the usual insertion-grid FKG condition fails even for the three-item CLIMB law. Use strengths $(1,2,4)$ and row levels $(0,1,2)$. In the insertion coordinates of \cite{correlation}, take
+\[
+ f=(1,1,3),\quad g=(1,2,2),\quad
+ f\wedge g=(1,1,2),\quad f\vee g=(1,2,3).
+\]
+Their permutations are $(2,1,3),(1,3,2),(2,3,1),(1,2,3)$, with unnormalized weights $16,16,4,32$. Hence
+\[
+ w(f\wedge g)w(f\vee g)=128<256=w(f)w(g).
+\]
+This rules out applying that FKG criterion directly. It is not a counterexample to positive association itself or to either CLIMB monotonicity conjecture.
+
+\section{Remaining target}
+\begin{conjecture}
+Every coefficient in (3) is nonnegative at every capacity.
+\end{conjecture}
+Proving this recurrence-level assertion would extend Theorem~\ref{thm:main} to arbitrary capacity for three-level catalogues. Additional distinct levels require additional gap cuts and a larger grouped expansion. The original all-vector, all-capacity radial and log-radial questions are still open. No extrapolation from capacity nine or from the selected rays is made.
+
+\section*{Provenance and status}
+This research continuation was developed with OpenAI Codex under the author's direction. The new calculation and proof reduction are AI-audited; no additional human review of this continuation is asserted. It is provided as a separate research note accompanying Hexagon submission 2612.00041v1, not as a claim about that version's contents. Exact scripts, outputs, dependencies and commands accompany this note.
+
+\begin{thebibliography}{9}
+\bibitem{base} C. D. Long, \emph{Floor paths, miss bounds, and finite-support certificates for CLIMB caches}, November 30, 2026, submitted as hexagon:2612.00041v1. Source revision 2387598.
+\url{https://github.com/long-mathematics/climb-cache-monotonicity/tree/23875989ce05a022859a00f55a9f81b5d304b79c}.
+\bibitem{correlation} J. R. Johnson, I. Leader and E. Long, \emph{Correlation for permutations}, Journal of Combinatorial Theory, Series A 175 (2020), 105260; Theorem 7 and insertion coordinates.
+\url{https://arxiv.org/abs/1909.03770}.
+\end{thebibliography}
+\end{document}
