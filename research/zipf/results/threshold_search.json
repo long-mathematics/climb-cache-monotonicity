@@ -1,0 +1,82 @@
+{
+  "arithmetic": "floating-point screening only; not a proof",
+  "records": [
+    {
+      "N": 11,
+      "C": 8,
+      "K_terms": 1095251,
+      "G_terms": 710685,
+      "thresholds": 201,
+      "negative": false,
+      "min_conditional_score": 0.3654558205554882,
+      "log_cut": 115.65223596379539,
+      "elapsed_seconds": 16.694900512695312
+    },
+    {
+      "N": 11,
+      "C": 9,
+      "K_terms": 1890129,
+      "G_terms": 1142427,
+      "thresholds": 201,
+      "negative": false,
+      "min_conditional_score": 0.4072573147076694,
+      "log_cut": 145.11317181296565,
+      "elapsed_seconds": 38.144932985305786
+    },
+    {
+      "N": 11,
+      "C": 10,
+      "K_terms": 2624445,
+      "G_terms": 1286733,
+      "thresholds": 201,
+      "negative": false,
+      "min_conditional_score": 0.4463233892088577,
+      "log_cut": 177.42097373153723,
+      "elapsed_seconds": 74.16221618652344
+    },
+    {
+      "N": 12,
+      "C": 7,
+      "K_terms": 624809,
+      "G_terms": 451540,
+      "thresholds": 201,
+      "negative": false,
+      "min_conditional_score": 0.2920067252293445,
+      "log_cut": 92.64720419994399,
+      "elapsed_seconds": 10.426578283309937
+    },
+    {
+      "N": 12,
+      "C": 8,
+      "K_terms": 1403438,
+      "G_terms": 969492,
+      "thresholds": 201,
+      "negative": false,
+      "min_conditional_score": 0.32041753157789193,
+      "log_cut": 120.00828751017428,
+      "elapsed_seconds": 28.107797384262085
+    },
+    {
+      "N": 12,
+      "C": 9,
+      "K_terms": 2598032,
+      "G_terms": 1750221,
+      "thresholds": 201,
+      "negative": false,
+      "min_conditional_score": 0.35548521521540954,
+      "log_cut": 150.9144092382926,
+      "elapsed_seconds": 75.76323986053467
+    },
+    {
+      "N": 12,
+      "C": 10,
+      "K_terms": 4091853,
+      "G_terms": 2627672,
+      "thresholds": 201,
+      "negative": false,
+      "min_conditional_score": 0.3952465357694339,
+      "log_cut": 185.15781166231812,
+      "elapsed_seconds": 163.41671586036682
+    }
+  ]
+}

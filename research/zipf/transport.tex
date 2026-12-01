@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdfauthor={Christopher D. Long},pdftitle={Cumulative positivity through capacity five and an obstruction to block transport}}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\FS}{\operatorname{FS}}
+\newcommand{\Sym}{\mathfrak S}
+\title{Cumulative positivity through capacity five\\and an obstruction to block transport}
+\author{Christopher D. Long}
+\date{November 30, 2026\\Post-submission research note}
+\begin{document}\maketitle
+\begin{abstract}
+We prove the Zipf cumulative-coefficient positivity condition for every catalogue size at capacities at most five. The result follows from a stronger identity: each required primitive log-gap kernel is a nonnegative combination of monomial differences averaged over permutations within two blocks, with one exponent unit transferred from the upper block to the lower block. Forty-two finite integer-flow certificates, containing 95,020 positive transfers, together with symmetry and an analytic maximal-support formula cover all required kernels. This also extends global log-gap, radial, and log-radial monotonicity for arbitrary strengths from capacity four to capacity five. The restricted transport condition fails at capacity six: an exact closed-set witness has excess mass $11!=39,916,800$. That failure is not a counterexample to Zipf cumulative positivity or to Vanichpun's conjecture. The arbitrary-capacity questions remain unresolved, and the submitted paper is unchanged.
+\end{abstract}
+
+\section{Statement and its limits}
+For positive strengths $p_1\ge\cdots\ge p_N$ and $1\le C<N$, let
+\[
+ I_{N,\mathbf a}=\sum_{\varphi:[k]\hookrightarrow[N]}\prod_{r=1}^k p_{\varphi(r)}^{a_r},
+ \quad \mathbf b=(1,\ldots,C),\quad Z=I_{N,\mathbf b},\quad P=\sum_i p_i,
+\]
+\[
+ F=PZ,\qquad G=I_{N,(\mathbf b,1)},\qquad
+ K=F-G=\sum_{r=1}^C I_{N,\mathbf b+\mathbf u_r},\qquad H=K/F.
+\]
+All rows are labelled, including repeated exponents. Put $E_k=\sum_{i\le k}p_i\partial_{p_i}$ and
+\[
+ R_{N,C,k}=G E_kK-K E_kG=F^2E_kH.                         \tag{1}
+\]
+For Zipf strengths $p_i=i^{-\alpha}$, the derivative numerator is
+\[
+ D(\alpha)=F^2H'(\alpha)
+ =\sum_{k=1}^{N-1}\log\frac{k+1}{k}\ R_{N,C,k}(p(\alpha)). \tag{2}
+\]
+Write its distinct integer-product Dirichlet expansion as
+\[
+ D(\alpha)=\sum_{j=1}^L c_jm_j^{-\alpha},\quad m_1<\cdots<m_L,
+ \qquad S(T)=\sum_{m_j\le T}c_j.
+\]
+The coefficient sum is zero. Nonnegative proper prefixes, with at least one positive, imply $D(\alpha)>0$ for all $\alpha>0$ by finite summation by parts \cite{zipf}.
+
+\begin{theorem}[Computer-assisted result]\label{thm:main}
+For every $1\le C\le5$ and every $N>C$, the Zipf function $S(T)$ is nonnegative at every product threshold and is positive at some threshold. Hence $H'_{N,C}(\alpha)>0$ for every $\alpha>0$.
+
+More strongly, for every nonuniform positive ordered strength vector at these capacities,
+\[
+ E_kH(p)>0\qquad(1\le k<N).
+\]
+Global radial and log-radial monotonicity follow. The cumulative nonnegativity assertion also holds for any positive bases $q_1\le\cdots\le q_N$ along $p_i=q_i^{-\alpha}$, with real products in place of integer products; nonuniform bases give strict monotonicity.
+\end{theorem}
+The submitted manuscript proves general log-gap monotonicity through capacity four \cite{base}. The new capacity-five assertion has no bound on catalogue size or number of distinct strengths. It is separate from the previous three-level theorem through capacity nine and the whole-Zipf certificates for $N\le10$ \cite{threelevel,zipf}. Neither this theorem nor the finite searches prove the arbitrary-capacity conjecture.
+
+\section{Support reduction and block averages}
+Let $\FS_m$ keep the monomials using every one of $m$ variables, and set
+\[
+ Q_{m,C,\ell}(p)=\frac{\FS_mR_{m,C,\ell}(p)}{p_1\cdots p_m},
+ \qquad C+1\le m\le2C+1,\quad1\le\ell<m.
+\]
+Its degree is $d=C(C+1)+2-m$. The support-lifting identity from the submitted manuscript is
+\[
+ R_{N,C,k}=
+ \sum_{m=C+1}^{\min(N,2C+1)}\ \sum_{\substack{U\subseteq[N]\\|U|=m}}
+ \left(\prod_{i\in U}p_i\right)Q_{m,C,|U\cap[k]|}(p_U),       \tag{3}
+\]
+with the endpoint-cut kernels defined as zero. This is obtained by grouping a hit placement and a miss placement according to their union of labels.
+
+Fix $m,C,\ell$. The polynomial $Q$ is symmetric within the upper block $[\ell]$ and the lower block $\{\ell+1,\ldots,m\}$. Let $e=(\lambda;\mu)$ be a nonnegative integer exponent vector of sum $d$, sorted in decreasing order separately within those blocks. Define
+\[
+ M_e(p)=\frac1{\ell!(m-\ell)!}
+       \sum_{\sigma\in\Sym_\ell\times\Sym_{m-\ell}}p^{\sigma e}.
+\]
+This is the average over the distinct monomials in the orbit as well. If $s_e$ is the number of distinct monomials and $a_e$ their common coefficient in $Q$, then
+\[
+ Q=\sum_e B_eM_e,\qquad B_e=s_ea_e,\qquad \sum_e B_e=0.      \tag{4}
+\]
+Using the \emph{total orbit mass} $B_e$, rather than the individual coefficient $a_e$, is essential.
+
+Draw an edge $e\longrightarrow f$ whenever $f$ is obtained by decreasing a positive upper-block exponent by one, increasing a lower-block exponent by one, and re-sorting inside the two blocks. All intermediate block partitions of total degree $d$ are allowed, even if their coefficient in $Q$ is zero.
+
+\begin{lemma}[One transfer]\label{lem:transfer}
+For every such edge, $M_e-M_f\ge0$ on the ordered positive chamber, strictly so if the vector is nonuniform. Along $p_i=q_i^{-\alpha}$ with ordered bases $q_i$, its finite exponential expansion has nonnegative cumulative coefficients at every product threshold.
+\end{lemma}
+\begin{proof}
+Before re-sorting, write $f'=e-\mathbf u_i+\mathbf u_j$ with $i\le\ell<j$ and $e_i\ge1$. Averaging the paired differences with the same within-block permutation gives
+\[
+ M_e-M_f=\frac1{\ell!(m-\ell)!}
+ \sum_\sigma p^{\sigma(e-\mathbf u_i)}
+                   (p_{\sigma(i)}-p_{\sigma(j)}).             \tag{5}
+\]
+Every summand is nonnegative. If the vector is nonuniform and ordered, some cross-block pair has a strict inequality; the average includes that pair and all monomial factors are positive.
+
+On the exponential path, each paired term is $A^{-\alpha}-B^{-\alpha}$ with $A\le B$, both positive products of bases. Its cumulative coefficient is one between $A$ and $B$ and zero elsewhere (or identically zero if $A=B$). Positive averaging preserves this property.
+\end{proof}
+
+\begin{lemma}[Transport criterion]\label{lem:flow}
+Suppose nonnegative edge weights $w_{ef}$ satisfy
+\[
+ B_e=\sum_f w_{ef}-\sum_g w_{ge}\quad\text{at every state }e. \tag{6}
+\]
+Then $Q=\sum_{e\to f}w_{ef}(M_e-M_f)$. If some weight is positive, $Q$ is strictly positive on every nonuniform ordered positive vector. Its cumulative coefficients along every ordered exponential path are nonnegative.
+\end{lemma}
+\begin{proof}
+Collect the coefficient of each $M_e$ and use (6), then Lemma~\ref{lem:transfer}.
+\end{proof}
+The weights are found by an integer maximum-flow computation, but the certificate is the explicit list of nonnegative transfers and the exact conservation identities. Verifying the certificate does not require trusting the optimization algorithm.
+
+\section{Exact construction of the masses}
+The overlap construction in the submitted repository gives the coefficients of (4). We spell out the counting and normalization. Fix a collision row $r$. The hit placement has row exponents $\mathbf b+\mathbf u_r$; the miss placement has exponents $(\mathbf b,1)$. If their union has $m$ labels, their overlap is a partial matching of size $h=2C+1-m$ between hit and miss slots.
+
+An unmatched hit slot of exponent $a$ contributes exponent $a-1$ and score $a$ after division by $\prod p_i$; an unmatched miss slot of exponent $b$ contributes exponent $b-1$ and score $-b$; a matched pair contributes exponent $a+b-1$ and score $a-b$. Let $\nu_t$ be the multiplicity of exponent $t$ in the resulting shape. For a specified label carrying exponent $t$, its pointed coefficient is the total score of the slots of exponent $t$, multiplied by
+\[
+ \frac{\prod_s\nu_s!}{\nu_t}.
+\]
+This is integral. Sum these pointed coefficients over all collision rows and overlap matchings to obtain $w_\lambda(t)$. The coefficient of a monomial with exponent vector $e$ is
+\[
+ a_e=\sum_{i\le\ell}w_{\operatorname{sort}(e)}(e_i),\qquad
+ s_e=\frac{\ell!}{\prod_t\nu_t^{\rm upper}!}
+     \frac{(m-\ell)!}{\prod_t\nu_t^{\rm lower}!}.             \tag{7}
+\]
+Formula (7) is implemented with exact integers. Each shape also satisfies
+$\sum_i w_\lambda(\lambda_i)=0$, which checks its Euler cancellation.
+
+\subsection*{Reflection and maximal support}
+Swapping the blocks gives the negative of the complementary-cut kernel, because the total Euler score is zero. An edge is then reversed at the same time as the polynomial is negated. Thus it suffices to compute $1\le\ell\le\lfloor m/2\rfloor$.
+
+At $m=2C+1$ the two placements are disjoint. The manuscript's analytic formula is
+\[
+ Q_{2C+1,C,\ell}=
+ \sum_{r=1}^C\ \sum_{i\le\ell<j}\ \sum_{z\notin\{i,j\}}
+ J_r([m]\setminus\{i,j,z\})
+ \left[r(p_ip_j)^{r-1}(p_i-p_j)+p_z^{r-1}(p_i^r-p_j^r)\right], \tag{8}
+\]
+where $J_r$ is the labelled injection sum with two copies of each exponent $t-1$, $t\in[C]\setminus\{r\}$. Every term is a nonnegative sum of ordered monomial differences. Thus its cumulative coefficients are nonnegative at every capacity, without a finite calculation. This upgrades the use of the existing formula to the stronger cumulative conclusion; it is not a new derivation of that formula.
+
+\section{Certificates and independent checks}
+The complete certificate set is:
+\begin{center}\begin{tabular}{rrr}\toprule
+Capacity & Computed support/cut cases & Positive transfers\\\midrule
+1&1&2\\2&3&31\\3&7&492\\4&12&6,724\\5&19&87,771\\\midrule
+Total&42&95,020\\\bottomrule
+\end{tabular}\end{center}
+All required cases $C+1\le m\le2C$ and $1\le\ell\le\lfloor m/2\rfloor$ are present. Reflection and (8) cover all 105 primitive support/cut kernels through capacity five. Each computed case has positive transported mass.
+
+The script \texttt{certify\_transport.py} writes every positive transfer to a compressed witness file. The archive \texttt{transport\_witnesses.tar.gz} and its manifest are included in the repository. The separate verifier independently enumerates the orbit masses, reads every edge, checks that it is a permitted transfer, and checks every integer conservation identity, including zero-mass intermediate states. It does not call the flow solver. SHA-256 hashes identify the uncompressed edge lists and mass tables; the proof uses the verified identities rather than the hashes alone.
+
+In addition, every primitive kernel needed through capacity five, up to reflection and including maximal support, is compared at two integer strength vectors with an independent labelled-subset placement dynamic program. There are 114 exact evaluation comparisons. That implementation constructs hit and miss sums on each item subset, then sums precisely the pairs whose union is the whole support. These probes check the orbit normalization and overlap construction; the complete edge identities, not the probes, establish the polynomial certificate.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:flow} to the verified identities and (8) at maximal support. Multiplication by $\prod_{i\in U}p_i$ in (3) shifts both products in an ordered monomial difference by the same positive factor; sums preserve cumulative positivity. Equation (2) is a positive linear combination of the resulting polynomials. Hence every cumulative coefficient is nonnegative.
+
+For strict log-gap positivity, choose a support of size $C+1$ containing the first and last catalogue labels and crossing the given cut. Its vector is nonuniform, and its computed kernel has a positive flow, so Lemma~\ref{lem:transfer} gives a strictly positive contribution to (3). The rest are nonnegative. The derivative in (2) is therefore positive away from uniformity, which also implies that some cumulative coefficient is positive. General ordered nonuniform bases work in exactly the same way, with log-gap increments $\log(q_{k+1}/q_k)\ge0$ and at least one strict increment. Radial monotonicity follows from the nonnegative derivatives of sorted log gaps along a ray from the uniform vector, as in the submitted manuscript.
+\end{proof}
+
+\section{An exact obstruction at capacity six}
+The particular transfer cone above does \emph{not} extend to every capacity. At $(C,m,\ell)=(6,12,1)$ the degree is $32$. A state consists of one upper exponent and an eleven-part lower partition. Let $W$ be the union of the forward closures of the following nine states:
+\begin{center}\small\begin{tabular}{rl}\toprule
+Upper & Lower partition\\\midrule
+6 & $(7,4,4,3,3,2,2,1,0,0,0)$\\
+6 & $(8,4,4,3,3,2,1,1,0,0,0)$\\
+6 & $(9,4,4,3,2,2,1,1,0,0,0)$\\
+6 & $(10,4,3,3,2,2,1,1,0,0,0)$\\
+7 & $(5,4,4,3,3,2,2,1,1,0,0)$\\
+7 & $(5,4,4,3,3,2,2,2,0,0,0)$\\
+8 & $(5,4,4,3,3,3,1,1,0,0,0)$\\
+9 & $(5,4,4,4,2,2,1,1,0,0,0)$\\
+10 & $(5,5,3,3,2,2,1,1,0,0,0)$\\\bottomrule
+\end{tabular}\end{center}
+Explicitly, a state $(a;\mu)$ of total degree $32$ belongs to the closure of $(a_0;\mu^0)$ if and only if $a\le a_0$ and $\mu_j\ge\mu_j^0$ for every $j$. One can remove boxes from the upper part and add them to the lower Young diagram in the required order. The description makes forward closure immediate.
+
+\begin{proposition}[Failure of the restricted transport condition]
+The set $W$ has 5,048 states, of which 310 have nonzero mass in (7), and
+\[
+ \sum_{e\in W}B_e=39,916,800=11!>0.                       \tag{9}
+\]
+Consequently no nonnegative transport using only the edges of Lemma~\ref{lem:transfer} can represent $Q_{12,6,1}$.
+\end{proposition}
+\begin{proof}
+The exact integer sum (9), all 310 contributing masses, and the nine generators are recorded in \texttt{transport\_obstruction.json}. The separate verifier reconstructs the coefficients from (7), recognizes membership by the displayed componentwise criterion, and checks the state count and sum directly, without a maximum-flow computation. It also compares this kernel with the independent placement formula at two integer points.
+
+If (6) held, summing it over a forward-closed set would give its outgoing mass minus its incoming mass. There are no outgoing edges, so this sum would be nonpositive, contradicting (9).
+\end{proof}
+The maximum-flow computation gives the same deficit: the required mass is $39,797,049,600$, while the maximum transmitted mass is $39,757,132,800$. The explicit closed-set calculation is the independently checkable obstruction. It does not identify a product threshold with a negative coefficient prefix. A general closed set in this exponent-partition order need not be a threshold set for the actual products of Zipf ranks. Nor does failure of this sufficient decomposition imply that the full derivative is negative.
+
+Thus an arbitrary-capacity proof must use a more flexible certificate, combine additional contributions, or exploit the special logarithms of integer ranks more directly. Repeating the same restricted block-transport conjecture at larger capacities cannot prove the desired general theorem.
+
+\section{Why the LRU occupancy argument does not transfer directly}
+Vanichpun's thesis distinguishes the LRU Zipf conjecture (Conjecture 8.2, p.~71) from the CLIMB Zipf conjecture (Conjecture 8.9, p.~85) \cite{vanichpun}. A concurrent LRU extension under audit uses the occupancy-sensitivity identity
+\[
+ \frac{\partial\pi_k}{\partial\lambda_i}=-\lambda_k G_{ik},
+ \qquad G_{ik}=G_{ki}>0\quad(i\ne k),                       \tag{10}
+\]
+for unnormalized rates $\lambda$. For LRU this follows from its independent exponential-age representation. Combined with occupancy ordering, it gives a nonnegative pair formula for paths with ordered logarithmic growth rates, including normalized power families. Such an LRU result concerns Conjecture 8.2; it would not by itself settle Conjecture 8.9. We do not use that concurrent extension as a premise of Theorem~\ref{thm:main}.
+
+There is a concrete obstruction to applying (10) unchanged to CLIMB. Let $I_k$ indicate that item $k$ is cached, and let $A_i$ be its assigned row exponent, or zero if it is absent. The product-form law gives
+\[
+ \frac{\partial\pi_k}{\partial\lambda_i}
+ =\frac{\operatorname{Cov}(I_k,A_i)}{\lambda_i}.             \tag{11}
+\]
+For $N=3,C=2$ and strengths $(1,2,3)$, enumeration of the six labelled placements gives $Z=48$ and
+\[
+ \operatorname{Cov}(I_2,A_1)=-\frac{37}{192},\qquad
+ \operatorname{Cov}(I_1,A_2)=-\frac{19}{96}.
+\]
+Consequently the two candidate kernels in (10) are
+\[
+ -\frac{\partial_1\pi_2}{\lambda_2}=\frac{37}{384},\qquad
+ -\frac{\partial_2\pi_1}{\lambda_1}=\frac{38}{384}.           \tag{12}
+\]
+They are unequal. The verifier checks these values with exact rational arithmetic. This disproves the direct symmetric-kernel substitution for CLIMB, not any monotonicity conjecture. A different CLIMB occupancy argument remains possible.
+
+\section{Further exact facts and search boundaries}
+\subsection*{Capacity one without computation}
+For arbitrary ordered bases $q_i$ and $p_i=q_i^{-\alpha}$,
+\[
+ D(\alpha)=2P\sum_{i<j}\log\frac{q_j}{q_i}
+       \left[(q_i^2q_j)^{-\alpha}-(q_iq_j^2)^{-\alpha}\right]. \tag{13}
+\]
+This proves cumulative positivity at capacity one for every catalogue size directly. It follows by expanding $K=\sum_i p_i^2$ and $F=P^2$. Multiplication by $P$ preserves the ordered-pair property.
+
+\subsection*{Two product-threshold bands at arbitrary capacity}
+Write $K=\sum_a k_a a^{-\alpha}$ and $G=\sum_b g_b b^{-\alpha}$ with nonnegative integer coefficients. Then
+\[
+ S(T)=\sum_{ab\le T}k_ag_b\log(b/a).                      \tag{14}
+\]
+Let $z_- =\prod_{i=1}^C i^{C+1-i}$ and
+$z_+ =\prod_{r=1}^C(N-C+r)^r$. Rearrangement gives
+\[
+ a_{\min}=z_-,\quad b_{\min}=(C+1)z_-,\qquad
+ a_{\max}=Nz_+,\quad b_{\max}=(N-C)z_+.
+\]
+Thus $S(T)\ge0$ whenever $T\le b_{\min}^2$: any included pair with $a>b$ would have $ab>b_{\min}^2$. Also $S(T)\ge0$ for $T\ge b_{\max}^2$, because every omitted pair then has $a>b$, and the total sum is zero. The first coefficient is $2\log(C+1)>0$ at product $(C+1)z_-^2$; the last is $2\log((N-C)/N)<0$ at product $N(N-C)z_+^2$. These statements hold at every capacity, but leave the central product range uncontrolled.
+
+\subsection*{Recorded searches}
+Additional complete Dirichlet-prefix runs at $N=11$, $C=1,\ldots,7$ passed with rigorous 160-bit Arb signs and exact integer coefficients. They are retained separately from the structural theorem. A floating-point threshold search evaluated 201 cuts in each of seven larger cases: $N=11$, $C=8,9,10$, and $N=12$, $C=7,8,9,10$. No negative prefix was found among those 1,407 sampled cuts. This is not a certificate between cuts, and the full $N=11$ or $N=12$ range is not claimed. The rapid growth of direct product tables motivated the orbit method.
+
+The global Zipf cumulative condition and Vanichpun's Conjecture 8.9 remain unresolved at arbitrary capacity. No counterexample to either has been found in this investigation. The capacity-six result disproves only the restricted transfer decomposition. These research results were developed and checked with AI assistance and have not received independent human peer review. The submitted source and PDF are unchanged.
+
+\begin{thebibliography}{9}
+\bibitem{base} C. D. Long, \emph{CLIMB cache monotonicity}, submitted manuscript, Hexagon 2612.00041v1, November 30, 2026. Sections on support lifting and maximal support. \url{https://github.com/long-mathematics/climb-cache-monotonicity/tree/23875989ce05a022859a00f55a9f81b5d304b79c/paper}.
+\bibitem{zipf} C. D. Long, \emph{Zipf CLIMB monotonicity: Dirichlet certificates and large catalogues}, post-submission research note, November 30, 2026. \url{https://github.com/long-mathematics/climb-cache-monotonicity/tree/0c4d4b949b8e8ecc0efe6230003ef45b452e80ad/research/zipf}.
+\bibitem{threelevel} C. D. Long, \emph{Global CLIMB monotonicity on three-level catalogues}, post-submission research note, November 30, 2026. \url{https://github.com/long-mathematics/climb-cache-monotonicity/tree/main/research/global_paths}.
+\bibitem{vanichpun} S. Vanichpun, \emph{Comparing Strength of Locality of Reference: Popularity, Temporal Correlations, and Some Folk Theorems for the Miss Rates and Outputs of Caches}, Ph.D. dissertation, University of Maryland, 2005. \url{https://api.drum.lib.umd.edu/server/api/core/bitstreams/43860a4a-17aa-4b4d-84c4-f17926b610f3/content}.
+\end{thebibliography}
+\end{document}

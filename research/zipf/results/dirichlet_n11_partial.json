@@ -1,0 +1,172 @@
+{
+  "records": [
+    {
+      "N": 11,
+      "C": 1,
+      "primes": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "precision_bits": 160,
+      "Z_terms": 11,
+      "F_terms": 53,
+      "G_terms": 46,
+      "derivative_products": 371,
+      "positive_prefixes": 370,
+      "exact_zero_prefixes": 1,
+      "negative_prefixes": 0,
+      "uncertain_prefixes": 0,
+      "first_failure": null,
+      "coefficient_sha256": "9c9c718567d5f5ddda10f941902d386dadb7fa75f09dab0a9bb3d9939e111aeb",
+      "passed": true,
+      "elapsed_seconds": 0.0030402409975067712
+    },
+    {
+      "N": 11,
+      "C": 2,
+      "primes": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "precision_bits": 160,
+      "Z_terms": 97,
+      "F_terms": 393,
+      "G_terms": 314,
+      "derivative_products": 5759,
+      "positive_prefixes": 5758,
+      "exact_zero_prefixes": 1,
+      "negative_prefixes": 0,
+      "uncertain_prefixes": 0,
+      "first_failure": null,
+      "coefficient_sha256": "b25a621f86ce26ef98812b4ab4ba51d2116cc6113c3407f492c2024f09ff686e",
+      "passed": true,
+      "elapsed_seconds": 0.043813222997414414
+    },
+    {
+      "N": 11,
+      "C": 3,
+      "primes": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "precision_bits": 160,
+      "Z_terms": 732,
+      "F_terms": 2549,
+      "G_terms": 1940,
+      "derivative_products": 57649,
+      "positive_prefixes": 57648,
+      "exact_zero_prefixes": 1,
+      "negative_prefixes": 0,
+      "uncertain_prefixes": 0,
+      "first_failure": null,
+      "coefficient_sha256": "656fe4579f178ed7ac8bb6ee8d459f2cc322b876124d84dbb3f252aa0890608e",
+      "passed": true,
+      "elapsed_seconds": 0.5211344529961934
+    },
+    {
+      "N": 11,
+      "C": 4,
+      "primes": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "precision_bits": 160,
+      "Z_terms": 4530,
+      "F_terms": 13582,
+      "G_terms": 9929,
+      "derivative_products": 371140,
+      "positive_prefixes": 371139,
+      "exact_zero_prefixes": 1,
+      "negative_prefixes": 0,
+      "uncertain_prefixes": 0,
+      "first_failure": null,
+      "coefficient_sha256": "126b2bbd921823db045ec1e562fb435f7e59b94ac227d921a2fba7a96f3c561f",
+      "passed": true,
+      "elapsed_seconds": 3.979384776997904
+    },
+    {
+      "N": 11,
+      "C": 5,
+      "primes": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "precision_bits": 160,
+      "Z_terms": 23207,
+      "F_terms": 58541,
+      "G_terms": 41349,
+      "derivative_products": 1633430,
+      "positive_prefixes": 1633429,
+      "exact_zero_prefixes": 1,
+      "negative_prefixes": 0,
+      "uncertain_prefixes": 0,
+      "first_failure": null,
+      "coefficient_sha256": "2e0f1cde08b29a1083557a430b92aabf2f3af324ddc8e3e8ebcb7b9afb09644d",
+      "passed": true,
+      "elapsed_seconds": 28.29329072999826
+    },
+    {
+      "N": 11,
+      "C": 6,
+      "primes": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "precision_bits": 160,
+      "Z_terms": 93993,
+      "F_terms": 198731,
+      "G_terms": 136137,
+      "derivative_products": 5308092,
+      "positive_prefixes": 5308091,
+      "exact_zero_prefixes": 1,
+      "negative_prefixes": 0,
+      "uncertain_prefixes": 0,
+      "first_failure": null,
+      "coefficient_sha256": "66ce34ea55887b3d767fcdbc78fbf7f06f2fa90401ac92df644ddd20cfb2c47a",
+      "passed": true,
+      "elapsed_seconds": 102.69231423000019
+    },
+    {
+      "N": 11,
+      "C": 7,
+      "primes": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "precision_bits": 160,
+      "Z_terms": 296964,
+      "F_terms": 529807,
+      "G_terms": 350997,
+      "derivative_products": 13482578,
+      "positive_prefixes": 13482577,
+      "exact_zero_prefixes": 1,
+      "negative_prefixes": 0,
+      "uncertain_prefixes": 0,
+      "first_failure": null,
+      "coefficient_sha256": "d9eecc08a5524f34df5915afd23a06e53d10b5de78d34c6fea2d7ec5e486b4c3",
+      "passed": true,
+      "elapsed_seconds": 284.62233632000425
+    }
+  ]
+}

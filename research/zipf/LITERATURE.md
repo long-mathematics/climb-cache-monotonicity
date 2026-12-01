@@ -27,4 +27,13 @@ Related search hits do not settle it:
 
 ## What the new research does establish
 
-The [proof note](progress.pdf) proves the all-exponent Zipf case for every capacity when `N <= 10`, by a rigorous finite certificate, and a separate large-catalogue theorem for arbitrary fixed capacity and noncritical exponents below one. These are partial resolutions. They do not justify describing the full 2005 conjecture as solved.
+The [earlier proof note](progress.pdf) proves the all-exponent Zipf case for every capacity when `N <= 10`, by a rigorous finite certificate, and a separate large-catalogue theorem for arbitrary fixed capacity and noncritical exponents below one. The [new transport note](transport.pdf) proves cumulative positivity for arbitrary catalogue size through capacity five, and a stronger general log-gap result at those capacities. These are partial resolutions. They do not justify describing the full 2005 CLIMB conjecture as solved.
+
+## LRU versus CLIMB, and further related searches
+
+The original thesis states the LRU conjecture as **Conjecture 8.2**, printed page 71 / [PDF page 84](https://api.drum.lib.umd.edu/server/api/core/bitstreams/43860a4a-17aa-4b4d-84c4-f17926b610f3/content#page=84). Conjecture 8.9 is the separate CLIMB assertion. A concurrent working extension of Christopher D. Long's *Radial Extremality for LRU Caching and the Fill–Holst Conjecture* uses a symmetric occupancy-sensitivity identity to handle normalized power families. The local working draft was inspected during this research; the extension is not being attributed to the May 25 arXiv version or relied upon as a premise here. The [new CLIMB note](transport.pdf) gives an exact three-item counterexample to that same symmetric-kernel identity for CLIMB. This concerns the transfer of a proof method, not a failure of monotonicity.
+
+Additional primary-source searches considered:
+
+- Colin McSwiggen and Siddhartha Sahi, [*Majorization Inequalities from Logarithmic Convexity*, arXiv:2605.12680v3](https://arxiv.org/abs/2605.12680v3), revised September 24, 2026. Its majorization results concern symmetric-function families; no theorem from it is used to infer the CLIMB cumulative condition.
+- Suvrit Sra, [*Monotonicity of Turán-ratios of symmetric polynomials*, v1](https://suvrit.github.io/papers/sym-turan/), October 7, 2026, [Hexagon 2610.00720v1](https://hexagonmath.org/2610.00720v1). It treats Schur-polynomial ratios at two-level arguments. It is related background, not a resolution of the CLIMB product-threshold question, and no result from it is used in the transport proof.

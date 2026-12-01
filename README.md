@@ -17,7 +17,7 @@ The manuscript establishes:
 - **Arbitrary positive real row/request exponents:** eventual strict log-radial monotonicity for every fixed nonuniform vector, including tied maxima.
 - **Standard CLIMB:** an explicit positive deficit below the factor-two bound for every positive strength vector.
 
-The unrestricted global log-gap, radial and log-radial conjectures remain open. The local and eventual results leave an intermediate log-radial range uncontrolled. Capacity five is **not** established for every catalogue size. A false individual-exponent-shape strengthening and an exact majorization counterexample are documented.
+The unrestricted global log-gap, radial and log-radial conjectures remain open. The local and eventual results leave an intermediate log-radial range uncontrolled. The submitted manuscript establishes the unrestricted catalogue-size result through capacity four; the post-submission capacity-five extension is described below. A false individual-exponent-shape strengthening and an exact majorization counterexample are documented.
 
 ## Continuing research
 
@@ -26,6 +26,8 @@ Post-submission developments are collected in [the global-monotonicity research 
 The submitted manuscript in `paper/` remains fixed at Hexagon **2612.00041v1**. Continuing work belongs in `research/` until significant results warrant a manuscript revision or a follow-up paper. Research-note results are not part of the submitted version.
 
 [The Zipf research notes](research/zipf/README.md) add a rigorous Dirichlet-prefix certificate for **every exponent and every capacity when N ≤ 10**, and a separate theorem for **arbitrary fixed capacity and sufficiently large catalogues**, uniformly on compact subsets of `0 < α < 1` away from reciprocal transition exponents. They include a [proof note](research/zipf/progress.pdf), independent verification and a [status check of Vanichpun's Conjecture 8.9](research/zipf/LITERATURE.md). The full Zipf conjecture remains unresolved by this work.
+
+The latest [transport proof](research/zipf/transport.pdf) establishes **Zipf cumulative-coefficient positivity for every catalogue size through capacity five**. Its stronger identities also extend **general log-gap, radial and log-radial monotonicity to capacity five**, without restricting the strengths. There are 42 published integer-flow certificates and 95,020 independently verified transfers. An exact capacity-six obstruction disproves this restricted transfer method, not the Zipf conjecture. The note also distinguishes the concurrent LRU power-family argument from CLIMB and checks an explicit obstruction to transferring its symmetric occupancy identity.
 
 ## Reproduce
 

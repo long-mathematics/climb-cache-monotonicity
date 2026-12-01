@@ -1,0 +1,725 @@
+{
+  "manifest_sha256": "ae1a822545486c472ea3437301634d9681401fa08737f8053bb5e32ade172f1b",
+  "flows": [
+    {
+      "capacity": 1,
+      "support": 2,
+      "cut": 1,
+      "checked_flows": 2,
+      "passed": true
+    },
+    {
+      "capacity": 2,
+      "support": 3,
+      "cut": 1,
+      "checked_flows": 8,
+      "passed": true
+    },
+    {
+      "capacity": 2,
+      "support": 4,
+      "cut": 1,
+      "checked_flows": 11,
+      "passed": true
+    },
+    {
+      "capacity": 2,
+      "support": 4,
+      "cut": 2,
+      "checked_flows": 12,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 4,
+      "cut": 1,
+      "checked_flows": 43,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 4,
+      "cut": 2,
+      "checked_flows": 53,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 5,
+      "cut": 1,
+      "checked_flows": 71,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 5,
+      "cut": 2,
+      "checked_flows": 103,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 6,
+      "cut": 1,
+      "checked_flows": 44,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 6,
+      "cut": 2,
+      "checked_flows": 80,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 6,
+      "cut": 3,
+      "checked_flows": 98,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 5,
+      "cut": 1,
+      "checked_flows": 217,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 5,
+      "cut": 2,
+      "checked_flows": 384,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 6,
+      "cut": 1,
+      "checked_flows": 421,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 6,
+      "cut": 2,
+      "checked_flows": 822,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 6,
+      "cut": 3,
+      "checked_flows": 968,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 7,
+      "cut": 1,
+      "checked_flows": 343,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 7,
+      "cut": 2,
+      "checked_flows": 789,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 7,
+      "cut": 3,
+      "checked_flows": 1114,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "cut": 1,
+      "checked_flows": 120,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "cut": 2,
+      "checked_flows": 327,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "cut": 3,
+      "checked_flows": 575,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "cut": 4,
+      "checked_flows": 644,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 6,
+      "cut": 1,
+      "checked_flows": 1141,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 6,
+      "cut": 2,
+      "checked_flows": 2461,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 6,
+      "cut": 3,
+      "checked_flows": 3032,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 7,
+      "cut": 1,
+      "checked_flows": 2474,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 7,
+      "cut": 2,
+      "checked_flows": 5790,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 7,
+      "cut": 3,
+      "checked_flows": 8156,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 8,
+      "cut": 1,
+      "checked_flows": 2532,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 8,
+      "cut": 2,
+      "checked_flows": 6661,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 8,
+      "cut": 3,
+      "checked_flows": 10966,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 8,
+      "cut": 4,
+      "checked_flows": 12299,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 9,
+      "cut": 1,
+      "checked_flows": 1249,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 9,
+      "cut": 2,
+      "checked_flows": 3798,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 9,
+      "cut": 3,
+      "checked_flows": 7306,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 9,
+      "cut": 4,
+      "checked_flows": 9631,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 10,
+      "cut": 1,
+      "checked_flows": 260,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 10,
+      "cut": 2,
+      "checked_flows": 953,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 10,
+      "cut": 3,
+      "checked_flows": 2212,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 10,
+      "cut": 4,
+      "checked_flows": 3277,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 10,
+      "cut": 5,
+      "checked_flows": 3573,
+      "passed": true
+    }
+  ],
+  "independent_placement_probes": [
+    {
+      "capacity": 1,
+      "support": 2,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 1,
+      "support": 3,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 2,
+      "support": 3,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 2,
+      "support": 4,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 2,
+      "support": 4,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 2,
+      "support": 5,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 2,
+      "support": 5,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 4,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 4,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 5,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 5,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 6,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 6,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 6,
+      "cut": 3,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 7,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 7,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 3,
+      "support": 7,
+      "cut": 3,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 5,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 5,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 6,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 6,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 6,
+      "cut": 3,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 7,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 7,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 7,
+      "cut": 3,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "cut": 3,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 8,
+      "cut": 4,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 9,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 9,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 9,
+      "cut": 3,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 4,
+      "support": 9,
+      "cut": 4,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 6,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 6,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 6,
+      "cut": 3,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 7,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 7,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 7,
+      "cut": 3,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 8,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 8,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 8,
+      "cut": 3,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 8,
+      "cut": 4,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 9,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 9,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 9,
+      "cut": 3,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 9,
+      "cut": 4,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 10,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 10,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 10,
+      "cut": 3,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 10,
+      "cut": 4,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 10,
+      "cut": 5,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 11,
+      "cut": 1,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 11,
+      "cut": 2,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 11,
+      "cut": 3,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 11,
+      "cut": 4,
+      "integer_points": 2,
+      "passed": true
+    },
+    {
+      "capacity": 5,
+      "support": 11,
+      "cut": 5,
+      "integer_points": 2,
+      "passed": true
+    }
+  ],
+  "obstruction": {
+    "capacity": 6,
+    "support": 12,
+    "cut": 1,
+    "closed_states": 5048,
+    "nonzero_masses": 310,
+    "net_mass": 39916800,
+    "generators": 9,
+    "independent_integer_points": 2,
+    "passed": true
+  },
+  "occupancy_asymmetry": {
+    "N": 3,
+    "C": 2,
+    "strengths": [
+      1,
+      2,
+      3
+    ],
+    "normalizer": 48,
+    "minus_d1_pi2_divided_by_strength2": "37/384",
+    "minus_d2_pi1_divided_by_strength1": "19/192",
+    "symmetric": false,
+    "passed": true
+  }
+}

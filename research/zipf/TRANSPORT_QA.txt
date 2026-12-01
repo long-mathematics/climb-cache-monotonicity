@@ -1,0 +1,14 @@
+Transport research note QA, November 30, 2026
+
+Seven PDF pages rendered with Poppler at 1450-pixel maximum dimension and visually inspected.
+Changed pages re-rendered after final equation-number and scope edits.
+No clipping, overlaps, overfull/underfull boxes, or TeX warnings.
+PDF SHA-256: 3b7a32bb2b321768b234cca7a32480db396e0f82f7d56e7f5303273ca00ea921
+
+42 flow certificates, 95,020 positive edges, all exact conservation identities passed.
+114 independent integer placement comparisons passed.
+Capacity-six obstruction independently reconstructed: 5,048 states, 310 nonzero masses, net 39,916,800.
+Exact CLIMB occupancy-kernel asymmetry verified at strengths (1,2,3).
+Witness archive extracted afresh and independently replayed.
+Representative final generator replay matched its published edge and mass hashes.
+Submitted paper source and PDF remain identical to revision 23875989ce05a022859a00f55a9f81b5d304b79c.
