@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdfauthor={Christopher D. Long},pdftitle={Zipf CLIMB monotonicity: Dirichlet certificates and large catalogues}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\Id}{I_{N,\mathbf e}}
+\newcommand{\dd}{\mathrm d}
+\title{Zipf CLIMB monotonicity:\\Dirichlet certificates and large catalogues}
+\author{Christopher D. Long}
+\date{November 30, 2026\\Post-submission research note}
+\begin{document}\maketitle
+\begin{abstract}
+We study Vanichpun's Zipf monotonicity conjecture for CLIMB. A finite Dirichlet-sum representation gives an Abel-prefix sufficient condition for positivity of the hit-rate derivative at every positive exponent. Exact integer polynomial construction and rigorous interval signs verify this condition for every nontrivial capacity in catalogues of size at most ten. Separately, for every fixed capacity, we prove positivity for sufficiently large catalogues, uniformly on compact subsets of $(0,1)$ avoiding a finite set of reciprocal thresholds. The proof controls differentiated errors, not merely the hit-rate asymptotics. These results do not settle arbitrary catalogue size and capacity. The submitted manuscript is unchanged.
+\end{abstract}
+
+\section{Question, notation, and current status}
+For $N>C\ge1$ let $p_i=i^{-\alpha}$, $1\le i\le N$, $\alpha\ge0$. Normalizing these strengths does not change the hit probability. For a list of labelled positive integer row exponents $\mathbf e=(e_1,\ldots,e_k)$, put
+\[
+ I_{N,\mathbf e}=\sum_{\varphi:[k]\hookrightarrow[N]}
+                 \prod_{r=1}^k p_{\varphi(r)}^{e_r},\quad
+ P=\sum_i p_i,\quad Z=I_{N,(1,\ldots,C)},\quad
+ G=I_{N,(1,\ldots,C,1)},\quad F=PZ.
+\]
+The extra row in $G$ is labelled even though its exponent equals the first cache row's exponent. Write $\mathbf b=(1,\ldots,C)$ and
+\[
+ K=F-G=\sum_{r=1}^C I_{N,\mathbf b+\mathbf u_r},\qquad
+ H_{N,C}=\frac K F=1-\frac G F.                         \tag{1}
+\]
+Here $\mathbf u_r$ increments the $r$th exponent. Vanichpun's Conjecture 8.9 asserts strict decrease of the CLIMB miss probability as $\alpha$ increases, equivalently strict increase of $H_{N,C}$ \cite[p.~85]{vanichpun}. Empty and full caches are excluded from any strict statement. At $\alpha=0$ the derivative is zero; positivity for $\alpha>0$ implies strict increase on $[0,\infty)$.
+
+A targeted literature check on November 30, 2026 found no published resolution of the full conjecture. This supports the description ``apparently still open'', rather than an exhaustive priority claim. Vanichpun's Theorem 8.8 only compares sufficiently large exponents separated by a fixed positive gap; its asymptotic equivalent does not, by itself, prove a derivative sign. The submitted manuscript supplies a differentiated eventual result and a near-uniform result at every capacity \cite{base}. It also proves the whole path for capacities at most four, and for all capacities when $N\le7$. The companion three-level theorem does not cover a genuine Zipf catalogue with $N>3$ \cite{threelevel}. All new results here belong only to the research notes.
+
+\section{Integer products and a certificate for the entire exponent range}
+List the primes not exceeding $N$ as $q_1,\ldots,q_s$. Replace each $p_i$ by the monomial
+\[
+ \prod_{j=1}^s X_j^{v_{q_j}(i)},\qquad X_j=q_j^{-\alpha}.
+\]
+Thus $F,G,K$ are integer polynomials in the prime variables. Define
+\[
+ D_j=KX_j\partial_jG-GX_j\partial_jK,
+ \qquad
+ D(\alpha)=\sum_j(\log q_j)D_j(q_1^{-\alpha},\ldots,q_s^{-\alpha}).
+\]
+Since $\partial_\alpha=-\sum_j(\log q_j)X_j\partial_j$, the signs are
+\[
+ H'_{N,C}(\alpha)=\frac{GF'-FG'}{F^2}=\frac{D(\alpha)}{F^2}.       \tag{2}
+\]
+Unique factorization collects the monomials into a finite Dirichlet sum
+\[
+ D(\alpha)=\sum_{k=1}^L c_k m_k^{-\alpha},\qquad
+ m_1<\cdots<m_L,\quad m_k\in\mathbb N,\quad
+ c_k=\sum_{j=1}^s a_{k,j}\log q_j,\quad a_{k,j}\in\mathbb Z.    \tag{3}
+\]
+Ordering the $m_k$ uses integer arithmetic. Set $A_{k,j}=\sum_{\ell\le k}a_{\ell,j}$ and $S_k=\sum_j A_{k,j}\log q_j$. The total vector $A_{L,j}$ is zero: at uniform strengths every coordinate derivative of the symmetric, degree-zero function $H$ vanishes, and hence every $D_j(1,\ldots,1)=0$.
+
+\begin{lemma}[Abel-prefix certificate]\label{lem:abel}
+If every proper prefix $S_k$ is nonnegative and at least one is positive, then $H'_{N,C}(\alpha)>0$ for every $\alpha>0$.
+\end{lemma}
+\begin{proof}
+Finite summation by parts and $S_L=0$ give
+\[
+ D(\alpha)=\sum_{k=1}^{L-1} S_k\bigl(m_k^{-\alpha}-m_{k+1}^{-\alpha}\bigr)>0.
+\]
+Every parenthesis is strictly positive when $\alpha>0$.
+\end{proof}
+This is a sufficient condition. A negative prefix would invalidate this certificate, not automatically disprove the monotonicity conjecture. For $N=2,C=1$, the numerator is $2\log2\,(2^{-\alpha}-8^{-\alpha})$, illustrating that individual Dirichlet coefficients need not be positive.
+
+\begin{theorem}[Computer-assisted, all exponents]\label{thm:finite}
+For every $2\le N\le10$, $1\le C<N$, and $\alpha>0$, $H'_{N,C}(\alpha)>0$. Consequently Conjecture 8.9 holds for all such pairs $(N,C)$ on its entire exponent domain.
+\end{theorem}
+\begin{proof}[Certificate and verification]
+The script \texttt{certify\_dirichlet.py} constructs $Z$ and $G$ by processing each item once, with a subset of occupied labelled rows as state. Appending an unused row of exponent $r$ multiplies by the item's $r$th power. It forms the polynomials $D_j$ exactly and checks every prefix in (3). All 45 pairs in the theorem pass: all 7,593,090 proper prefixes are strictly positive, and each final prefix vector vanishes exactly.
+
+The prefix signs use Arb balls at 160-bit precision. Integer coefficients and products are exact; each $\log q_j$ and its integer linear combinations have outward-rounded enclosures. A sign passes only when the entire ball is strictly positive. No uncertain or negative prefix passes. This is rigorous interval arithmetic, not a floating-point sample in $\alpha$. The JSON records give counts and SHA-256 hashes of the ordered coefficient tables, with replay instructions in the accompanying README. The verifier independently checks the complete polynomial identities by direct enumeration for $N\le6$, and checks all certified pairs at two integer prime-variable substitutions using M\"obius inversion on set partitions. These checks audit the construction; the exhaustive prefix signs and Lemma~\ref{lem:abel} supply the certificate.
+\end{proof}
+The result adds $N=8,9,10$ beyond the submitted paper's full-catalogue certificates. It is not an induction in $N$ or $C$.
+
+\begin{conjecture}[Concrete stronger target]
+For every $N>C\ge1$, all proper prefixes in (3) are nonnegative and at least one is positive.
+\end{conjecture}
+Proving this stronger statement would settle the Zipf case at arbitrary capacity, including the intermediate exponent range. The current computation supplies evidence, not a proof for unbounded parameters. An attractive next step is a product-threshold injection or an induction preserving the cumulative sums. Neither is supplied here.
+
+\section{A factorization with differentiated errors}
+For a fixed row list $\mathbf e$, define
+\[
+ S_e(N,\alpha)=\sum_{i=1}^N i^{-e\alpha}.
+\]
+On a compact exponent interval $A$ with no $e_r\alpha=1$, split the labelled rows into diffuse rows $\mathcal D=\{r:e_r\alpha<1\}$ and summable rows $\mathcal T=\{r:e_r\alpha>1\}$. This split is constant on each such interval. Let
+\[
+ J_{\mathcal T}(\alpha)=
+ \sum_{\psi:\mathcal T\hookrightarrow\mathbb N}
+                 \prod_{r\in\mathcal T}\psi(r)^{-e_r\alpha},
+ \qquad J_{\varnothing}=1.
+\]
+These series are finite, positive, and continuously differentiable, uniformly on $A$.
+
+\begin{lemma}\label{lem:factor}
+For fixed $\mathbf e$ and compact $A$ as above, there are $\delta>0$ and a constant depending only on $\mathbf e,A$ such that
+\[
+ I_{N,\mathbf e}=J_{\mathcal T}(\alpha)
+              \prod_{r\in\mathcal D}S_{e_r}(N,\alpha)(1+R_N(\alpha)),
+ \qquad
+ |R_N|=O(N^{-\delta}),\quad |R_N'|=O(N^{-\delta}\log N),         \tag{4}
+\]
+uniformly on $A$. For diffuse rows, also
+\[
+ S_e(N,\alpha)=\frac{N^{1-e\alpha}}{1-e\alpha}(1+\rho_{e,N}),
+ \qquad |\rho_{e,N}|=O(N^{-\delta}),\quad
+ |\rho_{e,N}'|=O(N^{-\delta}\log N).                           \tag{5}
+\]
+One may decrease $\delta$ to use the same exponent in a finite collection of these estimates.
+\end{lemma}
+\begin{proof}
+First truncate the summable-row injection sum to $[N]$, denoting it by $J_{\mathcal T,N}$. Union bounds on a summable row exceeding $N$, followed by dropping the other distinctness constraints, bound the omitted terms by products of convergent power sums times tails $\sum_{i>N}i^{-e_r\alpha}$. Compactness gives a uniform positive distance from exponent one, so these tails are $O(N^{-\delta})$. Differentiating the terms introduces factors $e_r\log i$; the corresponding tail bounds are $O(N^{-\delta}\log N)$. The other logarithmic moments converge uniformly. Since $J_{\mathcal T}$ is uniformly bounded below by a positive term, the same estimates hold relatively. This includes the empty-core case.
+
+Now sample the summable rows from their normalized distinct law on $[N]$, and independently sample each diffuse row with mass $i^{-e_r\alpha}/S_{e_r}$. For each diffuse row the largest atom is $1/S_{e_r}=O(N^{-\delta})$. Every remaining forbidden equality involves a diffuse row, so a union bound gives collision probability $E_N=O(N^{-\delta})$. The exact factorization is
+\[
+ I_{N,\mathbf e}=J_{\mathcal T,N}\prod_{r\in\mathcal D}S_{e_r}\,(1-E_N).
+\]
+The logarithmic derivative of the joint sampling density is a centered score. Its absolute value is at most a constant times $\log N$, since each selected index lies in $[N]$ and the row list is fixed. Differentiating the collision probability therefore gives $|E_N'|\le O(\log N)E_N$. This proves (4), including its derivative bound. Finally, integral comparison for $x^{-e\alpha}$ and its differentiated integrand gives (5), uniformly away from $e\alpha=1$. In particular the sum-minus-integral error and its derivative are uniformly bounded on these compact subsets of positive exponents. Dividing by $N^{1-e\alpha}/(1-e\alpha)$ gives the stated relative bounds.
+\end{proof}
+
+\section{Arbitrary fixed capacity and large catalogues}
+\begin{theorem}\label{thm:large}
+Fix any integer $C\ge1$. For every compact set
+\[
+ A\subset (0,1)\setminus\{1/2,1/3,\ldots,1/(C+1)\},
+\]
+there is $N_0(C,A)$ such that $H'_{N,C}(\alpha)>0$ for all $N\ge N_0(C,A)$ and all $\alpha\in A$.
+\end{theorem}
+The capacity is arbitrary but fixed before taking $N\to\infty$. No uniform threshold as $C$ grows, no explicit numerical $N_0$, and no conclusion at the excluded exponents or at $\alpha\ge1$ are claimed. The finite-catalogue certificates above do cover those positive exponents in their own finite range of $N$.
+
+\begin{proof}
+It suffices to treat a compact interval in each of the finitely many components. Apply Lemma~\ref{lem:factor} to the cache row list, every bumped row list in (1), and the request row. All relative errors below are $O(N^{-\delta})$ with derivatives $O(N^{-\delta}\log N)$, after shrinking $\delta$ if necessary.
+
+\paragraph{I. All rows diffuse: $0<\alpha<1/(C+1)$.}
+Here (1), (4), and (5) give
+\[
+ H_{N,C}(\alpha)=\frac{A_C(\alpha)+o(1)}{N},\qquad
+ H'_{N,C}(\alpha)=\frac{A_C'(\alpha)+o(1)}{N},                  \tag{6}
+\]
+uniformly on the compact interval, where
+\[
+ A_C(\alpha)=\sum_{r=1}^C
+       \frac{(1-\alpha)(1-r\alpha)}{1-(r+1)\alpha}
+       =C+\sum_{r=1}^C\frac{r\alpha^2}{1-(r+1)\alpha},
+\]
+\[
+ A_C'(\alpha)=\sum_{r=1}^C
+       \frac{r\alpha\,[2-(r+1)\alpha]}{[1-(r+1)\alpha]^2}>0.
+\]
+In each hit-numerator summand the leading power of $N$ after division by $PZ$ is exactly $N^{-1}$, independent of $\alpha$; the differentiated relative errors tend to zero. This justifies the second statement in (6) without differentiating an uncontrolled $o(1)$. The continuous positive coefficient has a positive minimum on the compact interval.
+
+\paragraph{II. Only the top bumped row is summable: $1/(C+1)<\alpha<1/C$.}
+The cache rows remain diffuse. The summand with row $C$ bumped to $C+1$ dominates the other hit terms, which are $O(N^{-1})$ with derivatives $O(N^{-1})$. Thus
+\[
+ H_{N,C}\sim B_C(\alpha)N^{(C+1)\alpha-2},\qquad
+ H'_{N,C}\sim (C+1)B_C(\alpha)N^{(C+1)\alpha-2}\log N,         \tag{7}
+\]
+where
+\[
+ B_C(\alpha)=(1-\alpha)(1-C\alpha)\zeta((C+1)\alpha)>0.
+\]
+Indeed the top term is $\zeta((C+1)\alpha)/(S_1S_C)$ times a controlled relative error. Differentiation of $N^{(C+1)\alpha-2}$ produces $(C+1)\log N$; the coefficient derivative stays bounded and the differentiated errors are smaller. The positive distance of $(C+1)\alpha$ from one makes all other terms negligible in both relations (7). These equivalents are uniform on the chosen compact interval.
+
+\paragraph{III. A nonempty summable cache core: $1/C<\alpha<1$.}
+This case occurs only for $C\ge2$. On a component let $m=\lfloor1/\alpha\rfloor\in\{1,\ldots,C-1\}$ and let $\mathbf t=(m+1,\ldots,C)$ be the summable cache-row list. Write $J_{\mathbf t}$ for its infinite labelled injection sum, and define
+\[
+ T_{C,m}(\alpha)=\sum_{r=m+1}^C
+              \frac{J_{\mathbf t+\mathbf u_r}(\alpha)}{J_{\mathbf t}(\alpha)}>0,
+ \qquad L_{C,m}(\alpha)=(1-\alpha)T_{C,m}(\alpha)>0.          \tag{8}
+\]
+The increment in (8) refers to the row with original exponent $r$. Bumping a summable row contributes its displayed ratio to $K/Z$, with vanishing differentiated error. Bumping a diffuse row $r<m$ gives a factor $S_{r+1}/S_r=O(N^{-\alpha})$. Bumping row $m$ moves that row into the summable core and gives a bounded positive core ratio times $1/S_m=O(N^{-(1-m\alpha)})$. Both vanish, and their derivatives are of the same order times $O(\log N)$. Hence
+\[
+ K/Z=T_{C,m}+O(N^{-\delta}),\qquad
+ (K/Z)'=T_{C,m}'+O(N^{-\delta}\log N).
+\]
+Dividing by $P=S_1$ now gives the uniform equivalents
+\[
+ H_{N,C}\sim L_{C,m}(\alpha)N^{\alpha-1},\qquad
+ H'_{N,C}\sim L_{C,m}(\alpha)N^{\alpha-1}\log N>0.             \tag{9}
+\]
+All core sums and their derivatives are finite and bounded on the compact interval, with denominators bounded away from zero. Equations (6)--(9) prove the theorem.
+\end{proof}
+
+For fixed $\alpha>0$ the strength ratio $p_1/p_N=N^\alpha$ diverges. Thus Theorem~\ref{thm:large} is not a restatement of a neighborhood-of-uniformity theorem. It reaches fixed intermediate exponents at arbitrary fixed capacity. It does not patch all finite $N$ to the existing endpoint results: $N_0(C,A)$ is uncontrolled here, and the exponent intervals near the thresholds and above one require separate work.
+
+\section{Remaining work and evidence boundaries}
+The two approaches address different gaps: the Dirichlet certificate covers all exponents for finitely many catalogue sizes; the analytic theorem treats every fixed capacity for large catalogues and exponents below one. Neither proves Conjecture 8.9 in full, and neither proves global radial monotonicity for general strengths. The most concrete next targets are a proof or counterexample to the Abel-prefix condition for unbounded $N,C$, and differentiated estimates at the reciprocal thresholds and in the summable Zipf regime $\alpha\ge1$. Numerical searches and independent implementation checks are recorded separately from the proofs. This note has been developed and checked with AI assistance; it has not received independent human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{vanichpun} S. Vanichpun, \emph{Comparing Strength of Locality of Reference: Popularity, Temporal Correlations, and Some Folk Theorems for the Miss Rates and Outputs of Caches}, Ph.D. dissertation, University of Maryland, 2005. Theorem 8.8 and Conjecture 8.9, pp. 84--85. \url{https://api.drum.lib.umd.edu/server/api/core/bitstreams/43860a4a-17aa-4b4d-84c4-f17926b610f3/content}.
+\bibitem{base} C. D. Long, \emph{CLIMB cache monotonicity}, submitted manuscript, Hexagon 2612.00041v1, November 30, 2026. Source revision \texttt{23875989ce05a022859a00f55a9f81b5d304b79c}. \url{https://github.com/long-mathematics/climb-cache-monotonicity/tree/23875989ce05a022859a00f55a9f81b5d304b79c/paper}.
+\bibitem{threelevel} C. D. Long, \emph{Global CLIMB monotonicity on three-level catalogues}, post-submission research note, November 30, 2026. \url{https://github.com/long-mathematics/climb-cache-monotonicity/tree/main/research/global_paths}.
+\end{thebibliography}
+\end{document}

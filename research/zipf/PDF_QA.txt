@@ -1,0 +1,9 @@
+Research-note PDF QA, November 30, 2026
+
+Built with latexmk/pdflatex from research/zipf/progress.tex.
+Six pages rendered with Poppler at 1450-pixel maximum dimension.
+Every page visually inspected: equations, labels, margins, page numbers, and references are legible; no clipping or overlap.
+Final TeX log: no overfull/underfull boxes or warnings.
+PDF SHA-256: 81300abb1157aa7e192a80dada408c400a6ef9d5410de4c8fcaad0e8bc6fc1c5
+
+Submitted paper source/PDF remain identical to revision 23875989ce05a022859a00f55a9f81b5d304b79c.

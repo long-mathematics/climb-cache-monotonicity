@@ -25,6 +25,8 @@ Post-submission developments are collected in [the global-monotonicity research 
 
 The submitted manuscript in `paper/` remains fixed at Hexagon **2612.00041v1**. Continuing work belongs in `research/` until significant results warrant a manuscript revision or a follow-up paper. Research-note results are not part of the submitted version.
 
+[The Zipf research notes](research/zipf/README.md) add a rigorous Dirichlet-prefix certificate for **every exponent and every capacity when N ≤ 10**, and a separate theorem for **arbitrary fixed capacity and sufficiently large catalogues**, uniformly on compact subsets of `0 < α < 1` away from reciprocal transition exponents. They include a [proof note](research/zipf/progress.pdf), independent verification and a [status check of Vanichpun's Conjecture 8.9](research/zipf/LITERATURE.md). The full Zipf conjecture remains unresolved by this work.
+
 ## Reproduce
 
 Use Python 3.10 or newer, `python-flint==0.9.0`, and (for the PDF) a TeX installation with `latexmk`.

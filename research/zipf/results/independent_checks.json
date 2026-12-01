@@ -1,0 +1,320 @@
+{
+  "certificate_file_sha256": "68345fb595cebe12a73bd340fd87aab1587d70b6da210a789a46c1a896cc8fb6",
+  "records": [
+    {
+      "N": 2,
+      "C": 1,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 3,
+      "C": 1,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 3,
+      "C": 2,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 4,
+      "C": 1,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 4,
+      "C": 2,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 4,
+      "C": 3,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 5,
+      "C": 1,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 5,
+      "C": 2,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 5,
+      "C": 3,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 5,
+      "C": 4,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 6,
+      "C": 1,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 6,
+      "C": 2,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 6,
+      "C": 3,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 6,
+      "C": 4,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 6,
+      "C": 5,
+      "full_polynomial_brute_check": true,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 7,
+      "C": 1,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 7,
+      "C": 2,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 7,
+      "C": 3,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 7,
+      "C": 4,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 7,
+      "C": 5,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 7,
+      "C": 6,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 8,
+      "C": 1,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 8,
+      "C": 2,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 8,
+      "C": 3,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 8,
+      "C": 4,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 8,
+      "C": 5,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 8,
+      "C": 6,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 8,
+      "C": 7,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 9,
+      "C": 1,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 9,
+      "C": 2,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 9,
+      "C": 3,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 9,
+      "C": 4,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 9,
+      "C": 5,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 9,
+      "C": 6,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 9,
+      "C": 7,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 9,
+      "C": 8,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 10,
+      "C": 1,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 10,
+      "C": 2,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 10,
+      "C": 3,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 10,
+      "C": 4,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 10,
+      "C": 5,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 10,
+      "C": 6,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 10,
+      "C": 7,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 10,
+      "C": 8,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    },
+    {
+      "N": 10,
+      "C": 9,
+      "full_polynomial_brute_check": false,
+      "independent_integer_probes": 2,
+      "passed": true
+    }
+  ]
+}

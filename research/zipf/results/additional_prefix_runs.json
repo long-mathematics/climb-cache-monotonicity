@@ -1,0 +1,66 @@
+{
+  "status": "Additional initial runs of the same exact-integer/160-bit-Arb prefix algorithm; not included in the 45-case independently audited theorem or table hashes. Replay with certify_dirichlet.py --max-n 1 --extra 11:5 11:6 11:7 12:5 12:6.",
+  "precision_bits": 160,
+  "records": [
+    {
+      "N": 11,
+      "C": 5,
+      "Z_terms": 23207,
+      "F_terms": 58541,
+      "G_terms": 41349,
+      "derivative_products": 1633430,
+      "positive_prefixes": 1633429,
+      "negative_prefixes": 0,
+      "uncertain_prefixes": 0,
+      "first_negative": null
+    },
+    {
+      "N": 11,
+      "C": 6,
+      "Z_terms": 93993,
+      "F_terms": 198731,
+      "G_terms": 136137,
+      "derivative_products": 5308092,
+      "positive_prefixes": 5308091,
+      "negative_prefixes": 0,
+      "uncertain_prefixes": 0,
+      "first_negative": null
+    },
+    {
+      "N": 11,
+      "C": 7,
+      "Z_terms": 296964,
+      "F_terms": 529807,
+      "G_terms": 350997,
+      "derivative_products": 13482578,
+      "positive_prefixes": 13482577,
+      "negative_prefixes": 0,
+      "uncertain_prefixes": 0,
+      "first_negative": null
+    },
+    {
+      "N": 12,
+      "C": 5,
+      "Z_terms": 29070,
+      "F_terms": 69755,
+      "G_terms": 50986,
+      "derivative_products": 1893245,
+      "positive_prefixes": 1893244,
+      "negative_prefixes": 0,
+      "uncertain_prefixes": 0,
+      "first_negative": null
+    },
+    {
+      "N": 12,
+      "C": 6,
+      "Z_terms": 119456,
+      "F_terms": 240293,
+      "G_terms": 170562,
+      "derivative_products": 6301140,
+      "positive_prefixes": 6301139,
+      "negative_prefixes": 0,
+      "uncertain_prefixes": 0,
+      "first_negative": null
+    }
+  ]
+}
