@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xurl,hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
 pdfauthor={Christopher D. Long},pdftitle={Floor paths, miss bounds, and finite-support certificates for CLIMB caches}}
 \newtheorem{theorem}{Theorem}[section]
@@ -15,7 +15,7 @@ pdfauthor={Christopher D. Long},pdftitle={Floor paths, miss bounds, and finite-s
 \newcommand{\FS}{\operatorname{FS}}
 \title{Floor paths, miss bounds, and finite-support\\certificates for CLIMB caches}
 \author{Christopher D. Long}
-\date{November 26, 2026}
+\date{November 30, 2026}
 \begin{document}\maketitle
 \begin{abstract}
 For weighted injective cache placements with arbitrary positive real row
@@ -30,7 +30,11 @@ labels. Exact integer certificates for 60 kernels prove strict log-gap,
 radial and log-radial monotonicity at capacities $C\le4$ for every catalogue
 size. An explicit decomposition proves maximal-support positivity at every
 capacity; the first two gap-degree layers are also positive for every support.
-The remaining all-capacity log-gap conjecture is open.
+For arbitrary positive real row and request exponents, strict log-gap
+monotonicity holds near uniformity at every capacity, in a neighborhood
+independent of catalogue size; every fixed nonuniform log-radial path is
+also eventually strictly increasing. The global all-capacity log-gap, radial,
+and log-radial questions remain open.
 \end{abstract}
 
 \section{Scope and relation to existing work}
@@ -40,7 +44,21 @@ unchanged. Its product-form stationary law and the failure of general
 majorization monotonicity are established in earlier caching work
 \cite{VanichpunMakowski}. This paper studies a weaker order obtained by
 increasing sorted log-popularity gaps, together with a monotone equalization
-path valid for all capacities. No mixing-time assertion is made.
+path valid for all capacities. The Zipf special case of log-radial
+monotonicity was already conjectured by Vanichpun
+\cite[Conjecture~8.9]{VanichpunThesis}. Our global conclusions apply to
+capacities at most four and to two-level vectors; at every capacity we
+also obtain a local result near uniformity. No mixing-time assertion is made.
+
+For comparison, Long \cite{LongLRU} proves strict radial monotonicity
+for LRU at every capacity using its exponential-age representation.
+That representation is specific to LRU and does not supply the corresponding
+CLIMB theorem. Mizgerd \cite{Mizgerd} proves that full-list Transposition
+reaches expected cost $\mathrm{OPT}+O(1)$ after polynomially many requests;
+our finite-cache comparisons concern stationary performance. Recent work of
+Wang, Desnoyers and Van Houdt \cite{ClockTTL} gives TTL approximations for
+CLOCK-like policies and reports empirical Schur-concavity in that setting,
+rather than an exact monotonicity theorem for CLIMB.
 
 The word injection used in Section~\ref{sec:miss} is explicitly based on
 Coester's Algorithm~1 \cite{Coester}. The additional step treats repeated
@@ -408,6 +426,25 @@ $T Z_C=\varepsilon VZ_0+O(\varepsilon^2)$.
 Their ratio tends to $2$. Normalizing the weights does not change it.
 \end{proof}
 
+\begin{corollary}[A quantitative strict comparison]\label{cor:strict-two}
+For positive sorted strengths, let $D=C(C+1)/2$ and
+$(N)_C=N!/(N-C)!$. Then
+\[
+ 1\le\frac{M}{T}\le
+ 2-\frac{(N-C)(N)_C p_N^{D+1}}{T Z_C(p)}<2.
+\]
+The lower equality holds exactly at uniformity.
+\end{corollary}
+\begin{proof}
+Every cache state has miss cost at least $T$. At nonuniformity, some
+size-$C$ subset has strictly smaller total strength than a maximizing
+subset, and every subset has positive stationary probability; hence $M>T$.
+For the upper bound, the polynomial $2TZ_C-G$ has nonnegative gap
+coefficients by Corollary~\ref{cor:two}. At $x_1=\cdots=x_{N-1}=0$,
+all strengths equal $x_N$ and its value is
+$(N-C)(N)_C x_N^{D+1}$. Retaining this baseline term proves the bound.
+\end{proof}
+
 \begin{corollary}[A bound depending on inverse temperature]
 Keep the request strengths $p$ fixed and replace the cache law by
 \[
@@ -752,6 +789,167 @@ Thus a negative coefficient, should one exist, must have overlap $h\ge1$
 and non-baseline gap degree at least three. This is a localization of the
 remaining problem, not a proof of the remaining coefficients.
 
+\section{A uniform neighborhood at every capacity}\label{sec:local}
+The support argument also gives a local theorem beyond staircase exponents.
+Write $H_{b,\rho}$ for the hit probability of the product-form model in
+Section~2, and let $B=\sum_{r=1}^C b_r$.
+
+\begin{theorem}[Local strict log-gap monotonicity]\label{thm:local}
+Fix $C\ge1$ and positive real $b_1,\ldots,b_C,\rho$. There is an
+$\varepsilon=\varepsilon(C,b,\rho)>0$, independent of $N$, such that for
+every $N>C$ and every nonuniform ordered positive vector satisfying
+\[
+ p_1/p_N<1+\varepsilon,
+\]
+all proper log-gap derivatives of $H_{b,\rho}$ are strictly positive.
+Consequently radial and log-radial paths increase strictly while they
+remain in this neighborhood, apart from their uniform endpoints.
+\end{theorem}
+\begin{proof}
+Use $F=I_{N,b}P_\rho$, $G=I_{N,(b,\rho)}$ and
+$K=\sum_r I_{N,b+\rho e_r}$. Then
+$F^2 E_kH_{b,\rho}=GE_kK-KE_kG$ as before. Grouping pairs of labelled
+placements by their support proves the same lifting identity as
+\eqref{eq:lift}. For real exponents define a support contribution by this
+labelled expansion, before collecting powers. Thus its primitive kernel
+is a finite sum of real powers, smooth on the positive orthant; polynomial
+coefficient positivity is not needed here.
+
+For support $m$ and overlap $h=2C+1-m$, use the same matchings as in
+\eqref{eq:matching}. In collision row $r$, the red exponents are
+$b+\rho e_r$ and the blue exponents are $(b,\rho)$. For each component
+set $t_v=e_v+f_v-1$ and $s_v=e_v-f_v$. Regardless of the matching,
+\[
+ \sum_v s_v=0,\qquad
+ \sum_v s_vt_v=\sum e_v^2-\sum f_v^2=2\rho b_r.
+\]
+The square sums on the right run over the red and blue slots separately;
+each slot occurs once, whether matched or not. Summing over bijections
+of the $m$ components to item labels shows, for
+$\chi_i=\mathbf1_{i\le\ell}$,
+\[
+ Q_{m,b,\rho,\ell}(\mathbf1)=0,\qquad
+ \partial_{p_i}Q_{m,b,\rho,\ell}(\mathbf1)
+ =\kappa_{b,\rho,m}(m\chi_i-\ell),
+\]
+where
+\[
+ \kappa_{b,\rho,m}
+ =2\rho B\,(m-2)!\binom Ch(C+1)_h>0.
+\]
+Indeed, for a fixed matching and row, the contribution of a score at the
+same label as the differentiated power is $(m-1)!\sum_v s_vt_v$;
+at a specified different label it is $-(m-2)!\sum_v s_vt_v$.
+Adding the $\ell$ possible score labels gives the displayed formula.
+
+Normalize $p_m=1$ and write $p_i=1+\sum_{j=i}^{m-1}y_j$. Then
+\[
+ \partial_{y_j}Q_{m,b,\rho,\ell}(\mathbf1)
+ =\kappa_{b,\rho,m}\bigl(m\min(\ell,j)-\ell j\bigr)>0.
+\]
+There are only finitely many triples $(m,\ell,j)$, with
+$C+1\le m\le2C+1$ and $1\le\ell,j<m$. By continuity, choose one
+$\varepsilon>0$ so that these partial derivatives stay positive when
+$y_j\ge0$ and $\sum_jy_j<\varepsilon$. Integrating along $t\mapsto ty$
+proves that every such primitive kernel is nonnegative, and strictly
+positive unless its strength vector is uniform.
+
+Every subset of an ambient vector with $p_1/p_N<1+\varepsilon$ satisfies
+the same ratio bound after normalization. Support lifting therefore gives
+nonnegative derivatives. A support of size $C+1$ containing both $1$ and
+$N$ crosses any proper cut and is nonuniform, so its contribution is
+strictly positive. The chain-rule calculation in
+Corollary~\ref{cor:radial} applies unchanged to $H_{b,\rho}$.
+\end{proof}
+
+This is an analytic existence theorem: no numerical radius is claimed.
+It gives, in particular, a strictly increasing initial segment of every
+nonconstant radial or log-radial path, at every capacity. It does not
+establish either path's global monotonicity.
+
+\begin{proposition}[Quadratic response at uniformity]\label{prop:hessian}
+For fixed $N>C\ge1$, set $p_i=e^{z_i}$ and $\bar z=N^{-1}\sum_i z_i$.
+As $z\to0$,
+\[
+ H_{b,\rho}(e^z)=\frac CN+
+ \frac{\rho B(N-C)}{N^2(N-1)}
+ \sum_i(z_i-\bar z)^2+O(\|z\|^3).
+\]
+\end{proposition}
+\begin{proof}
+At uniformity all labelled injections are equally likely. If $T_j$ is
+item $j$'s assigned exponent, zero when absent, differentiating the Gibbs
+law gives $\partial_{z_j}u_i=\operatorname{Cov}(\mathbf1_{i\in X},T_j)$.
+Its diagonal value is $B(N-C)/N^2$, and its off-diagonal value is
+$-B(N-C)/(N^2(N-1))$. Hence
+\[
+ u_i=\frac CN+\frac{B(N-C)}{N(N-1)}(z_i-\bar z)+O(\|z\|^2).
+\]
+The request probability is
+$q_i=1/N+(\rho/N)(z_i-\bar z)+O(\|z\|^2)$.
+Use the exact identity
+$H-C/N=\sum_i(q_i-1/N)(u_i-C/N)$, which follows from
+$\sum_iq_i=1$ and $\sum_i u_i=C$, to obtain the expansion.
+\end{proof}
+
+\section{Eventual monotonicity along every log-radial path}\label{sec:eventual}
+The earlier eventual-Zipf result \cite{VanichpunMakowski} has the following
+extension to arbitrary fixed strength vectors and positive exponents.
+
+\begin{theorem}[Eventual strict log-radial monotonicity]\label{thm:eventual}
+Fix $N>C\ge1$, positive real row exponents $b$, request exponent $\rho>0$,
+and a nonuniform positive vector $p$. Let $r$ be the multiplicity of its
+largest entry and put $L=\min(1,C/r)$. There are $A,\delta,\eta>0$ such that
+\[
+ L-H_{b,\rho}(p^\beta)
+ =A e^{-\delta\beta}\bigl(1+O(e^{-\eta\beta})\bigr),
+\]
+\[
+ \frac{d}{d\beta}H_{b,\rho}(p^\beta)
+ =A\delta e^{-\delta\beta}\bigl(1+O(e^{-\eta\beta})\bigr)
+ \qquad(\beta\to\infty).
+\]
+In particular, the path is eventually strictly increasing.
+\end{theorem}
+\begin{proof}
+The placement weight is
+$\exp(\beta\sum_a b_a\log p_{\varphi(a)})$. As $\beta\to\infty$ its
+finite Gibbs law concentrates on assignments maximizing this exponent.
+If $r\ge C$, every maximizing assignment uses only maximum-strength items:
+replacing a smaller item by an unused maximum strictly increases the
+exponent. Symmetry among the $r$ maxima gives each inclusion probability
+$C/r$ in the limit. If $r<C$, every maximizing assignment contains all
+$r$ maxima, by the same replacement argument. Meanwhile, request
+probabilities concentrate uniformly on the maximum-strength items.
+Thus $H_{b,\rho}(p^\beta)\to L$.
+
+For every finite $\beta>0$ the hit probability is strictly less than $L$.
+This is immediate when $r\le C$, since a nonfull cache and positive
+request weights give a positive miss probability. If $r>C$, let $u_*$
+be the common inclusion probability of the maxima. The order lemma gives
+$H\le u_*$, while $r u_*<C$ because at least one lower-strength item has
+positive inclusion probability. Thus $H<C/r$.
+
+Write $H=K/F$ with $F=I_{N,b}P_\rho$ and
+$K=\sum_a I_{N,b+\rho e_a}$. Along $p^\beta$, both are finite sums of
+real exponentials with positive coefficients. The nonzero exponential
+sum $LF-K$ is positive for all $\beta>0$. After collecting equal
+exponents, its leading coefficient $a$ is therefore positive. Let its
+leading exponent be $\alpha$, and let $f>0$, $\gamma$ be the corresponding
+coefficient and exponent for $F$. The limit already proved forces
+$\alpha<\gamma$. Hence $A=a/f>0$ and $\delta=\gamma-\alpha>0$ give the
+first formula. Finite exponential sums have a positive gap to their next
+distinct exponent (or no remainder); their differentiated expansions have
+the same exponential remainder control. Differentiating the quotient
+therefore gives the second formula, without differentiating an arbitrary
+big-$O$ estimate.
+\end{proof}
+
+Together with Theorem~\ref{thm:local}, this proves strict increase near
+both ends of every nonconstant log-radial path. The intervening compact
+range remains uncontrolled at unrestricted capacity. Neither result
+proves global log-radial monotonicity or global radial monotonicity.
+
 \section{Why individual exponent shapes do not suffice}
 An attempted proof that treats each exponent shape separately fails. At
 $C=3,m=6,\ell=1$, the shape
@@ -832,8 +1030,14 @@ does not yield arbitrary-catalogue-size statements at those capacities.
 
 The structural checker verifies the first two layer formulas against exact
 gap expansions and checks the support identity at catalogue sizes larger
-than the primitive supports. Complete commands, version information,
-machine-readable records and preserved original drafts accompany this paper.
+than the primitive supports. The extension checker independently verifies 240 generalized first-gap
+ derivatives, 12 generalized maximal-support identities, 350 uniform
+ covariances, 45 quadratic directional coefficients, 15 strict-miss
+ remainder polynomials, 55 rational-exponent derivatives near uniformity,
+ and 110 eventual log-radial asymptotics. These checks supplement the
+ analytic proofs, without extrapolating their universal claims from data.
+ Complete commands, version information, machine-readable records and
+ preserved original drafts accompany this paper.
 
 \section{Counterexamples, qualifications, and open problems}
 Ordinary majorization is too strong. For $C=3,N=4$, set
@@ -878,9 +1082,21 @@ argument cannot suffice.
 Historical capacity-five computations cover supports $m=6,7$, and the
 maximal-support theorem covers $m=11$. They do not cover all the required
 supports $m=8,9,10$. This paper therefore makes no all-$N$ capacity-five claim.
-The broader assertion that two independent positive-exponent placements have
+Theorems~\ref{thm:local} and~\ref{thm:eventual} settle a neighborhood
+of uniformity and the eventual log-radial regime, respectively, not these
+global questions. The broader assertion that two independent positive-exponent placements have
 decreasing disjointness probability in every log-gap remains conjectural too.
 Floor monotonicity does not imply either of these unrestricted assertions.
+
+\section*{Reproducibility and AI provenance}
+Source, exact verification scripts and audit records are available at
+\url{https://github.com/long-mathematics/climb-cache-monotonicity}.
+This manuscript was assembled and revised with AI assistance under the
+author's direction, including proof analysis, exposition and verification
+code. The November~30 audit and local extensions were developed with
+OpenAI Codex. Some parts have been checked and understood by a human;
+the AI audit and exact computations do not constitute human review of
+every argument or a proof-assistant formalization.
 
 \begin{thebibliography}{9}
 \bibitem{Coester} C. Coester, \emph{Transposition Is Nearly Optimal for IID
@@ -891,5 +1107,22 @@ Algorithm~1 of version~1; version~2, November~9, 2026, was also consulted.
 \emph{Comparing strength of locality of reference: Popularity, majorization,
 and some folk theorems}, IEEE INFOCOM, 2004, Section~IX.
 \url{https://www.cs.kent.edu/~javed/class-IAD06S/papers-2004/17_4.pdf}.
+\bibitem{VanichpunThesis} S. Vanichpun,
+\emph{Comparing Strength of Locality of Reference: Popularity, Temporal
+Correlations, and Some Folk Theorems for the Miss Rates and Outputs of
+Caches}, Ph.D. dissertation, University of Maryland, 2005,
+Conjecture~8.9, p.~85.
+\url{https://api.drum.lib.umd.edu/server/api/core/bitstreams/43860a4a-17aa-4b4d-84c4-f17926b610f3/content}.
+\bibitem{LongLRU} C. D. Long, \emph{Radial Extremality for LRU Caching
+and the Fill--Holst Conjecture}, arXiv:2605.26107v1, May~25, 2026.
+\url{https://arxiv.org/abs/2605.26107v1}.
+\bibitem{Mizgerd} C. Mizgerd, \emph{Transposition achieves
+$\mathrm{OPT}+O(1)$ in polynomial time for IID list update},
+arXiv:2609.28397v1, September~23, 2026.
+\url{https://arxiv.org/abs/2609.28397v1}.
+\bibitem{ClockTTL} Y. Wang, P. Desnoyers and B. Van Houdt,
+\emph{TTL Approximations for a Family of CLOCK-Like Cache Replacement
+Policies}, arXiv:2611.24549v1, November~18, 2026.
+\url{https://arxiv.org/abs/2611.24549v1}.
 \end{thebibliography}
 \end{document}

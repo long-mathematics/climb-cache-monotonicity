@@ -10,10 +10,12 @@ The release combines research from October 11 through November 10, 2026, recover
 
 `archive/SHA256.json` identifies every preserved file. These files are historical working drafts, not the current claim ledger. Their broad or numerical assertions should not be read independently of `AUDIT.md`.
 
-The consolidated `paper/climb_cache_monotonicity.tex` is newly assembled, not a recovered original. It incorporates audited original arguments, adds a self-contained support-lifting proof reconstructed from the research record, and corrects scope and terminology. Its author and fixed date are Christopher D. Long and November 26, 2026.
+The consolidated `paper/climb_cache_monotonicity.tex` is newly assembled, not a recovered original. It incorporates audited original arguments, adds a self-contained support-lifting proof reconstructed from the research record, and corrects scope and terminology. Its author is Christopher D. Long. The initial consolidated version was dated November 26, 2026; the revised manuscript is dated November 30, 2026.
 
 The verification scripts were independently reconstructed during the present audit, except `check_whole.py`, which wraps the recovered original whole-catalogue checker and asserts that every reported negative-coefficient count is zero. The floor and injection arguments were read and rederived, and the primitive generator and direct F/G comparison were written before the original later ZIPs were recovered. The resulting primitive coefficient counts agree exactly with the historical table. Fresh records in `results/` are distinct from historical records under `archive/`.
 
 The original separate support-lifting ZIP was not required for this reconstruction: the structural ZIP contains its exact verifier, and the support identity is fully restated and proved in the current paper.
 
 The third-party Coester paper is cited, not redistributed. Private conversation transcripts, browser state, local paths, virtual environments and temporary assets are excluded from this repository.
+
+The November 30 revision adds analytic near-uniform, quadratic-response, eventual log-radial and strict-miss consequences, with independently implemented supplementary checks in `scripts/check_extensions.py`. OpenAI Codex assisted with proofs, exposition, code and citation review under the author's direction. The author confirmed that some parts have been checked and understood by a human. AI review and exact arithmetic are not asserted to be full human review or proof-assistant formalization. The submission license chosen by the author is CC BY 4.0.

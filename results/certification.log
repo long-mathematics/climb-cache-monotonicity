@@ -1,15 +1,15 @@
 {"capacity": 1, "support": 2, "seconds": 0.0, "terms": 2}
 {"capacity": 1, "support": 3, "seconds": 0.0, "terms": 4}
-{"capacity": 2, "support": 3, "seconds": 0.0, "terms": 38}
+{"capacity": 2, "support": 3, "seconds": 0.001, "terms": 38}
 {"capacity": 2, "support": 4, "seconds": 0.001, "terms": 102}
 {"capacity": 2, "support": 5, "seconds": 0.002, "terms": 132}
-{"capacity": 3, "support": 4, "seconds": 0.004, "terms": 774}
+{"capacity": 3, "support": 4, "seconds": 0.003, "terms": 774}
 {"capacity": 3, "support": 5, "seconds": 0.016, "terms": 2796}
-{"capacity": 3, "support": 6, "seconds": 0.052, "terms": 6365}
-{"capacity": 3, "support": 7, "seconds": 0.149, "terms": 9534}
-{"capacity": 4, "support": 5, "seconds": 0.092, "terms": 20876}
-{"capacity": 4, "support": 6, "seconds": 0.686, "terms": 97105}
-{"capacity": 4, "support": 7, "seconds": 2.138, "terms": 319170}
-{"capacity": 4, "support": 8, "seconds": 4.121, "terms": 797615}
-{"capacity": 4, "support": 9, "seconds": 5.293, "terms": 1457232}
+{"capacity": 3, "support": 6, "seconds": 0.045, "terms": 6365}
+{"capacity": 3, "support": 7, "seconds": 0.128, "terms": 9534}
+{"capacity": 4, "support": 5, "seconds": 0.089, "terms": 20876}
+{"capacity": 4, "support": 6, "seconds": 0.631, "terms": 97105}
+{"capacity": 4, "support": 7, "seconds": 1.994, "terms": 319170}
+{"capacity": 4, "support": 8, "seconds": 3.924, "terms": 797615}
+{"capacity": 4, "support": 9, "seconds": 5.101, "terms": 1457232}
 {"total_kernels": 60, "total_terms": 2711745, "by_capacity": {"1": 6, "2": 272, "3": 19469, "4": 2691998}}

@@ -4,8 +4,8 @@ title: "Floor paths, miss bounds, and finite-support certificates for CLIMB cach
 authors:
   - family-names: Long
     given-names: Christopher D.
-version: 0.1.0
-date-released: 2026-11-26
+version: 0.2.0
+date-released: 2026-11-30
 type: software
 repository-code: "https://github.com/long-mathematics/climb-cache-monotonicity"
-abstract: "Analytic floor-path and miss-comparison proofs, finite-support lifting, and exact CLIMB log-gap certificates through capacity four. The unrestricted-capacity conjecture remains open."
+abstract: "Analytic floor-path and miss-comparison proofs, finite-support lifting, and exact CLIMB log-gap certificates through capacity four. Near-uniform and eventual log-radial results hold for arbitrary positive exponents; the global unrestricted-capacity conjectures remain open."

@@ -1,6 +1,6 @@
 # Proof audit and claim ledger
 
-Audit date: November 26, 2026. Author: Christopher D. Long. The current manuscript consolidates recovered October and November drafts. The proofs were read line by line, key identities rederived, and independent implementations written before comparison with the recovered later code. This is a mathematical and computational audit within the research workflow, not a report of external peer review.
+Initial audit: November 26, 2026. Independent follow-up audit and revision: November 30, 2026. Author: Christopher D. Long. The current manuscript consolidates recovered October and November drafts. The proofs were read line by line, key identities rederived, and independent implementations written before comparison with the recovered later code. This is a mathematical and computational audit within the research workflow, not a report of external peer review.
 
 | Claim | Status and evidence | Limits |
 |---|---|---|
@@ -18,7 +18,11 @@ Audit date: November 26, 2026. Author: Christopher D. Long. The current manuscri
 | Maximal-support kernel positivity | Explicit analytic positive decomposition; 20 exact polynomial identities checked | Handles no-overlap family, not all kernels |
 | First two non-baseline gap layers | Analytic matching-moment calculation independently rederived; 310 linear and 1,048 quadratic coefficients checked | Does not control degree-three-or-higher layers |
 | Capacity-five certificates at supports 6,7 | Original sources and historical records recovered; not a premise of the main theorem | Supports 8,9,10 remain uncertified in this release; no all-N C=5 claim |
-| General log-gap/radial/log-radial monotonicity | Open | Finite evidence is not promoted to a theorem |
+| Near-uniform log-gap monotonicity, all capacities and positive real exponents | Analytic support-by-support first-derivative proof; neighborhood independent of N | Existence of a neighborhood, not an explicit numerical radius or a global result |
+| Eventual log-radial monotonicity, all capacities and positive real exponents | Finite-exponential-sum proof, including tied maxima; 110 exact asymptotic checks | Threshold depends on the fixed vector and model; intermediate range remains open |
+| Quadratic response at uniformity | Exact Gibbs covariance derivation; 350 covariances and 45 directional coefficients checked | Fixed finite N; does not alone imply a catalogue-uniform neighborhood |
+| Quantitative strict factor-two bound | Nonnegative baseline coefficient gives an explicit deficit; 15 full remainder polynomials checked | Positive strengths and standard CLIMB |
+| Global unrestricted log-gap/radial/log-radial monotonicity | Open | Local and eventual results are not promoted to global theorems |
 | Arbitrary two-placement disjointness log-gap monotonicity | Open | Single-request floor theorem does not prove it |
 | Monotonicity in cache temperature with requests fixed | Open in this work | A decreasing upper bound is not a monotonicity proof |
 
@@ -45,8 +49,23 @@ The primary orbit generator and direct F/G reference use different combinatorial
 
 The floor theorem and repeated-zero injection are analytic proofs. Their finite checks supplement the arguments and do not establish universal quantifiers by extrapolation. Real exponents in the floor theorem are covered analytically; the exact rational test suite deliberately uses integral exponents to avoid numerical approximations.
 
-The full current `make check` also passed in a fresh CPython 3.13.18 environment with python-flint 0.9.0 after the initial CPython 3.14 run. The committed machine-readable certificate metadata records the fresh replay environment.
+The initial release's `make check` also passed in a fresh CPython 3.13.18 environment with python-flint 0.9.0 after its first CPython 3.14 run. The November 30 replay used CPython 3.14 and python-flint 0.9.0; the current machine-readable certificate metadata records that replay environment.
 
 ## Attribution and priority
 
 Coester's Algorithm 1 is credited precisely. The only adaptation claimed for that argument is repeated zero lengths and the resulting finite-cache consequences. The standard CLIMB law, non-Schur behavior and previous eventual-Zipf result are credited to earlier work. The audit checked these primary sources and the current Coester version but did not establish exhaustive priority for every consequence. A specialist literature review remains appropriate before a journal submission.
+
+## November 30 follow-up audit
+
+All sections of the consolidated manuscript were reread, including the floor induction, strictness, the repeated-zero forward map and inverse, the statewise matching inequality, the sharpness expansion, support lifting, maximal-support pairing, orbit multiplicities, and both gap-layer moment calculations. No fatal defect was found in these arguments. The checks below are supplementary evidence, not external peer review or formal verification.
+
+- `make check` was replayed with Python 3.14 and python-flint 0.9.0. All 60 coefficient-table hashes match the prior release, with 2,711,745 nonzero coefficients and no negatives. The injection, rational and structural outputs agree with the prior records.
+- The larger whole-catalogue replay also passed: 91 derivative polynomials, 83,951,246 nonzero coefficients, and no negatives for all proper cuts with 2 ≤ N ≤ 7 and 1 ≤ C < N.
+- The near-uniform proof was generalized analytically to arbitrary positive real row and request exponents. It groups labelled support contributions before collecting real powers, so it does not silently assume polynomiality or integer exponents. A finite family of positive first gap derivatives supplies one neighborhood independent of N. A subset containing the extreme labels supplies strictness at every cut.
+- The quadratic response formula was independently derived directly from the covariance of occupancy and assigned exponent at uniformity.
+- The eventual theorem handles tied maxima explicitly. Its derivative claim uses finite exponential sums with controlled differentiated remainders, not unjustified differentiation of a generic asymptotic estimate.
+- The factor-two bound is now strictly improved for every fixed positive vector by retaining its positive baseline coefficient; equality with the static cache occurs only at uniformity.
+- `scripts/check_extensions.py` checks 240 generalized first derivatives, 12 generalized maximal-support identities, 350 uniform covariances, 45 quadratic directional coefficients, 15 strict-miss remainder polynomials, 55 rational-exponent near-uniform derivatives and 110 eventual asymptotics. None is used to infer a universal statement by sampling.
+- Citation review added the earlier Zipf conjecture and relevant 2026 LRU, Transposition and CLOCK context. See `LITERATURE.md` for source versions, queries, exclusions and limitations.
+
+The user confirmed partial human understanding and CC BY 4.0 for submission. The manuscript now discloses AI assistance and distinguishes it from human checking. Historical archive files remain unchanged. The unrestricted global radial and log-radial questions are not solved by this revision.

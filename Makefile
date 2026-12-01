@@ -7,6 +7,7 @@ check:
 	$(PYTHON) scripts/verify_injection.py > results/injection.log
 	$(PYTHON) scripts/check_exact.py > results/exact_checks.json
 	$(PYTHON) scripts/check_structural.py > results/structural_checks.json
+	$(PYTHON) scripts/check_extensions.py > results/extension_checks.json
 
 pdf:
 	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error climb_cache_monotonicity.tex

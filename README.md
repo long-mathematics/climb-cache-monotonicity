@@ -1,6 +1,6 @@
 # CLIMB cache monotonicity
 
-Research manuscript and exact verification code by Christopher D. Long, November 26, 2026.
+Research manuscript and exact verification code by Christopher D. Long, revised November 30, 2026.
 
 [Read the manuscript](paper/climb_cache_monotonicity.pdf) · [LaTeX source](paper/climb_cache_monotonicity.tex) · [Claim ledger and proof audit](AUDIT.md) · [Source provenance](PROVENANCE.md)
 
@@ -11,8 +11,11 @@ The manuscript establishes:
 - **Tempered cache laws:** ratio at most **1 + 1/β**, for β ≥ 1, with request weights held fixed. This bound does not prove temperature monotonicity.
 - **Every catalogue size, capacities 1–4:** strict log-gap monotonicity, hence radial and log-radial monotonicity, via support lifting and 60 exact polynomial certificates.
 - **Every capacity:** positive maximal-support primitive kernels and positive first and second non-baseline gap-degree layers.
+- **Arbitrary positive real row/request exponents:** strict log-gap monotonicity near uniformity, with a neighborhood independent of catalogue size, and an exact quadratic response formula.
+- **Arbitrary positive real row/request exponents:** eventual strict log-radial monotonicity for every fixed nonuniform vector, including tied maxima.
+- **Standard CLIMB:** an explicit positive deficit below the factor-two bound for every positive strength vector.
 
-The unrestricted log-gap conjecture remains open. Capacity five is **not** established for every catalogue size. A false individual-exponent-shape strengthening and an exact majorization counterexample are documented.
+The unrestricted global log-gap, radial and log-radial conjectures remain open. The local and eventual results leave an intermediate log-radial range uncontrolled. Capacity five is **not** established for every catalogue size. A false individual-exponent-shape strengthening and an exact majorization counterexample are documented.
 
 ## Reproduce
 
@@ -40,6 +43,11 @@ Fresh verification totals:
 | Larger-catalogue support-lifting evaluations | 6 |
 | Exact floor/odds-recursion instances | 150 |
 | Exact miss comparisons at β = 1, 2, 3 | 180 |
+| Generalized first gap derivatives / maximal-support identities | 240 / 12 |
+| Uniform covariances / quadratic directional coefficients | 350 / 45 |
+| Strict-miss remainder polynomials | 15 |
+| Rational-exponent near-uniform derivatives | 55 |
+| Eventual log-radial asymptotic identities | 110 |
 | Additional whole derivatives for every N ≤ 7 | 91 |
 | Nonzero coefficients in additional whole checks | 83,951,246 |
 
@@ -51,6 +59,8 @@ Coefficient hashes serialize nonzero terms in descending lexicographic exponent 
 # Optional historical whole-catalogue check, considerably slower:
 make extended-check PYTHON=.venv/bin/python
 ```
+
+See [the literature check](LITERATURE.md) for the November 30 arXiv and Hexagon search and the expanded bibliography.
 
 ## Attribution and scope
 
