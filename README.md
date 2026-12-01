@@ -4,6 +4,8 @@ Research manuscript and exact verification code by Christopher D. Long, revised 
 
 [Read the manuscript](paper/climb_cache_monotonicity.pdf) · [LaTeX source](paper/climb_cache_monotonicity.tex) · [Claim ledger and proof audit](AUDIT.md) · [Source provenance](PROVENANCE.md)
 
+Submitted to Hexagon as **2612.00041v1** on November 30, 2026 (America/New_York), under **CC BY 4.0**. See the [submission record](SUBMISSION.md) for the exact source revision, receipt and publication-status link.
+
 The manuscript establishes:
 
 - **Every capacity:** strict monotonicity along coalescing lower-floor paths for product-form injective placements, with arbitrary positive real row and request exponents. Empty/full caches are degenerate constant cases.
