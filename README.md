@@ -19,6 +19,10 @@ The manuscript establishes:
 
 The unrestricted global log-gap, radial and log-radial conjectures remain open. The local and eventual results leave an intermediate log-radial range uncontrolled. The submitted manuscript establishes the unrestricted catalogue-size result through capacity four; the post-submission capacity-five extension is described below. A false individual-exponent-shape strengthening and an exact majorization counterexample are documented.
 
+## Clock augmentation research handoff
+
+[Conditioned Poisson clocks and auxiliary-threshold sampling](research/clock_augmentation.md) gives exact representations of the CLIMB stationary law, proof details, finite verification and a scoped continuation task. It connects the Luce/Tsetlin clock investigation to this program while retaining the unresolved all-capacity monotonicity questions.
+
 ## Continuing research
 
 Post-submission developments are collected in [the global-monotonicity research notes](research/global_paths/README.md), including a [proof note](research/global_paths/progress.pdf), exact verification scripts and machine-readable results. The current notes establish the three-level case through capacity nine, with arbitrary catalogue size and multiplicities, and record the remaining arbitrary-capacity questions.
