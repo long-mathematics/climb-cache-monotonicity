@@ -1,39 +1,31 @@
 # CLIMB cache monotonicity
 
-Research manuscript and exact verification code by Christopher D. Long, revised November 30, 2026.
+Christopher D. Long · Hexagon **2612.00041v2**, submitted December 3, 2026
 
-[Read the manuscript](paper/climb_cache_monotonicity.pdf) · [LaTeX source](paper/climb_cache_monotonicity.tex) · [Claim ledger and proof audit](AUDIT.md) · [Source provenance](PROVENANCE.md)
+[Read the manuscript](paper/climb_cache_monotonicity.pdf) · [LaTeX source](paper/climb_cache_monotonicity.tex) · [Hexagon version history](SUBMISSION.md) · [Claim ledger](AUDIT.md)
 
-Submitted to Hexagon as **2612.00041v1** on November 30, 2026 (America/New_York), under **CC BY 4.0**. See the [submission record](SUBMISSION.md) for the exact source revision, receipt and publication-status link.
+For a cache of capacity $`C`$ and a catalogue of size $`N`$, increasing a log gap means multiplying the strengths of the most popular $`k`$ items by a common factor while holding the others fixed. The paper asks when this increases the stationary hit probability.
 
-The manuscript establishes:
+| Strengths or path | Proved range |
+| --- | --- |
+| Arbitrary positive strengths, standard CLIMB | Strict increase in every proper log gap away from uniformity for $`1\le C\le5`$ and every $`N\gt C`$. Radial and log-radial monotonicity follow. All primitive polynomials have nonnegative additive-gap coefficients in this range. |
+| At most three distinct strengths | Every catalogue size and multiplicity through capacity nine. Two strength levels are covered at every nonempty, nonfull capacity. |
+| Zipf strengths $`p_i=i^{-\alpha}`$ | Positive hit-rate derivative for every $`\alpha\gt 0`$ at every capacity when $`N\le10`$, and for every catalogue size through capacity five. |
+| Large Zipf catalogues | For every fixed $`C`$ and fixed $`0\lt \alpha\le1`$, the derivative is positive for sufficiently large $`N`$. The proof is pointwise at reciprocal transitions. It is uniform on compact intervals below one that avoid those transitions. |
+| Positive real row and request exponents | Strict monotonicity along coalescing lower-floor paths, near-uniform log-gap positivity with a catalogue-size-independent neighborhood, and eventual strict increase on each fixed nonconstant log-radial path. |
 
-- **Every capacity:** strict monotonicity along coalescing lower-floor paths for product-form injective placements, with arbitrary positive real row and request exponents. Empty/full caches are degenerate constant cases.
-- **Standard CLIMB:** a sharp miss-probability ratio of at most **2** against the optimal static cache of the same capacity. This extends Christian Coester's word injection to repeated zero lengths; the injection is credited to Coester.
-- **Tempered cache laws:** ratio at most **1 + 1/β**, for β ≥ 1, with request weights held fixed. This bound does not prove temperature monotonicity.
-- **Every catalogue size, capacities 1–4:** strict log-gap monotonicity, hence radial and log-radial monotonicity, via support lifting and 60 exact polynomial certificates.
-- **Every capacity:** positive maximal-support primitive kernels and positive first and second non-baseline gap-degree layers.
-- **Arbitrary positive real row/request exponents:** strict log-gap monotonicity near uniformity, with a neighborhood independent of catalogue size, and an exact quadratic response formula.
-- **Arbitrary positive real row/request exponents:** eventual strict log-radial monotonicity for every fixed nonuniform vector, including tied maxima.
-- **Standard CLIMB:** an explicit positive deficit below the factor-two bound for every positive strength vector.
+The standard CLIMB miss rate is at most twice the optimal static miss rate at the same capacity. This factor is sharp, and the paper gives an explicit positive deficit for each positive vector. Tempering the cache law by $`\beta\ge1`$ with the requests fixed gives the bound $`1+1/\beta`$. At every capacity the paper also proves maximal-support positivity and identifies the first two non-baseline gap layers.
 
-The unrestricted global log-gap, radial and log-radial conjectures remain open. The local and eventual results leave an intermediate log-radial range uncontrolled. The submitted manuscript establishes the unrestricted catalogue-size result through capacity four; the post-submission capacity-five extension is described below. A false individual-exponent-shape strengthening and an exact majorization counterexample are documented.
+**Open questions.** For arbitrary strengths at capacity six and above, the general derivative sign remains open. At capacity six a closed-set witness excludes one specific transport proof. Vanichpun’s full Zipf Conjecture 8.9 also remains open, including finite catalogue sizes beyond the proved ranges. [Literature and attribution](research/zipf/LITERATURE.md)
 
-## Clock augmentation research handoff
+## Proofs and reproducibility
 
-[Conditioned Poisson clocks and auxiliary-threshold sampling](research/clock_augmentation.md) gives exact representations of the CLIMB stationary law, proof details, finite verification and a scoped continuation task. It connects the Luce/Tsetlin clock investigation to this program while retaining the unresolved all-capacity monotonicity questions.
+- The 42 integer-flow certificates contain 95,020 positive transfers. Together with symmetry and a maximal-support identity they cover 105 primitive kernels. [Transport proof and verification commands](research/zipf/README.md)
+- A grouped recurrence checks 6,082,362 coefficients with the three multiplicities kept symbolic. [Three-level proof and verifier](research/global_paths/README.md)
+- Conditioning on nested eligible sets gives an exact formula for the probability that a set of labels is absent. It implies pairwise nonpositive occupancy covariances conditional on those sets. The same calculation supplies a conditional hit probability. [Clock and slice matching](research/clock_augmentation.md)
+- The earlier proof notes and their PDFs document the development of the revised paper. The [Hexagon record](SUBMISSION.md) identifies the deposited work and its source versions.
 
-## Continuing research
-
-Post-submission developments are collected in [the global-monotonicity research notes](research/global_paths/README.md), including a [proof note](research/global_paths/progress.pdf), exact verification scripts and machine-readable results. The current notes establish the three-level case through capacity nine, with arbitrary catalogue size and multiplicities, and record the remaining arbitrary-capacity questions.
-
-The submitted manuscript in `paper/` remains fixed at Hexagon **2612.00041v1**. Continuing work belongs in `research/` until significant results warrant a manuscript revision or a follow-up paper. Research-note results are not part of the submitted version.
-
-[The Zipf research notes](research/zipf/README.md) add a rigorous Dirichlet-prefix certificate for **every exponent and every capacity when N ≤ 10**, and a separate theorem for **arbitrary fixed capacity and sufficiently large catalogues**, uniformly on compact subsets of `0 < α < 1` away from reciprocal transition exponents. They include a [proof note](research/zipf/progress.pdf), independent verification and a [status check of Vanichpun's Conjecture 8.9](research/zipf/LITERATURE.md). The full Zipf conjecture remains unresolved by this work.
-
-The latest [transport proof](research/zipf/transport.pdf) establishes **Zipf cumulative-coefficient positivity for every catalogue size through capacity five**. Its stronger identities also extend **general log-gap, radial and log-radial monotonicity to capacity five**, without restricting the strengths. There are 42 published integer-flow certificates and 95,020 independently verified transfers. An exact capacity-six obstruction disproves this restricted transfer method, not the Zipf conjecture. The note also distinguishes the concurrent LRU power-family argument from CLIMB and checks an explicit obstruction to transferring its symmetric occupancy identity.
-
-## Reproduce
+## Run the checks
 
 Use Python 3.10 or newer, `python-flint==0.9.0`, and (for the PDF) a TeX installation with `latexmk`.
 
@@ -44,9 +36,9 @@ make check PYTHON=.venv/bin/python
 make pdf
 ```
 
-`make check` regenerates the 60 primitive certificates, verifies the word injection and inverse exhaustively on the listed finite domains, performs rational floor/odds/miss checks, and verifies structural identities. It writes machine-readable records to `results/`. The complete check uses exact integers or rational numbers; floating-point sampling is not a premise of a theorem.
+`make check` regenerates the 60 primitive certificates, verifies the word injection and inverse exhaustively on the listed finite domains, performs rational floor/odds/miss checks, and verifies structural and conditional-avoidance identities. It writes machine-readable records to `results/`. The complete check uses exact integers or rational numbers; floating-point sampling is not a premise of a theorem.
 
-Fresh verification totals:
+Selected verification totals follow.
 
 | Check | Result |
 |---|---:|
@@ -67,7 +59,7 @@ Fresh verification totals:
 | Additional whole derivatives for every N ≤ 7 | 91 |
 | Nonzero coefficients in additional whole checks | 83,951,246 |
 
-The primary generator uses overlap matchings and exponent-orbit multiplicities. An independent reference implementation constructs `F = Z P`, `G`, and the derivative polynomial directly, without the hit-numerator cancellation. Full polynomial equality is checked for all supports through capacity 3 and for capacity 4 at supports 5 and 6.
+The primary generator uses overlap matchings and exponent-orbit multiplicities. An independent reference implementation constructs $`F=ZP`$, $`G`$, and the derivative polynomial directly, without the hit-numerator cancellation. Full polynomial equality is checked for all supports through capacity 3 and for capacity 4 at supports 5 and 6.
 
 Coefficient hashes serialize nonzero terms in descending lexicographic exponent order, as comma-separated exponents, a colon, the integer coefficient, and a newline. SHA-256 records identify the checked polynomial; the verifier actually checks every coefficient's sign.
 
@@ -76,7 +68,7 @@ Coefficient hashes serialize nonzero terms in descending lexicographic exponent 
 make extended-check PYTHON=.venv/bin/python
 ```
 
-See [the literature check](LITERATURE.md) for the November 30 arXiv and Hexagon search and the expanded bibliography.
+The literature record includes the November search and the December assessment of Adam Guetz and Google DeepMind. [Primary sources and research impact](LITERATURE.md)
 
 ## Attribution and scope
 

@@ -1,12 +1,12 @@
 # Progress on global radial and log-radial monotonicity
 
-Research continuation dated November 30, 2026. [Read the five-page proof note](progress.pdf) ([TeX](progress.tex)). This is separate from the manuscript deposited as Hexagon 2612.00041v1.
+Research continuation dated November 30, 2026. [Read the five-page proof note](progress.pdf) ([TeX](progress.tex)). The three-level result is now Theorem 13.2 in the [revised manuscript](../../paper/climb_cache_monotonicity.pdf). The proof note is retained at its original date. [Hexagon version history](../../SUBMISSION.md)
 
 ## Proved by exact computation and analytic reduction
 
 For **every catalogue size**, every positive CLIMB strength vector with **at most three distinct values**, and **capacities 1 through 9**, every proper log-gap derivative is strictly positive away from uniformity. Consequently the entire radial and log-radial paths are strictly increasing. Multiplicities are arbitrary positive integers; there is no lower bound tied to capacity.
 
-The new range is capacities 5–9 within this three-level class. The previous manuscript proved all-vector results only through capacity 4. The unrestricted all-vector, arbitrary-capacity questions remain open.
+Version 1 proved the all-vector case through capacity four. The revised manuscript proves the all-vector case through five and uses this three-level calculation for capacities six through nine. The unrestricted all-vector, arbitrary-capacity questions remain open.
 
 The proof uses:
 
@@ -35,7 +35,7 @@ python research/global_paths/certify_rays.py
 latexmk -norc -pdf -no-shell-escape -cd research/global_paths/progress.tex
 ```
 
-The largest three-level certificate uses several GB of memory. The exact checks took minutes on the audit machine. The verifier hashes nonzero coefficients in descending lexicographic exponent order as `comma-separated exponents:integer coefficient` followed by a newline. The variable order in the primary script is `x,s,n0,n1,n2`, where `s` denotes the second gap called `y` in the note. The last three exponents index falling-factorial orders.
+The largest three-level certificate uses several GB of memory. The exact checks took minutes on the audit machine. The verifier hashes nonzero coefficients in descending lexicographic exponent order as `comma-separated exponents:integer coefficient` followed by a newline. The variable order in the primary script is $`x,s,n_0,n_1,n_2`$, where $`s`$ denotes the second gap called $`y`$ in the note. The last three exponents index falling-factorial orders.
 
 The optional numerical search additionally needs NumPy:
 
@@ -49,4 +49,4 @@ Primary records are in `results/three_level_certificates.json`; independent chec
 
 Prove nonnegativity of the grouped falling-factorial coefficient expansion for **every capacity**, using the recurrence in the note. That would settle the three-level class at arbitrary capacity. Extending the grouped construction to more distinct levels is a separate step. Near-uniform and eventual positivity help localize a possible log-radial counterexample, but do not control an intermediate negative interval on their own.
 
-OpenAI Codex developed this continuation under the author's direction. No new Hexagon version has been submitted as part of this continuation.
+OpenAI Codex developed this continuation under the author's direction. The consolidated paper carries the Hexagon version history for this result.

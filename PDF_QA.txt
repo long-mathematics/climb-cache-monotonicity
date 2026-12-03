@@ -1,6 +1,10 @@
+PDF visual verification — December 3, 2026
+
+The 21-page revision was rendered in full. The transport table, reciprocal-exponent limits, conditional-avoidance formula and references are legible. The build has no overfull boxes or undefined references. One underfull bibliography line remains.
+
 PDF visual verification — November 30, 2026
 
-The revised manuscript has 17 pages. All pages were rendered to PNG and reviewed, with full-page inspection of the title, the new proofs and the bibliography. Equations, tables, margins, references and page numbering are legible. No clipping or overlapping content was observed. The final LaTeX log has no undefined references or overfull boxes; one harmless underfull bibliography line remains.
+Version 1 has 17 pages. All pages were rendered to PNG and reviewed, with full-page inspection of the title, the new proofs and the bibliography. Equations, tables, margins, references and page numbering are legible. No clipping or overlapping content was observed. The final LaTeX log has no undefined references or overfull boxes; one harmless underfull bibliography line remains.
 
 Title: Floor paths, miss bounds, and finite-support certificates for CLIMB caches
 Author: Christopher D. Long
