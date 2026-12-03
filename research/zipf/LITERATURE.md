@@ -1,6 +1,6 @@
 # Zipf conjecture: attribution and published status
 
-Checked November 30, 2026. This is a targeted search, not an exhaustive citation or priority audit.
+Original search November 30, 2026. Scope updated December 3. This is a targeted search, not an exhaustive citation or priority audit.
 
 ## Exact original statement
 
@@ -8,7 +8,7 @@ Sarut Vanichpun, *Comparing Strength of Locality of Reference: Popularity, Tempo
 
 Conjecture 8.9 concerns strict decrease of the **CLIMB miss rate as the Zipf exponent increases**, for arbitrary catalogue size and cache capacity (with empty/full caches excluded for strictness). It is not a conjecture about output-popularity majorization, nor about CLIMB being optimal among cache policies.
 
-The preceding Theorem 8.8 on printed pages 84–85 states that there exist a sufficiently large exponent and a fixed positive separation such that the miss rate decreases when the two exponents exceed those thresholds. Equation (8.32) gives the miss-rate equivalent `2(C+1)^(-alpha)`. An asymptotic equivalent alone cannot establish a local derivative sign. The submitted manuscript's differentiated eventual result is stronger in this respect.
+The preceding Theorem 8.8 on printed pages 84–85 states that there exist a sufficiently large exponent and a fixed positive separation such that the miss rate decreases when the two exponents exceed those thresholds. Equation (8.32) gives the miss-rate equivalent $`2(C+1)^{-\alpha}`$. An asymptotic equivalent alone cannot establish a local derivative sign. The submitted manuscript's differentiated eventual result is stronger in this respect.
 
 The earlier Vanichpun–Makowski INFOCOM 2004 paper, [primary PDF](https://www.cs.kent.edu/~javed/class-IAD06S/papers-2004/17_4.pdf), Section IX, provides the CLIMB product law and relevant large-exponent background.
 
@@ -27,11 +27,11 @@ Related search hits do not settle it:
 
 ## What the new research does establish
 
-The [earlier proof note](progress.pdf) proves the all-exponent Zipf case for every capacity when `N <= 10`, by a rigorous finite certificate, and a separate large-catalogue theorem for arbitrary fixed capacity and noncritical exponents below one. The [new transport note](transport.pdf) proves cumulative positivity for arbitrary catalogue size through capacity five, and a stronger general log-gap result at those capacities. These are partial resolutions. They do not justify describing the full 2005 CLIMB conjecture as solved.
+The [earlier proof note](progress.pdf) proves the all-exponent Zipf case for every capacity when $`N \le 10`$, by a rigorous finite certificate, and a separate large-catalogue theorem for arbitrary fixed capacity and noncritical exponents below one. The [new transport note](transport.pdf) proves cumulative positivity for arbitrary catalogue size through capacity five, and a stronger general log-gap result at those capacities. The [revised manuscript](../../paper/climb_cache_monotonicity.pdf) extends the large-catalogue theorem to each fixed $`0\lt \alpha\le1`$, including the reciprocal transitions. The full 2005 conjecture remains open.
 
 ## LRU versus CLIMB, and further related searches
 
-The original thesis states the LRU conjecture as **Conjecture 8.2**, printed page 71 / [PDF page 84](https://api.drum.lib.umd.edu/server/api/core/bitstreams/43860a4a-17aa-4b4d-84c4-f17926b610f3/content#page=84). Conjecture 8.9 is the separate CLIMB assertion. A concurrent working extension of Christopher D. Long's *Radial Extremality for LRU Caching and the Fill–Holst Conjecture* uses a symmetric occupancy-sensitivity identity to handle normalized power families. The local working draft was inspected during this research; the extension is not being attributed to the May 25 arXiv version or relied upon as a premise here. The [new CLIMB note](transport.pdf) gives an exact three-item counterexample to that same symmetric-kernel identity for CLIMB. This concerns the transfer of a proof method, not a failure of monotonicity.
+The original thesis states the LRU conjecture as **Conjecture 8.2**, printed page 71 / [PDF page 84](https://api.drum.lib.umd.edu/server/api/core/bitstreams/43860a4a-17aa-4b4d-84c4-f17926b610f3/content#page=84). Conjecture 8.9 is the separate CLIMB assertion. The December LRU paper now reports a proof for normalized power families and the finite-catalogue LRU Zipf conjecture. Its pair identity depends on the LRU occupancy law. In the three-item CLIMB example the two candidate kernel entries differ. [Published LRU version](https://hexagonmath.org/abs/2612.00064v1) · [CLIMB computation](transport.pdf)
 
 Additional primary-source searches considered:
 
