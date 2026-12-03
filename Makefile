@@ -8,6 +8,7 @@ check:
 	$(PYTHON) scripts/check_exact.py > results/exact_checks.json
 	$(PYTHON) scripts/check_structural.py > results/structural_checks.json
 	$(PYTHON) scripts/check_extensions.py > results/extension_checks.json
+	$(PYTHON) scripts/check_slice_avoidance.py
 
 pdf:
 	cd paper && latexmk -pdf -interaction=nonstopmode -halt-on-error climb_cache_monotonicity.tex

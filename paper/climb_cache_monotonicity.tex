@@ -15,7 +15,7 @@ pdfauthor={Christopher D. Long},pdftitle={Floor paths, miss bounds, and finite-s
 \newcommand{\FS}{\operatorname{FS}}
 \title{Floor paths, miss bounds, and finite-support\\certificates for CLIMB caches}
 \author{Christopher D. Long}
-\date{November 30, 2026}
+\date{December 3, 2026}
 \begin{document}\maketitle
 \begin{abstract}
 For weighted injective cache placements with arbitrary positive real row
@@ -26,15 +26,17 @@ to repeated zero lengths gives the sharp factor-two comparison with the
 optimal static cache, and a bound $1+1/\beta$ when the cache law is tempered
 by $\beta\ge1$ while request weights remain fixed. We express every CLIMB
 log-gap derivative as a sum of primitive kernels on $C+1$ through $2C+1$
-labels. Exact integer certificates for 60 kernels prove strict log-gap,
-radial and log-radial monotonicity at capacities $C\le4$ for every catalogue
-size. An explicit decomposition proves maximal-support positivity at every
-capacity; the first two gap-degree layers are also positive for every support.
-For arbitrary positive real row and request exponents, strict log-gap
-monotonicity holds near uniformity at every capacity, in a neighborhood
-independent of catalogue size; every fixed nonuniform log-radial path is
-also eventually strictly increasing. The global all-capacity log-gap, radial,
-and log-radial questions remain open.
+labels. Integer transport identities prove nonnegative additive-gap coefficients and
+strict log-gap, radial and log-radial monotonicity through capacity five for
+every catalogue size. A grouped certificate extends strict monotonicity through
+capacity nine for catalogues with at most three strength levels. For Zipf
+requests the hit-rate derivative is positive at every positive exponent when
+the catalogue size is at most ten. At every fixed capacity and each fixed
+exponent in $(0,1]$ it is positive for sufficiently large catalogues, including
+at reciprocal transition exponents. For arbitrary positive real row and
+request exponents we prove local and eventual results, and give an exact
+conditional avoidance formula for occupied labels. Unrestricted global
+monotonicity at arbitrary capacity remains open.
 \end{abstract}
 
 \section{Scope and relation to existing work}
@@ -47,8 +49,10 @@ increasing sorted log-popularity gaps, together with a monotone equalization
 path valid for all capacities. The Zipf special case of log-radial
 monotonicity was already conjectured by Vanichpun
 \cite[Conjecture~8.9]{VanichpunThesis}. Our global conclusions apply to
-capacities at most four and to two-level vectors; at every capacity we
-also obtain a local result near uniformity. No mixing-time assertion is made.
+capacities at most five for all vectors, through nine for three-level
+catalogues, and at every capacity for two levels. Section~\ref{sec:zipf}
+treats the exponent and catalogue-size limits for Zipf strengths.
+Section~\ref{sec:slice} gives a conditional occupancy formula.
 
 For comparison, Long \cite{LongLRU} proves strict radial monotonicity
 for LRU at every capacity using its exponential-age representation.
@@ -533,13 +537,14 @@ $\prod_{i\in U}p_i$ has nonnegative ambient-gap coefficients.
 This is a sufficient condition, not a proved equivalence.
 
 \begin{theorem}[Certified capacities]\label{thm:cert}
-For $1\le C\le4$, all $N>C$, every nonuniform positive ordered $p$, and
+For $1\le C\le5$, all $N>C$, every nonuniform positive ordered $p$, and
 every $1\le k<N$, one has $\partial_{g_k}H_{N,C}(p)>0$.
 At uniformity every such derivative is zero.
 \end{theorem}
 \begin{proof}
-The exact certificate computation in Section~\ref{sec:cert} verifies
-coefficient nonnegativity of all required primitive kernels. Support lifting
+Section~\ref{sec:cert} gives the direct coefficient check through capacity
+four. The block identities in Theorem~\ref{thm:flow} give coefficient
+nonnegativity for all required primitive kernels through capacity five. Support lifting
 gives nonnegativity of every derivative. For strictness take $m=C+1$.
 The first-layer formula of Theorem~\ref{thm:layers} gives
 \[
@@ -555,7 +560,7 @@ zero derivatives at uniformity.
 \end{proof}
 
 \begin{corollary}[Radial and log-radial paths]\label{cor:radial}
-For $1\le C\le\min(4,N-1)$ and a nonuniform positive probability vector $p$, both
+For $1\le C\le\min(5,N-1)$ and a nonuniform positive probability vector $p$, both
 \[
  \theta\longmapsto H\left((1-\theta)\frac{\one}{N}+\theta p\right)
  \quad(0\le\theta\le1),\qquad
@@ -649,7 +654,7 @@ for real exponents all monomial factors are positive and both power
 differences have the required sign.
 \end{proof}
 
-\section{Matching compression}
+\section{Matching compression}\label{sec:matching}
 Set $h=2C+1-m$, the intersection size of a hit placement and a miss placement.
 Take $C$ red slots and $C+1$ blue slots. Choose a collision row $r\in[C]$;
 the red exponents are $(1,\ldots,r+1,\ldots,C)$ and the blue exponents are
@@ -1039,6 +1044,267 @@ than the primitive supports. The extension checker independently verifies 240 ge
  Complete commands, version information, machine-readable records and
  preserved original drafts accompany this paper.
 
+\section{Block transport and three-level catalogues}\label{sec:transport}
+
+Consider a cut with $\ell$ upper labels and $m-\ell$ lower labels. For an
+exponent vector $e$ sorted within each block let $M_e$ be the average of
+$p^e$ under the two block permutation groups. If a monomial has coefficient
+$a_e$ and orbit size $s_e$, its orbit contributes $B_eM_e$ with $B_e=s_ea_e$.
+These integers are determined by the labelled matching expansion in
+Section~\ref{sec:matching} (equations~\eqref{eq:matching}--\eqref{eq:orbit}).
+A directed edge transfers one unit of exponent from an upper label $i$ to
+a lower label $j$ and re-sorts within blocks. Intermediate orbits of zero
+coefficient are allowed.
+
+\begin{theorem}[Block certificates]\label{thm:flow}
+For $1\le C\le5$, every required $\widehat Q_{m,C,\ell}$ has nonnegative
+integer coefficients in the additive gaps $x_1,\ldots,x_m$. Along
+$p_i=q_i^{-\alpha}$ for any ordered positive bases $q_1\le\cdots\le q_N$,
+the expansion of $F^2(dH/d\alpha)$ in distinct products $t^{-\alpha}$ has
+nonnegative cumulative coefficients in order of increasing $t$.
+For nonconstant bases at least one proper cumulative coefficient is positive.
+\end{theorem}
+\begin{proof}
+For an edge $e\to f$ the common within-block permutation $\sigma$ gives
+\[
+ M_e-M_f=\operatorname{avg}_\sigma
+ p^{\sigma(e-\mathbf e_i)}(p_{\sigma(i)}-p_{\sigma(j)}).
+\]
+Here $\sigma(i)<\sigma(j)$. The last difference is a sum of consecutive
+additive gaps, and the monomial is a product of nonnegative powers of sums
+of gaps. Thus every coefficient of the edge difference is nonnegative.
+On an exponential path each paired difference is $a^{-\alpha}-b^{-\alpha}$
+with $0<a\le b$. Its cumulative coefficient at threshold $t$ is
+$\mathbf1_{\{a\le t<b\}}$.
+
+The accompanying integer witnesses give weights $w_{ef}\ge0$ whose
+outflow minus inflow equals $B_e$ at each orbit, including zero-mass
+orbits. Collecting coefficients gives $Q=\sum w_{ef}(M_e-M_f)$. The
+numbers of witnesses and positive edge weights are:
+\[
+\begin{array}{c|rrrrr|r}
+ C&1&2&3&4&5&\text{total}\\ \hline
+ \text{kernels checked}&1&3&7&12&19&42\\
+ \text{positive weights}&2&31&492&6724&87771&95020
+\end{array}
+\]
+These are all $C+1\le m\le2C$, $1\le\ell\le\lfloor m/2\rfloor$.
+The verifier reconstructs orbit masses from the matching formula, validates
+the edge endpoints, and balances every listed weight. Swapping the two
+blocks negates the kernel by homogeneity, and reverses each directed edge,
+giving the complementary cuts. At $m=2C+1$ equation~\eqref{eq:max} is
+already a positive sum of ordered monomial differences after factoring
+$p_i^r-p_j^r$. Together these cover all 105 kernels. Integrality of the
+resulting additive-gap coefficients follows from the original integer
+polynomial and integer substitution.
+
+In \eqref{eq:lift} the support factor multiplies both products of a paired
+difference by the same positive base. The chain rule takes the sum of
+these lifted kernels with weights $\log(q_{k+1}/q_k)\ge0$. This proves the
+cumulative claim. Strictness follows from the first-layer argument in
+Theorem~\ref{thm:cert} and at least one strict gap in the bases. If every
+proper cumulative coefficient vanished, the derivative would vanish
+identically, since the coefficient total at uniformity is zero.
+\end{proof}
+
+At $(C,m,\ell)=(6,12,1)$ the witness in
+\texttt{transport\_obstruction.json} specifies nine generators of a
+forward-closed set. Membership means that the upper exponent has decreased
+weakly and each sorted lower part has increased weakly relative to one of
+the generators, at fixed total degree 32. Direct enumeration gives 5,048
+states and total $B_e=39{,}916{,}800=11!$ from 310 nonzero masses.
+Summing outflow minus inflow over a forward-closed set gives a nonpositive
+total. The witness therefore excludes this directed transport for that
+kernel. Its gap coefficients and its values can still be nonnegative.
+
+\begin{theorem}[Three levels]\label{thm:three}
+For $C\le9$, $N>C$ and nonuniform positive strengths with at most three
+distinct values, every proper $E_kH$ is strictly positive. Both paths of
+Corollary~\ref{cor:radial} are strictly increasing in this class.
+\end{theorem}
+\begin{proof}
+Scale the successive strengths to $q_0=1$, $q_1=1+x$, $q_2=1+x+y$ with
+positive integer multiplicities $n_0,n_1,n_2$. At the top-group cut the
+numerator is $R=q_2(G\partial_yF-F\partial_yG)$. Compute $Z,G$ by assigning
+each successive labelled row of exponent $r$ to group $g$ with multiplier
+$(n_g-k_g)q_g^r$, where $k_g$ counts labels already used in that group.
+Start with unit mass at $(0,0,0)$ and sum terminal weights. Convert each
+power of $n_g$ to falling factorials via Stirling numbers of the second
+kind. For $C=1,\ldots,9$ the successive numbers of nonzero coefficients of
+$R$ in $x,y$ and the three falling factorials are
+\[
+ 56,\ 789,\ 5553,\ 25988,\ 92823,\ 273793,\ 700534,\ 1606320,\ 3376506.
+\]
+The complete integer sign checks in \texttt{certify\_three\_level.py}
+give zero negatives. Each falling factorial of a nonnegative integer is
+nonnegative, even if its order exceeds the integer. For fixed positive
+multiplicities the polynomial is therefore coefficientwise nonnegative.
+On any nonzero gap ray it is positive sufficiently near the origin
+by Theorem~\ref{thm:local}, hence positive on the whole ray. The other
+group boundary follows by tied-floor scaling. By symmetry a cut inside a
+group linearly interpolates between its two boundary derivatives, counting
+the endpoint derivatives at 0 and $N$ as zero. Two levels follow directly
+from the floor theorem and the same interpolation. The chain rule concludes.
+\end{proof}
+
+\section{Zipf exponents and the large-catalogue limit}\label{sec:zipf}
+Set $p_i=i^{-\alpha}$. The sign asked for in Vanichpun's Conjecture~8.9 is
+$H'_{N,C}(\alpha)>0$ for $\alpha>0$ as a sufficient condition for strict
+miss-rate decrease. The derivative at zero vanishes.
+
+\begin{proposition}[Whole exponent intervals at finite catalogue size]
+For $2\le N\le10$ and $1\le C<N$, the Zipf derivative is positive at every
+$\alpha>0$.
+\end{proposition}
+\begin{proof}
+Replace $i^{-\alpha}$ by the monomial of its prime valuations in variables
+$X_q=q^{-\alpha}$. The derivative numerator is the sum over primes $q$ of
+$\log q$ times $KX_q\partial_qG-GX_q\partial_qK$. Group its monomials by
+their integer product $t$ in increasing order and write $S_t$ for the sum
+of their coefficients through $t$. The total at uniformity vanishes.
+For the 45 pairs, \texttt{certify\_dirichlet.py} constructs the polynomials
+by a labelled-row subset recurrence over items. It verifies all 7,593,090
+proper prefixes to be strictly positive by outward-rounded 160-bit Arb
+enclosures of integer linear forms in prime logarithms. Finite summation
+by parts expresses the numerator as the sum of $S_t(t^{-\alpha}-
+t_{\rm next}^{-\alpha})$ over proper prefixes. All summands are positive.
+\end{proof}
+
+Write $S_e=\sum_{i\le N}i^{-e\alpha}$, $b=(1,\ldots,C)$, and decompose
+the hit probability into positive summands:
+\[
+ H=\sum_{r=1}^C h_r,\qquad h_r=\frac{I_{N,b+\mathbf e_r}}{S_1I_{N,b}}.
+\]
+For a fixed labelled row list $a$, write $T$ for its sublist with
+$a_j\alpha>1$ and $J_T$ for the corresponding infinite injective sum
+($J_\varnothing=1$). Sample $T$ from its injective law truncated at $N$,
+and independently sample each remaining row with law $i^{-a_j\alpha}/S_{a_j}$.
+Then $I_{N,a}$ equals the truncated core sum times $\prod_{j\notin T}S_{a_j}$
+times the probability of no remaining collision. Each forbidden equality
+involves at least one independent row, whose largest atom is $1/S_{a_j}$.
+
+\begin{theorem}[Fixed capacity]\label{thm:zipflarge}
+For every fixed $C\ge1$ and each fixed $0<\alpha\le1$, the derivative
+$H'_{N,C}(\alpha)$ is positive for all sufficiently large $N$.
+The threshold is uniform on compact subsets of
+$(0,1)\setminus\{1/2,\ldots,1/(C+1)\}$.
+\end{theorem}
+\begin{proof}
+First work on a compact interval away from the reciprocal thresholds and
+the endpoints. The relative error in replacing $I_{N,a}$ by
+$J_T\prod_{j\notin T} S_{a_j}$ is $O(N^{-\delta})$ for some $\delta>0$.
+Indeed the omitted core tails are polynomially small, as are the maximal
+diffuse atoms. Differentiated tails cost $O(\log N)$ by summation of
+$i^{-a_j\alpha}\log i$. The derivative of the collision probability is
+bounded by that probability times $O(\log N)$ by the centered score of the
+finite sample. For diffuse rows $S_e=N^{1-e\alpha}/(1-e\alpha)$ with
+the same relative and differentiated error orders by integral comparison.
+
+For $\alpha<1/(C+1)$ this gives $NH=A_C+o(1)$ and $NH'=A_C'+o(1)$, where
+\[
+ A_C=C+\sum_{r=1}^C\frac{r\alpha^2}{1-(r+1)\alpha}.
+\]
+Every summand is strictly increasing with positive derivative. For
+$1/(C+1)<\alpha<1/C$ the term $h_C$ dominates and
+\[
+ H\sim (1-\alpha)(1-C\alpha)\zeta((C+1)\alpha)N^{(C+1)\alpha-2},
+ \qquad H'/H\sim(C+1)\log N.
+\]
+Here each lower-row term and its derivative are $O(1/N)$, while the
+leading power exceeds $N^{-1}$ on the interval. For $1/C<\alpha<1$,
+let $T$ now be the nonempty cache core. Bumping a core row contributes
+$J_{T+\mathbf e_r}/J_T+O(N^{-\delta})$ to $S_1H$. Bumping a diffuse row
+contributes $O(N^{-\delta})$, by $S_{r+1}/S_r$ if it stays diffuse, or
+$O(1/S_r)$ otherwise. Thus $S_1H$ has a positive smooth limit with
+differentiated errors $O(N^{-\delta}\log N)$ and $H'/H\sim\log N$.
+Shrinking $\delta$ absorbs lower-order terms. The estimates apply uniformly
+on each closed subinterval of these regimes.
+
+It remains to treat $\alpha=1/k$, $1\le k\le C+1$, \emph{at the threshold
+itself}. Put $L=\log N$. Integral comparison gives $S_k\sim L$ and the
+mean of $\log i$ under the normalized critical row is asymptotic to $L/2$.
+For $e<k$ it is $L+O(1)$, and for $e>k$ it is bounded. Define
+\[
+ w_k(e)=\begin{cases}e&e<k,\\ k/2&e=k,\\ 0&e>k.\end{cases}
+\]
+For every fixed list $a$, each noncore row has largest atom $o(1)$, so the
+collision probability tends to zero, even for repeated critical rows.
+The total score $\sum_j a_j\log i_j$ is bounded by $(\sum_j a_j)L$.
+Conditioning on collision avoidance therefore changes its mean by $o(L)$.
+Core rows under the truncated injective law have uniformly bounded
+logarithmic moments by absolute summability and a positive normalizer.
+Taking the derivative of the \emph{finite} partition sum now gives
+\[
+ I_{N,a}\sim J_T\prod_{j\notin T}S_{a_j},\qquad
+ -\frac{\partial_\alpha\log I_{N,a}}{L}\longrightarrow\sum_j w_k(a_j).
+\]
+Consequently $h'_r/(h_r L)\to w_k(1)+w_k(r)-w_k(r+1)$.
+For clarity the dominant terms and the resulting limits are
+\[
+\begin{array}{c|c|c}
+ \text{threshold case} &\text{dominant row indices}&\lim H'/(HL)\\ \hline
+ k=C+1 &r=C&k/2\\
+ 2\le k=C&r=C&1+k/2\\
+ 2\le k<C&r>k&1\\
+ k=1,\ C=1&r=1&1\\
+ k=1,\ C>1&r>1&1/2
+\end{array}
+\]
+To see the dominance, compare the summands after multiplying by the common
+$S_1$. Bumping a row $r<k-1$ gives order $N^{-1/k}$, bumping $r=k-1$
+gives order $L N^{-1/k}$, bumping $r=k$ gives order $1/L$, and bumping
+$r>k$ gives order one. Only existing rows enter this list. The core ratios
+in these equivalents are finite and positive. Finally $H'/(HL)$ is the
+average of $h'_r/(h_rL)$ with weights $h_r/H$. Each displayed limit is
+positive. This is a pointwise result at the thresholds and supplies no
+uniform estimate on a shrinking transition interval.
+\end{proof}
+
+\section{Occupancy on a conditioned matching}\label{sec:slice}
+Guetz's use of clocks and uniform deadline matchings for Luce permutations
+\cite{Guetz}, where the conditional matching lemma is credited to Long,
+motivates conditioning the CLIMB placement on auxiliary
+thresholds. Uniform slice sampling and permutation updates have classical
+antecedents \cite{Neal,AD,Zhong}. For the standard staircase, another exact
+representation is to take independent Poisson counts of means $tp_i$, $t>0$,
+and condition on the histogram $1,\ldots,C,0,\ldots,0$. The count vector
+assigning $r$ to $\varphi(r)$ has probability proportional to
+$\prod_r p_{\varphi(r)}^r$ since all exponential, factorial and time
+factors are constant on the event.
+
+For general positive $b_r$ draw independent $U_r$ uniformly on
+$(0,p_{\varphi(r)}^{b_r})$ given the placement. Conditional on $U=u$ the
+placement is uniform over injections into the row sets
+$A_r=\{i:p_i>u_r^{1/b_r}\}$, since the densities cancel the placement
+weights. These sets are nested prefixes in decreasing strength order.
+Order the rows so that $A_1\subseteq\cdots\subseteq A_C$ (reindexing only
+within this argument) and put $d_j=|A_j|-j+1>0$ on a feasible slice.
+
+\begin{proposition}[Conditional avoidance]\label{prop:avoid}
+Writing $X$ for the occupied labels and $z_+=\max(z,0)$, for any set $S$
+\[
+ P_u(S):=\Prb(X\cap S=\varnothing\mid U=u)
+   =\prod_{j=1}^C\left(1-\frac{|A_j\cap S|}{d_j}\right)_+ .
+\]
+For disjoint $S,T$, $P_u(S\cup T)\le P_u(S)P_u(T)$. In particular, distinct
+occupancy indicators have nonpositive conditional covariance.
+\end{proposition}
+\begin{proof}
+Without restrictions there are $\prod_j d_j$ injections, since all $j-1$
+previously used labels lie in $A_j$ at step $j$. Removing $S$ preserves
+nesting and gives $\prod_j(d_j-|A_j\cap S|)_+$ matchings, including zero
+when a step is infeasible. Dividing proves the formula. For $x,y\ge0$,
+$(1-x-y)_+\le(1-x)_+(1-y)_+$. Apply this factor by factor, then take
+singleton sets and use $\operatorname{Cov}(1-I,1-J)=\operatorname{Cov}(I,J)$.
+\end{proof}
+The checker \texttt{check\_slice\_avoidance.py} compares the product with
+direct enumeration for every feasible sorted prefix profile up to $N=6$,
+including impossible avoidance events. This gives an exact conditional hit probability by summing
+$p_i^\rho(1-P_u(\{i\}))/P_\rho$ over labels. Averaging introduces dependence
+through the random thresholds. A comparison along an unrestricted parameter
+path still requires control of that dependence and the derivative of the
+request weights.
+
 \section{Counterexamples, qualifications, and open problems}
 Ordinary majorization is too strong. For $C=3,N=4$, set
 \[
@@ -1079,9 +1345,10 @@ must have overlapping placements and at least three non-baseline gap factors.
 The individual-shape counterexample shows that a shape-preserving positivity
 argument cannot suffice.
 
-Historical capacity-five computations cover supports $m=6,7$, and the
-maximal-support theorem covers $m=11$. They do not cover all the required
-supports $m=8,9,10$. This paper therefore makes no all-$N$ capacity-five claim.
+The capacity-five certificates in Theorem~\ref{thm:flow} settle the
+coefficient conjecture through $C=5$, including supports $8,9,10$.
+At $C=6$ the obstruction in Section~\ref{sec:transport} leaves the
+conjecture itself open.
 Theorems~\ref{thm:local} and~\ref{thm:eventual} settle a neighborhood
 of uniformity and the eventual log-radial regime, respectively, not these
 global questions. The broader assertion that two independent positive-exponent placements have
@@ -1094,11 +1361,24 @@ Source, exact verification scripts and audit records are available at
 This manuscript was assembled and revised with AI assistance under the
 author's direction, including proof analysis, exposition and verification
 code. The November~30 audit and local extensions were developed with
-OpenAI Codex. Some parts have been checked and understood by a human;
+OpenAI Codex. The December revision incorporates the transport, three-level
+and Zipf certificates, the threshold proof and the conditional matching calculation.
+Some parts have been checked and understood by a human;
 the AI audit and exact computations do not constitute human review of
 every argument or a proof-assistant formalization.
 
 \begin{thebibliography}{9}
+\bibitem{Guetz} A. Guetz, \emph{Cycles of Luce Permutations Along a
+Temperature Path}, December 2, 2026, proof candidate and revision history.
+\url{https://learnedresponselabs.github.io/papers/luce_cycles_temperature_path.html}.
+\bibitem{Neal} R. M. Neal, \emph{Slice sampling}, Ann. Statist. 31 (2003),
+705--767. \url{https://arxiv.org/abs/physics/0009028}.
+\bibitem{AD} H. C. Andersen and P. Diaconis, \emph{Hit and run as a unifying device},
+J. Soc. Fran\c caise Statist. 148 (2007), no.~4, 5--28.
+\url{https://numdam.org/item/JSFS_2007__148_4_5_0/}.
+\bibitem{Zhong} C. Zhong, \emph{Mallows permutation models with $L^1$ and
+$L^2$ distances I: hit and run algorithms and mixing times},
+\url{https://arxiv.org/abs/2112.13456}.
 \bibitem{Coester} C. Coester, \emph{Transposition Is Nearly Optimal for IID
 List Update}, arXiv:2603.10244, 2026. The repeated-zero adaptation uses
 Algorithm~1 of version~1; version~2, November~9, 2026, was also consulted.
