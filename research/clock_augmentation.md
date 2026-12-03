@@ -8,7 +8,7 @@ The [revised paper](../paper/climb_cache_monotonicity.pdf) incorporates the cond
 
 ## Purpose and provenance
 
-Adam Guetz's [Cycles of Luce Permutations Along a Temperature Path](https://learnedresponselabs.github.io/papers/luce_cycles_temperature_path.html), particularly its two-arrival conditioning and uniform deadline matchings, prompted this examination of clock augmentation across the related projects. The identities proved here use elementary conditioning and slice augmentation; none requires the paper's cycle asymptotics or critical-window arguments.
+Adam Guetz's [Cycles of Luce Permutations Along a Temperature Path](https://learnedresponselabs.github.io/papers/luce_cycles_temperature_path.html), particularly its two-arrival conditioning and uniform deadline matchings, prompted this examination of clock augmentation across the related projects. Guetz credits Long for the conditional matching lemma in the Luce model. The identities proved here use elementary conditioning and slice augmentation; none requires the paper's cycle asymptotics or critical-window arguments.
 
 The [central clock note](https://github.com/long-mathematics/luce-tsetlin-permutations/blob/main/notes/clock_augmentation_and_gamma_races.md) records the Luce and Gamma-race algebra. The [research handoff](https://github.com/long-mathematics/luce-tsetlin-permutations/blob/main/notes/clock_research_handoff.md) locates the cross-project work. This note supplies the different augmentation appropriate to CLIMB's stationary law.
 

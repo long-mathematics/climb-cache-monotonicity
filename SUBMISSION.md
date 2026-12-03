@@ -4,7 +4,7 @@
 
 ## Version 2 · submitted December 3, 2026
 
-Hexagon received **2612.00041v2** on December 3 at **18:49:03 UTC** (1:49:03 p.m. New York). The revision used the published v1 record. The receipt recorded the revision for processing, and source screening passed. [Current public version](https://hexagonmath.org/abs/2612.00041)
+Hexagon received **2612.00041v2** on December 3 at **18:49:03 UTC** (1:49:03 p.m. New York). The revision used the published v1 record. The author record showed **under review** on December 3 after source screening and compilation completed. [Current public version](https://hexagonmath.org/abs/2612.00041)
 
 - The 21-page revision adds transport certificates through capacity five, the three-level result through nine, Zipf results including reciprocal transitions, and conditional avoidance for nested eligible sets. [Manuscript at deposit](https://github.com/long-mathematics/climb-cache-monotonicity/blob/1a02db2314e7fdab1724e204a05175df2c53a813/paper/climb_cache_monotonicity.pdf)
 - The source archive contains the main TeX file and 72 ancillary files. These include all 42 transport witnesses in JSON Lines, the checking programs and their results. All 73 expanded members matched by path and SHA-256. [Exact source commit](https://github.com/long-mathematics/climb-cache-monotonicity/tree/1a02db2314e7fdab1724e204a05175df2c53a813)
