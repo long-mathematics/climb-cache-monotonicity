@@ -1,0 +1,880 @@
+{
+  "bundle_sha256": "3008c7d6ef1c07ff7122a2718d6356acefe870f66a2d64e2979d3182c4e2b196",
+  "edge_counts": {
+    "cross_block": 2001580,
+    "lower_balance": 147762,
+    "upper_balance": 98443
+  },
+  "mixed_covariance": "5589/868624",
+  "nonzero_masses": 1366878,
+  "placement_points": 102,
+  "support_13": [
+    {
+      "cut": 1,
+      "mass_sha256": "12bda531e1b1b88873cd1fd6f0b6138c71cfa2ac09665f1bfa71d1f703d80dd3",
+      "nonzero_masses": 17
+    },
+    {
+      "cut": 2,
+      "mass_sha256": "44b507a9bee1d208e30c85dfc5f6fefa7a297bc090c6d47150593130b90c22e3",
+      "nonzero_masses": 83
+    },
+    {
+      "cut": 3,
+      "mass_sha256": "4b98510d7af682ed76855c2baa873e961b644f495c8833e7cd03b8049fe993fd",
+      "nonzero_masses": 244
+    },
+    {
+      "cut": 4,
+      "mass_sha256": "2f6320daabee145ae1fbabbb39a2ec7e89d9970f7caece336963ca69480dc91d",
+      "nonzero_masses": 495
+    },
+    {
+      "cut": 5,
+      "mass_sha256": "acdc86e12e060d956bc4b7f7f6de1341a5880542a6361c16525d29c733bcbffc",
+      "nonzero_masses": 772
+    },
+    {
+      "cut": 6,
+      "mass_sha256": "9165fc3a7a8f4d1e26283d48b23e55711024b3a88e1b173cab9a006fd5b5dd12",
+      "nonzero_masses": 954
+    },
+    {
+      "cut": 7,
+      "mass_sha256": "6ea4175a4422bb3193d8c8c37b99a56039e2fcf20f524af3fec8222ac5c628db",
+      "nonzero_masses": 954
+    },
+    {
+      "cut": 8,
+      "mass_sha256": "33243c9fcdee837fe410be66d18e5d86b79123588237223d33ef5598727180b7",
+      "nonzero_masses": 772
+    },
+    {
+      "cut": 9,
+      "mass_sha256": "d5c1be52bc4ba6da7fbcfd9f4eb568369bd9392ea351dbbc945ada8de7a7d23c",
+      "nonzero_masses": 495
+    },
+    {
+      "cut": 10,
+      "mass_sha256": "b89fe7bdd8c43bb2a097618b1583028956fc60242a3ea68d48c71bae470ce9fe",
+      "nonzero_masses": 244
+    },
+    {
+      "cut": 11,
+      "mass_sha256": "859f7fed9ce07d3229505c89ed8338694207127c956a6f7b2d539d3ca729a186",
+      "nonzero_masses": 83
+    },
+    {
+      "cut": 12,
+      "mass_sha256": "014c93ad5e29f8f63d97cec93107102dd1a9419a19c0efb3b05d3c65bed74c6d",
+      "nonzero_masses": 17
+    }
+  ],
+  "total_transfers": 2247785,
+  "witnesses": [
+    {
+      "capacity": 6,
+      "cut": 1,
+      "edge_counts": {
+        "cross_block": 5917,
+        "lower_balance": 694
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 4540,
+      "positive_mass": 42616800,
+      "positive_transfers": 6611,
+      "support": 7,
+      "witness_sha256": "48f9cf5a900741a4f00baa2ce0f0c5758d174fb00a7a4592854f84c2928b88e9"
+    },
+    {
+      "capacity": 6,
+      "cut": 2,
+      "edge_counts": {
+        "cross_block": 14496,
+        "lower_balance": 1301,
+        "upper_balance": 225
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 11246,
+      "positive_mass": 55859520,
+      "positive_transfers": 16022,
+      "support": 7,
+      "witness_sha256": "089caa6bfe25728a4efa5cd22b573a839ee794e03bfda40c71294920a1bbc38b"
+    },
+    {
+      "capacity": 6,
+      "cut": 3,
+      "edge_counts": {
+        "cross_block": 21327,
+        "lower_balance": 1445,
+        "upper_balance": 769
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 17025,
+      "positive_mass": 61863840,
+      "positive_transfers": 23541,
+      "support": 7,
+      "witness_sha256": "8f1e164c4b07e9a4ba735cc4dd8785bc97a86c981d6ceb456dd422d7456be927"
+    },
+    {
+      "capacity": 6,
+      "cut": 4,
+      "edge_counts": {
+        "cross_block": 28332,
+        "lower_balance": 1341,
+        "upper_balance": 699
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 17025,
+      "positive_mass": 61863840,
+      "positive_transfers": 30372,
+      "support": 7,
+      "witness_sha256": "3cd0577240853423c5df961fe96c6fb39d9fc9f706d4332504db9de3f8e43e72"
+    },
+    {
+      "capacity": 6,
+      "cut": 5,
+      "edge_counts": {
+        "cross_block": 18695,
+        "lower_balance": 669,
+        "upper_balance": 636
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 11246,
+      "positive_mass": 55859520,
+      "positive_transfers": 20000,
+      "support": 7,
+      "witness_sha256": "5ad3e528a51a90dd1d3850c9d88dbd6b74a8ff912a751abf0195e8c1d67b9128"
+    },
+    {
+      "capacity": 6,
+      "cut": 6,
+      "edge_counts": {
+        "cross_block": 6896,
+        "upper_balance": 309
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 4540,
+      "positive_mass": 42616800,
+      "positive_transfers": 7205,
+      "support": 7,
+      "witness_sha256": "76180f419c3a0d9db08a3a731d34bc07f910a792b179a00176c2ce61ca45a0b0"
+    },
+    {
+      "capacity": 6,
+      "cut": 1,
+      "edge_counts": {
+        "cross_block": 15067,
+        "lower_balance": 1277
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 9747,
+      "positive_mass": 831484080,
+      "positive_transfers": 16344,
+      "support": 8,
+      "witness_sha256": "6de9809b6f13f142a24f098548c0c1324ac5f0bd03295efe11f56183c81472ce"
+    },
+    {
+      "capacity": 6,
+      "cut": 2,
+      "edge_counts": {
+        "cross_block": 34782,
+        "lower_balance": 3676,
+        "upper_balance": 896
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 26468,
+      "positive_mass": 1157735520,
+      "positive_transfers": 39354,
+      "support": 8,
+      "witness_sha256": "f28e9809756a0514d6edde67136bd98c7f239201622256ca48acdc2cf33a7569"
+    },
+    {
+      "capacity": 6,
+      "cut": 3,
+      "edge_counts": {
+        "cross_block": 58330,
+        "lower_balance": 5283,
+        "upper_balance": 2689
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 45111,
+      "positive_mass": 1314756000,
+      "positive_transfers": 66302,
+      "support": 8,
+      "witness_sha256": "b99cf4f320fdfbb929ebe67c8ca5429368e067f3dcf0bbfa1ad346900d0ca268"
+    },
+    {
+      "capacity": 6,
+      "cut": 4,
+      "edge_counts": {
+        "cross_block": 69972,
+        "lower_balance": 5171,
+        "upper_balance": 3882
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 53088,
+      "positive_mass": 1361054592,
+      "positive_transfers": 79025,
+      "support": 8,
+      "witness_sha256": "4533d00d230bfe4d44be822a3399583414a24b90b88419d31a5c8480eab60b05"
+    },
+    {
+      "capacity": 6,
+      "cut": 5,
+      "edge_counts": {
+        "cross_block": 69809,
+        "lower_balance": 3559,
+        "upper_balance": 2877
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 45111,
+      "positive_mass": 1314756000,
+      "positive_transfers": 76245,
+      "support": 8,
+      "witness_sha256": "125bc15c655a47053089cb5786e4c4fd517b6087ae0e0a74e79025a866b44166"
+    },
+    {
+      "capacity": 6,
+      "cut": 6,
+      "edge_counts": {
+        "cross_block": 40308,
+        "lower_balance": 1377,
+        "upper_balance": 2432
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 26468,
+      "positive_mass": 1157735520,
+      "positive_transfers": 44117,
+      "support": 8,
+      "witness_sha256": "c005eacd5d9d3e6984d0501bea6f8f4d14950253903c292225c834dfda510b39"
+    },
+    {
+      "capacity": 6,
+      "cut": 7,
+      "edge_counts": {
+        "cross_block": 15425,
+        "upper_balance": 834
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 9747,
+      "positive_mass": 831484080,
+      "positive_transfers": 16259,
+      "support": 8,
+      "witness_sha256": "96a5550763d0687da065290a88def32fe0e89dd4ca34d570cb041fdfeef23f9a"
+    },
+    {
+      "capacity": 6,
+      "cut": 1,
+      "edge_counts": {
+        "cross_block": 17758,
+        "lower_balance": 2272
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 11114,
+      "positive_mass": 6383905920,
+      "positive_transfers": 20030,
+      "support": 9,
+      "witness_sha256": "2033f30b5d34acec85c14b309c8d409384050b0af17e18cbc7cb786cb923eca4"
+    },
+    {
+      "capacity": 6,
+      "cut": 2,
+      "edge_counts": {
+        "cross_block": 51690,
+        "lower_balance": 6322,
+        "upper_balance": 894
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 33654,
+      "positive_mass": 9168384960,
+      "positive_transfers": 58906,
+      "support": 9,
+      "witness_sha256": "42df3b1fea64bcad87948123aed54287fca3381ef9b746ccc4d89bf07aaa0454"
+    },
+    {
+      "capacity": 6,
+      "cut": 3,
+      "edge_counts": {
+        "cross_block": 95900,
+        "lower_balance": 9470,
+        "upper_balance": 3252
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 64146,
+      "positive_mass": 10725000480,
+      "positive_transfers": 108622,
+      "support": 9,
+      "witness_sha256": "817217b1090a3a9863df148bc6f62bec48f4d429424adb0eafe050865535a5c7"
+    },
+    {
+      "capacity": 6,
+      "cut": 4,
+      "edge_counts": {
+        "cross_block": 125311,
+        "lower_balance": 10853,
+        "upper_balance": 5674
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 86521,
+      "positive_mass": 11431388160,
+      "positive_transfers": 141838,
+      "support": 9,
+      "witness_sha256": "372cceb2e90b5150790b5a816a27fa9af5ffbe6741feb0eab032542c10a2c984"
+    },
+    {
+      "capacity": 6,
+      "cut": 5,
+      "edge_counts": {
+        "cross_block": 124084,
+        "lower_balance": 9119,
+        "upper_balance": 6715
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 86521,
+      "positive_mass": 11431388160,
+      "positive_transfers": 139918,
+      "support": 9,
+      "witness_sha256": "bac2126f1c81715962064d6e39655bc9712b3b6ab94de555f6ba7fad7247718a"
+    },
+    {
+      "capacity": 6,
+      "cut": 6,
+      "edge_counts": {
+        "cross_block": 93839,
+        "lower_balance": 5092,
+        "upper_balance": 5617
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 64146,
+      "positive_mass": 10725000480,
+      "positive_transfers": 104548,
+      "support": 9,
+      "witness_sha256": "1547ec4f48df4338e25d61de65039a2549734999658d881f2543bed611059c01"
+    },
+    {
+      "capacity": 6,
+      "cut": 7,
+      "edge_counts": {
+        "cross_block": 49511,
+        "lower_balance": 1290,
+        "upper_balance": 3252
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 33654,
+      "positive_mass": 9168384960,
+      "positive_transfers": 54053,
+      "support": 9,
+      "witness_sha256": "c24cc8374aba4a1d11d392d659bd37d576e352c381db4c5778e05e2c151ffa9e"
+    },
+    {
+      "capacity": 6,
+      "cut": 8,
+      "edge_counts": {
+        "cross_block": 17092,
+        "upper_balance": 1501
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 11114,
+      "positive_mass": 6383905920,
+      "positive_transfers": 18593,
+      "support": 9,
+      "witness_sha256": "ba248d01621b44c5251ffcfd4497968324cbbd74c32be216609aeb61b3a58759"
+    },
+    {
+      "capacity": 6,
+      "cut": 1,
+      "edge_counts": {
+        "cross_block": 10291,
+        "lower_balance": 1528
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 7024,
+      "positive_mass": 24216796800,
+      "positive_transfers": 11819,
+      "support": 10,
+      "witness_sha256": "ba14b62854933a3dc8b11114ee1a9814472ac6d3a10c24cc9b4f4ff932a4ea5d"
+    },
+    {
+      "capacity": 6,
+      "cut": 2,
+      "edge_counts": {
+        "cross_block": 35502,
+        "lower_balance": 4793,
+        "upper_balance": 568
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 24217,
+      "positive_mass": 35039289600,
+      "positive_transfers": 40863,
+      "support": 10,
+      "witness_sha256": "fd46634dab81aeb01ff8590fe635024db3da239f4803da00100c723da448f488"
+    },
+    {
+      "capacity": 6,
+      "cut": 3,
+      "edge_counts": {
+        "cross_block": 76024,
+        "lower_balance": 8433,
+        "upper_balance": 2489
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 51634,
+      "positive_mass": 41740574400,
+      "positive_transfers": 86946,
+      "support": 10,
+      "witness_sha256": "0c5e72d1631fc74bb9758706f24c2c5495594df97c908922b4c0a35f4fc7d6aa"
+    },
+    {
+      "capacity": 6,
+      "cut": 4,
+      "edge_counts": {
+        "cross_block": 113357,
+        "lower_balance": 11548,
+        "upper_balance": 5322
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 77828,
+      "positive_mass": 45452136960,
+      "positive_transfers": 130227,
+      "support": 10,
+      "witness_sha256": "cad91ac072ca28e4aa2e763a85d662db537dc81c445af0cf8f43d88807a0bfb8"
+    },
+    {
+      "capacity": 6,
+      "cut": 5,
+      "edge_counts": {
+        "cross_block": 125521,
+        "lower_balance": 10814,
+        "upper_balance": 7342
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 88876,
+      "positive_mass": 46623052800,
+      "positive_transfers": 143677,
+      "support": 10,
+      "witness_sha256": "901df9c91e4b717973ac9e7562b97b663c30d588fd3793610ccb6acf6c02452e"
+    },
+    {
+      "capacity": 6,
+      "cut": 6,
+      "edge_counts": {
+        "cross_block": 113004,
+        "lower_balance": 7448,
+        "upper_balance": 7195
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 77828,
+      "positive_mass": 45452136960,
+      "positive_transfers": 127647,
+      "support": 10,
+      "witness_sha256": "106aa90e9205be18003ff4586f77e1a27bca4eca401575f67f90f4bd6d21c038"
+    },
+    {
+      "capacity": 6,
+      "cut": 7,
+      "edge_counts": {
+        "cross_block": 73526,
+        "lower_balance": 3351,
+        "upper_balance": 5360
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 51634,
+      "positive_mass": 41740574400,
+      "positive_transfers": 82237,
+      "support": 10,
+      "witness_sha256": "b7b9ba10f7fec32d451ad1e1e72aadafc76a010d60e669404b559929bbde0e95"
+    },
+    {
+      "capacity": 6,
+      "cut": 8,
+      "edge_counts": {
+        "cross_block": 34363,
+        "lower_balance": 665,
+        "upper_balance": 2622
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 24217,
+      "positive_mass": 35039289600,
+      "positive_transfers": 37650,
+      "support": 10,
+      "witness_sha256": "8e9a9989322120217679f1a617fc4502de64278722da05366ffdce02c8bb2e33"
+    },
+    {
+      "capacity": 6,
+      "cut": 9,
+      "edge_counts": {
+        "cross_block": 10113,
+        "upper_balance": 1077
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 7024,
+      "positive_mass": 24216796800,
+      "positive_transfers": 11190,
+      "support": 10,
+      "witness_sha256": "48aa5dcbac3c09bbf69f481a397ea6d93ff324b3afc5efd14d9d730e316c34ef"
+    },
+    {
+      "capacity": 6,
+      "cut": 1,
+      "edge_counts": {
+        "cross_block": 3092,
+        "lower_balance": 447
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 2218,
+      "positive_mass": 45269280000,
+      "positive_transfers": 3539,
+      "support": 11,
+      "witness_sha256": "8c11c318752c2f6c4c3aff0e431f5164b5f496c1078a53cafc57e727d4b74a8b"
+    },
+    {
+      "capacity": 6,
+      "cut": 2,
+      "edge_counts": {
+        "cross_block": 12804,
+        "lower_balance": 1600,
+        "upper_balance": 143
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 8886,
+      "positive_mass": 68304902400,
+      "positive_transfers": 14547,
+      "support": 11,
+      "witness_sha256": "90e06565a74aa3a0345ba2f206df77b6ed4f886b42be65e831cf8da361dab736"
+    },
+    {
+      "capacity": 6,
+      "cut": 3,
+      "edge_counts": {
+        "cross_block": 31710,
+        "lower_balance": 3432,
+        "upper_balance": 877
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 21297,
+      "positive_mass": 82993559040,
+      "positive_transfers": 36019,
+      "support": 11,
+      "witness_sha256": "84bd997dd1417625bd6933e9a6c435d09336d36e79e7c058af92ba3423eec3b4"
+    },
+    {
+      "capacity": 6,
+      "cut": 4,
+      "edge_counts": {
+        "cross_block": 54565,
+        "lower_balance": 5149,
+        "upper_balance": 2253
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 35664,
+      "positive_mass": 91803922560,
+      "positive_transfers": 61967,
+      "support": 11,
+      "witness_sha256": "53d8b5e17d850875262836cf67898142e488aa83e46ad75cde1ed0623accaf11"
+    },
+    {
+      "capacity": 6,
+      "cut": 5,
+      "edge_counts": {
+        "cross_block": 69797,
+        "lower_balance": 5658,
+        "upper_balance": 3631
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 45547,
+      "positive_mass": 96114124800,
+      "positive_transfers": 79086,
+      "support": 11,
+      "witness_sha256": "1119c86de6c8829cedcabb2ed8de132b3b7606104925ea0a1adb99c90944dcd6"
+    },
+    {
+      "capacity": 6,
+      "cut": 6,
+      "edge_counts": {
+        "cross_block": 70053,
+        "lower_balance": 4510,
+        "upper_balance": 4199
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 45547,
+      "positive_mass": 96114124800,
+      "positive_transfers": 78762,
+      "support": 11,
+      "witness_sha256": "f46e43f68beb871c5230a947f3e38e475f582b43460475f1878f7c47e963b4a2"
+    },
+    {
+      "capacity": 6,
+      "cut": 7,
+      "edge_counts": {
+        "cross_block": 54295,
+        "lower_balance": 2570,
+        "upper_balance": 3850
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 35664,
+      "positive_mass": 91803922560,
+      "positive_transfers": 60715,
+      "support": 11,
+      "witness_sha256": "b57d6ebbb41d19029b15dae511112075a27055cf42dc8eda216a2148a94534e8"
+    },
+    {
+      "capacity": 6,
+      "cut": 8,
+      "edge_counts": {
+        "cross_block": 31156,
+        "lower_balance": 845,
+        "upper_balance": 2459
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 21297,
+      "positive_mass": 82993559040,
+      "positive_transfers": 34460,
+      "support": 11,
+      "witness_sha256": "8945ffa54a0f2e164e18c62f44a1c5e6315e67818fab59384a6cbbd40899ddf1"
+    },
+    {
+      "capacity": 6,
+      "cut": 9,
+      "edge_counts": {
+        "cross_block": 12863,
+        "lower_balance": 138,
+        "upper_balance": 1019
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 8886,
+      "positive_mass": 68304902400,
+      "positive_transfers": 14020,
+      "support": 11,
+      "witness_sha256": "41ecf748cb9fb5e01cfa6b83f43b18987faeecb8c6de8ef46be3a788f7a8d831"
+    },
+    {
+      "capacity": 6,
+      "cut": 10,
+      "edge_counts": {
+        "cross_block": 3071,
+        "upper_balance": 298
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 2218,
+      "positive_mass": 45269280000,
+      "positive_transfers": 3369,
+      "support": 11,
+      "witness_sha256": "089a45e0fc61b3eedaa8f9067e6e610a0592cdc56a0a51af3cccbeb9e49701d5"
+    },
+    {
+      "capacity": 6,
+      "cut": 1,
+      "edge_counts": {
+        "cross_block": 459,
+        "lower_balance": 48
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 319,
+      "positive_mass": 39797049600,
+      "positive_transfers": 507,
+      "support": 12,
+      "witness_sha256": "fb7cbb8c91e8fb7e5f307be08aef8493bc32738d5207ea8e7d08cf6b764943da"
+    },
+    {
+      "capacity": 6,
+      "cut": 2,
+      "edge_counts": {
+        "cross_block": 2111,
+        "lower_balance": 176,
+        "upper_balance": 6
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 1444,
+      "positive_mass": 64309593600,
+      "positive_transfers": 2293,
+      "support": 12,
+      "witness_sha256": "0d8d3dc5cf260e2d57646d8e11adedd5cae83985dc71e3c84864d212d10e840d"
+    },
+    {
+      "capacity": 6,
+      "cut": 3,
+      "edge_counts": {
+        "cross_block": 5904,
+        "lower_balance": 460,
+        "upper_balance": 137
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 3858,
+      "positive_mass": 80602905600,
+      "positive_transfers": 6501,
+      "support": 12,
+      "witness_sha256": "a95144a41e0a734cc2f29c9d1b5e8e94803e060b017545fa56b9754ffe0cb97e"
+    },
+    {
+      "capacity": 6,
+      "cut": 4,
+      "edge_counts": {
+        "cross_block": 11572,
+        "lower_balance": 856,
+        "upper_balance": 369
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 7155,
+      "positive_mass": 91003530240,
+      "positive_transfers": 12797,
+      "support": 12,
+      "witness_sha256": "d220fdad9040b6fbb920d6f0a1ff278a9037a3ef1f7db5bbcc4df7473783f040"
+    },
+    {
+      "capacity": 6,
+      "cut": 5,
+      "edge_counts": {
+        "cross_block": 16613,
+        "lower_balance": 1096,
+        "upper_balance": 712
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 10130,
+      "positive_mass": 96807916800,
+      "positive_transfers": 18421,
+      "support": 12,
+      "witness_sha256": "dadb0b3b8eb146def41d6f9ab455b81a4f81ead580a9474b5d716aa61fda98ed"
+    },
+    {
+      "capacity": 6,
+      "cut": 6,
+      "edge_counts": {
+        "cross_block": 18465,
+        "lower_balance": 949,
+        "upper_balance": 952
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 11328,
+      "positive_mass": 98733427200,
+      "positive_transfers": 20366,
+      "support": 12,
+      "witness_sha256": "581a203ae02c53ba0e76452ad9167892f52b05211d727d764bd295960e666725"
+    },
+    {
+      "capacity": 6,
+      "cut": 7,
+      "edge_counts": {
+        "cross_block": 16864,
+        "lower_balance": 646,
+        "upper_balance": 989
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 10130,
+      "positive_mass": 96807916800,
+      "positive_transfers": 18499,
+      "support": 12,
+      "witness_sha256": "23c3531101a4fe36e606f3c7f05804588f7c8a76630b0d2dfb580a5bc0c2b170"
+    },
+    {
+      "capacity": 6,
+      "cut": 8,
+      "edge_counts": {
+        "cross_block": 11376,
+        "lower_balance": 308,
+        "upper_balance": 807
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 7155,
+      "positive_mass": 91003530240,
+      "positive_transfers": 12491,
+      "support": 12,
+      "witness_sha256": "66b18f7b245a643eda2c6c33b1bda66150e53cac23f4493ca90407c4995ba096"
+    },
+    {
+      "capacity": 6,
+      "cut": 9,
+      "edge_counts": {
+        "cross_block": 5919,
+        "lower_balance": 76,
+        "upper_balance": 444
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 3858,
+      "positive_mass": 80602905600,
+      "positive_transfers": 6439,
+      "support": 12,
+      "witness_sha256": "42e423848d7919edb3aaf4c81e77dc3ebafed1d3fe5bdd3ddc8f0bdf8a383178"
+    },
+    {
+      "capacity": 6,
+      "cut": 10,
+      "edge_counts": {
+        "cross_block": 2070,
+        "lower_balance": 7,
+        "upper_balance": 143
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 1444,
+      "positive_mass": 64309593600,
+      "positive_transfers": 2220,
+      "support": 12,
+      "witness_sha256": "145159358489465ae786119cb84f981f31dde4c5cce22f67b36d1ff9d64d27e1"
+    },
+    {
+      "capacity": 6,
+      "cut": 11,
+      "edge_counts": {
+        "cross_block": 579,
+        "upper_balance": 27
+      },
+      "exact_balances": true,
+      "independent_placement_points": 2,
+      "nonzero_masses": 319,
+      "positive_mass": 39797049600,
+      "positive_transfers": 606,
+      "support": 12,
+      "witness_sha256": "98744b959a646beedce081301069be515011eaf78c10070127f56d0bbcc53a0e"
+    }
+  ]
+}

@@ -2,6 +2,18 @@
 
 Initial audit: November 26, 2026. Independent follow-up audit and revision: November 30, 2026. Author: Christopher D. Long. The current manuscript consolidates recovered October and November drafts. The proofs were read line by line, key identities rederived, and independent implementations written before comparison with the recovered later code. This is a mathematical and computational audit within the research workflow, not a report of external peer review.
 
+## December 7 research supplement
+
+[Audited note](research/capacity6/RESEARCH_NOTE.pdf) · [Proof checks and limitations](research/capacity6/) · [Full replay](research/capacity6/verification.json)
+
+| Result | Evidence | Scope |
+| --- | --- | --- |
+| Strict log-gap monotonicity at capacity six | 51 exact balances, including both complementary cuts, and 12 maximal-support identities. A seven-label support containing the strongest and weakest labels proves strictness. | Every nonuniform positive vector and every proper cut, for all catalogue sizes above six. Includes radial, power and Zipf paths. |
+| Effective Zipf intervals | Entropy and shifted partition bounds at large exponents. Uniform-point Hessian and a third-derivative estimate at small exponents. | Every proper cache. There can still be a middle interval. |
+| Gale association and the permutation criterion | Conditional negative association gives a monotone coupling at the last label. A Gaussian-binomial argument proves the coordinate inequality at two levels. | The multilevel inequality is sufficient and unproved. No unrestricted Zipf conclusion follows. |
+
+The earlier closed-set obstruction still rules out cross-block-only transport. Balancing within blocks does not guarantee cumulative Dirichlet prefixes. Historical claims below refer to their dated versions.
+
 ## December 3 revision
 
 | Result | Evidence | Scope |

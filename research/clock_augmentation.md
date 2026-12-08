@@ -139,7 +139,7 @@ For disjoint sets $`S,T`$ the joint avoidance probability is bounded by the prod
 
 ## 3. The monotonicity question remains separate
 
-The [current research status](../README.md) distinguishes unrestricted global log-gap, radial, and log-radial conjectures from results already proved through capacity five. The [capacity-six transport obstruction](zipf/transport.tex) rules out a particular restricted certificate cone. A global slice move is a possible alternative framework, but its existence does not prove a derivative sign.
+The [current research status](../README.md) distinguishes unrestricted global log-gap, radial, and log-radial conjectures from results proved [through capacity six](capacity6/). The [capacity-six transport obstruction](zipf/transport.tex) rules out a particular restricted certificate cone. A global slice move is a possible alternative framework, but its existence does not prove a derivative sign.
 
 For example, temper strengths to $`\lambda_i^\beta`$ and hold an observable $`H(\phi)`$ fixed. Direct differentiation gives
 
@@ -183,6 +183,6 @@ Completion criteria:
 3. Record the implementation, seed policy for numerical runs, and reproducible verification output. Distinguish exact checks from Monte Carlo diagnostics.
 4. Document that the algorithm changes the sampling method, without changing the target stationary law or establishing rapid mixing.
 
-**Second task: seek a narrowly specified monotonicity certificate.** Choose one parameter path and observable, write its derivative exactly, and investigate a conditional covariance identity or a coupling on the nested-prefix matchings. Start with the capacity-six cases obstructing the existing restricted cone.
+**Second task: seek a narrowly specified monotonicity certificate.** Choose one parameter path and observable, write its derivative exactly, and investigate a conditional covariance identity or a coupling on the nested-prefix matchings. Use the [verified capacity-six cases](capacity6/) as controls before studying higher capacities.
 
 Completion requires either a proved sign under explicit hypotheses, or a reproducible obstruction to the proposed new method. A sampler, positive numerical derivatives, or a coupling that does not preserve the required order is insufficient. The [submission record](../SUBMISSION.md) identifies the version containing the proved conditional result.
