@@ -118,10 +118,10 @@ The certificate generator fails if any prefix is negative or unresolved, if all 
 
 ## Remaining targets
 
-- Prove or disprove the product-prefix condition at arbitrary capacity, beyond the new all-catalogue result through capacity five.
-- Find a certificate that escapes the explicit capacity-six obstruction to transfers only between the two blocks.
+- Prove or disprove the product-prefix condition at arbitrary capacity, beyond the all-catalogue result through capacity five.
+- Determine whether the [expanded transport](../capacity6/) works at capacity seven and beyond. Within-block balancing already handles the capacity-six obstruction.
 - Prove estimates uniform across shrinking neighborhoods of the reciprocal transitions.
-- Control the summable Zipf regime $`\alpha\gt 1`$ at arbitrary capacity and the finite catalogue sizes left between endpoint results.
+- Close the intermediate-exponent gap in the summable Zipf regime $`\alpha\gt 1`$ at arbitrary capacity and the finite catalogue sizes left between endpoint results.
 - Extract explicit, computable catalogue thresholds from the analytic bounds.
 
 The near-uniform and eventual theorems still do not join into a global arbitrary-capacity proof. The source and PDF of each submitted version are identified in the [submission record](../../SUBMISSION.md).

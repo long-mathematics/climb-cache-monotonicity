@@ -2,7 +2,7 @@
 
 [Revised proof, 13 pages](RESEARCH_NOTE.pdf) · [LaTeX source](RESEARCH_NOTE.tex) · [Original December 5 bundle](CLIMB_Zipf_Certificates_2026-12-05.zip) · [December 7 verification report](verification.json)
 
-For a cache of six items and **any catalogue of more than six items**, multiply the strengths of the top k items by a common factor. At every nonuniform ordered positive vector, the hit probability has strictly positive derivative with respect to the logarithm of this factor, for every proper cut. The same holds at smaller capacities by [the earlier proof](../zipf/transport.pdf). For Zipf requests, the hit rate increases strictly with the exponent, including from the uniform endpoint where the derivative itself vanishes.
+For a cache of six items and **any catalogue of more than six items**, multiply the strengths of the most popular items above a fixed cut by a common factor. At every nonuniform ordered positive vector, the hit probability has strictly positive derivative with respect to the logarithm of this factor, for every proper cut. The same holds at smaller capacities by [the earlier proof](../zipf/transport.pdf). For Zipf requests, the hit rate increases strictly with the exponent, including from the uniform endpoint where the derivative itself vanishes.
 
 The new move transfers one exponent unit from the larger to the smaller of two powers in the same block when their difference is at least two. Pairing the two slot orders produces a squared strength difference times a polynomial with nonnegative coefficients. This explains why the earlier [closed-set obstruction](../zipf/results/transport_obstruction.json) is compatible with the result. The obstruction only applies when all transfers must cross the cut.
 
@@ -61,6 +61,26 @@ For the probabilistic reduction, [Choe, Oxley, Sokal and Wagner, Theorem 10.2](h
 The mixed covariance in (29) was recomputed as 5589/868624 by rational enumeration. The archived rowwise counterexample was reproduced with exact weights and 200-bit Arb logarithms. The [two additional examples](check_examples.py) certify failure of a proposed averaging shortcut and of an extension to uneven ranks. None contradicts CLIMB monotonicity.
 
 **Open scope.** The general Zipf problem beyond capacity six still has an intermediate-exponent gap. The stronger all-catalogue cumulative-prefix condition is established through capacity five. Balancing preserves additive-gap positivity without generally preserving cumulative prefixes.
+
+### Earlier certificate families
+
+The December 7 replay of the earlier checks used a separate export of the [unchanged baseline](https://github.com/long-mathematics/climb-cache-monotonicity/tree/7ae3c934f1d36e4ff5e536b0338e217347740415). No historical result files were overwritten in the repository.
+
+| Check | Reproduced evidence |
+| --- | --- |
+| [Base suite](../../Makefile) | 60 primitive kernels and 2,711,745 nonzero coefficients, plus the injection, exact, structural, extension and slice checks |
+| [Whole-catalogue replay](../../results/whole_gap_recheck.log) | All 91 derivatives through catalogue size seven. The full log matched byte for byte, with 83,951,246 nonzero coefficients and no negatives. |
+| [Original transport](../zipf/README.md) | 42 witnesses, 95,020 transfers, 114 exact point checks and the original closed-set obstruction |
+| [Three-level catalogues and rays](../global_paths/) | 6,082,362 nonzero falling-factorial coefficients, 35 independent points, 36 linear coefficients, 23 Stirling identities and all 72 selected rays |
+| [Zipf prefixes](../zipf/results/dirichlet.json) | All 45 pairs through catalogue size ten, with 7,593,090 positive proper prefixes. All coefficient digests and independent checks matched. |
+| [Further runs](../zipf/results/dirichlet_n11_partial.json) | Catalogue size 11 at capacities 1–7 and size 12 at capacities 5–6. The nine distinct cases reproduced 29,053,395 positive proper prefixes. These checks do not cover all capacities at either size. |
+
+The earlier [reproduction commands](../zipf/README.md#reproduce) cover the prefix and transport checks. For all nine additional cases, run the following command from the repository root.
+
+```sh
+python3 research/zipf/certify_dirichlet.py --max-n 1 \
+  --extra 11:1 11:2 11:3 11:4 11:5 11:6 11:7 12:5 12:6 --out /tmp/climb-extra.json
+```
 
 ## Regeneration from the historical source
 

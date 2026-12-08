@@ -183,6 +183,6 @@ Completion criteria:
 3. Record the implementation, seed policy for numerical runs, and reproducible verification output. Distinguish exact checks from Monte Carlo diagnostics.
 4. Document that the algorithm changes the sampling method, without changing the target stationary law or establishing rapid mixing.
 
-**Second task: seek a narrowly specified monotonicity certificate.** Choose one parameter path and observable, write its derivative exactly, and investigate a conditional covariance identity or a coupling on the nested-prefix matchings. Start with the capacity-six cases obstructing the existing restricted cone.
+**Second task: seek a narrowly specified monotonicity certificate.** Choose one parameter path and observable, write its derivative exactly, and investigate a conditional covariance identity or a coupling on the nested-prefix matchings. Use the [verified capacity-six cases](capacity6/) as controls before studying higher capacities.
 
 Completion requires either a proved sign under explicit hypotheses, or a reproducible obstruction to the proposed new method. A sampler, positive numerical derivatives, or a coupling that does not preserve the required order is insufficient. The [submission record](../SUBMISSION.md) identifies the version containing the proved conditional result.
