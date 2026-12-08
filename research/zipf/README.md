@@ -6,7 +6,11 @@ The November 30 proof notes supplied the certificates for Sections 13–14 of th
 
 For Zipf strengths $`p_i=i^{-\alpha}`$, increasing $`\alpha`$ is a log-radial path. Vanichpun's 2005 Conjecture 8.9 asks whether CLIMB's miss probability strictly decreases for every $`1 \le C \lt N`$ over the entire interval $`\alpha \ge 0`$. A targeted search found no published resolution; **apparently still open** is the appropriate status. At the uniform endpoint the derivative is zero, which is compatible with strict monotonicity on the interval.
 
-## Results
+## December 7 update
+
+The [capacity-six supplement](../capacity6/) proves strict log-gap monotonicity for all positive nonuniform catalogues at capacity six. Its 51 witnesses allow balancing within each block. The previous obstruction below applies only to cross-block moves. The stronger cumulative-prefix result for arbitrary catalogue sizes still reaches capacity five.
+
+## December 3 results
 
 1. **Cumulative positivity for every catalogue size through capacity five.** The [new transport proof](transport.pdf) verifies a stronger polynomial identity for every required support. It proves the Zipf cumulative-coefficient condition for all $`N \gt C`$, $`C \le 5`$, and extends general log-gap, radial and log-radial monotonicity from capacity four to **capacity five**, without restricting the strengths or catalogue size. It uses 42 exact integer-flow certificates with 95,020 positive transfers. The revised paper deduces nonnegative additive-gap coefficients from the same transfers.
 2. **Every exponent and every capacity through catalogue size ten.** The hit-rate derivative is strictly positive for every $`\alpha \gt 0`$, $`2 \le N \le 10`$, and $`1 \le C \lt N`$. A finite Dirichlet-sum certificate handles the intermediate range as well as both endpoints. It extends v1’s complete-catalogue range from seven to ten.
@@ -14,7 +18,7 @@ For Zipf strengths $`p_i=i^{-\alpha}`$, increasing $`\alpha`$ is a log-radial pa
 
 The third result is not confined to nearly uniform strengths: for every fixed positive exponent the ratio of the largest to smallest strengths is $`N^\alpha`$, which diverges. The arbitrary-capacity cumulative condition and Vanichpun's Conjecture 8.9 remain unresolved. No counterexample to either was found.
 
-## Transport proof and the capacity-six obstruction
+## Transport proof and the obstruction to cross-block moves alone
 
 Group primitive-kernel monomials by permutations within the upper and lower blocks. A permitted transfer moves one exponent unit from an upper-block slot to a lower-block slot. Its averaged monomial difference is nonnegative on ordered strengths and has nonnegative cumulative coefficients along every ordered exponential path. Exact conservation of the **total orbit masses**, including the orbit multiplicities, supplies the polynomial identity.
 

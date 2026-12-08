@@ -1,6 +1,6 @@
 # Zipf conjecture: attribution and published status
 
-Original search November 30, 2026. Scope updated December 3. This is a targeted search, not an exhaustive citation or priority audit.
+Original search November 30, 2026. Scope updated December 7. This is a targeted search, not an exhaustive citation or priority audit.
 
 ## Exact original statement
 
@@ -28,6 +28,8 @@ Related search hits do not settle it:
 ## What the new research does establish
 
 The [earlier proof note](progress.pdf) proves the all-exponent Zipf case for every capacity when $`N \le 10`$, by a rigorous finite certificate, and a separate large-catalogue theorem for arbitrary fixed capacity and noncritical exponents below one. The [new transport note](transport.pdf) proves cumulative positivity for arbitrary catalogue size through capacity five, and a stronger general log-gap result at those capacities. The [revised manuscript](../../paper/climb_cache_monotonicity.pdf) extends the large-catalogue theorem to each fixed $`0\lt \alpha\le1`$, including the reciprocal transitions. The full 2005 conjecture remains open.
+
+The [December 7 note](../capacity6/RESEARCH_NOTE.pdf) extends log-gap monotonicity through capacity six. The occupancy argument uses the permanent construction in [Choe, Oxley, Sokal and Wagner, Theorem 10.2](https://arxiv.org/pdf/math/0202034#page=64) and conditional negative association in [Borcea, Brändén and Liggett, Theorem 4.9](https://arxiv.org/pdf/0707.2340#page=24). These results concern occupied sets. The required multilevel energy inequality for permutations remains unproved.
 
 ## LRU versus CLIMB, and further related searches
 

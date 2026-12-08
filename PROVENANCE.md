@@ -19,3 +19,9 @@ The original separate support-lifting ZIP was not required for this reconstructi
 The third-party Coester paper is cited, not redistributed. Private conversation transcripts, browser state, local paths, virtual environments and temporary assets are excluded from this repository.
 
 The November 30 revision adds analytic near-uniform, quadratic-response, eventual log-radial and strict-miss consequences, with independently implemented supplementary checks in `scripts/check_extensions.py`. OpenAI Codex assisted with proofs, exposition, code and citation review under the author's direction. The author confirmed that some parts have been checked and understood by a human. AI review and exact arithmetic are not asserted to be full human review or proof-assistant formalization. The submission license chosen by the author is CC BY 4.0.
+
+## December 5 research recovered on December 7
+
+The [original ZIP](research/capacity6/CLIMB_Zipf_Certificates_2026-12-05.zip) preserves the note, editable sources, supporting calculations, generation scripts and all 51 witnesses against commit `7ae3c934f1d36e4ff5e536b0338e217347740415`. Its SHA-256 is `3008c7d6ef1c07ff7122a2718d6356acefe870f66a2d64e2979d3182c4e2b196`. The separately recovered PDF and the archived PDF have identical Poppler text despite different file hashes.
+
+The [revised supplement](research/capacity6/RESEARCH_NOTE.tex) adds proof details and checked examples, corrects the thesis author's given name and updates reproduction instructions. The original archive retains its historical text. The repository copy of the verifier additionally rejects optimized Python, invalid case ranges and duplicate coverage. [Audit and replay](research/capacity6/) document the independent checks. This AI-assisted internal review makes no new statement about human review of either manuscript.

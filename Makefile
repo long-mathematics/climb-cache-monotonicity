@@ -18,3 +18,8 @@ extended-check:
 
 clean:
 	cd paper && latexmk -c climb_cache_monotonicity.tex
+
+.PHONY: capacity6-check
+capacity6-check:
+	$(PYTHON) research/capacity6/test_audit.py
+	$(PYTHON) research/capacity6/audit.py --probes

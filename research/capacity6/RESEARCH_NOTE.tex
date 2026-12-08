@@ -1,0 +1,1033 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{accent}{HTML}{155459}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{accent}CLIMB cache monotonicity}
+\fancyhead[R]{\small\color{accent}Research note \enspace / \enspace December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\headheight}{14pt}
+\raggedbottom
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={CLIMB Zipf monotonicity: capacity six and endpoint bounds}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setcounter{secnumdepth}{-\maxdimen}
+\allowdisplaybreaks
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+
+
+\thispagestyle{plain}
+{\color{accent}\LARGE\bfseries CLIMB cache monotonicity through capacity six\par}
+{\large Explicit Zipf bounds and a permutation inequality for general capacity\par}
+\medskip
+Christopher D. Long \hfill 5 December 2026, revised 7 December 2026
+
+\smallskip
+\textbf{Main result.} At capacity six, increasing any proper logarithmic gap in
+a nonuniform ordered vector of positive strengths strictly increases the stationary
+hit probability. The result holds for every catalogue with more than six items.
+Together with [1], this proves Vanichpun's Zipf conjecture [4] through capacity six.
+
+The proof uses 51 integer certificates with 2,247,785 positive transfers and a
+symbolic identity for the other 12 kernels. The new step permits transfers between
+slots in the same block. This removes the first obstruction to the earlier proof.
+
+At general capacity we give two explicit regions where the Zipf derivative is
+positive. A separate probabilistic argument reduces the full problem to a sufficient
+inequality for a permutation average. We prove that inequality at two-level fields.
+The unrestricted conjecture remains open in this work.
+
+\textit{Research status.} AI-assisted derivation and internal audit under the
+author's direction. No external peer review or proof-assistant verification is claimed.
+This extends the December 3 paper~[1].
+
+\subsection{1. Model and exact
+derivative}\label{model-and-exact-derivative}
+
+Let \(1\le C<N\). For a vector of labelled row exponents
+\(\mathbf a=(a_1,\ldots,a_k)\), define
+
+\[
+I_{N,\mathbf a}(p)=
+\sum_{\varphi:[k]\hookrightarrow[N]}
+\prod_{r=1}^k p_{\varphi(r)}^{a_r}.
+\]
+
+Repeated exponents still designate distinct labelled rows. Put
+
+\[
+\mathbf b=(1,\ldots,C),\qquad
+Z=I_{N,\mathbf b},\qquad P=\sum_i p_i,
+\] \[
+F=PZ,\qquad G=I_{N,(\mathbf b,1)},\qquad
+K=F-G=\sum_{r=1}^C I_{N,\mathbf b+\mathbf e_r}.
+\]
+
+The stationary CLIMB hit probability is
+
+\[
+H(p)=\frac K F=1-\frac G F.
+\tag{1}
+\]
+
+The stationary weight of an injection is proportional to
+\(\prod_r p_{\varphi(r)}^r\) by detailed balance [1]. Splitting the next
+request according to whether it repeats a cache label gives (1).
+Here \(G/F\) is the probability that an independent request misses the
+stationary cache. Scaling every \(p_i\) by the same positive constant
+leaves \(H\) unchanged.
+
+For \(p_1\ge\cdots\ge p_N>0\), define
+
+\[
+E_k=\sum_{i=1}^k p_i\partial_{p_i},\qquad
+R_{N,C,k}=G E_kK-K E_kG.
+\]
+
+\newpage
+Differentiating (1) gives
+\[
+F^2E_kH=R_{N,C,k}.
+\tag{2}
+\]
+
+For Zipf strengths \(p_i=i^{-\alpha}\), the log derivative of strength
+\(i\) is \(-\log i=-\log N+\sum_{k=i}^{N-1}\log((k+1)/k)\).
+Scale invariance cancels the common term, giving
+
+\[
+F^2H'_{N,C}(\alpha)=
+\sum_{k=1}^{N-1}\log\frac{k+1}{k}\,
+R_{N,C,k}(p(\alpha)).
+\tag{3}
+\]
+
+Thus positive upper-cut derivatives imply the conjectured strict
+increase of the hit probability for every \(\alpha>0\), or equivalently
+strict decrease of the miss probability. The empty and full caches are
+excluded because their hit probabilities are constant.
+
+\subsection{2. Expanded block transport}\label{expanded-block-transport}
+
+\subsubsection{2.1 Support reduction}\label{support-reduction}
+
+Let \(\operatorname{FS}_m\) retain the monomials using all \(m\)
+variables, and define
+
+\[
+Q_{m,C,\ell}(p)=
+\frac{\operatorname{FS}_m R_{m,C,\ell}(p)}
+{p_1\cdots p_m},
+\qquad C+1\le m\le2C+1,\quad1\le\ell<m.
+\]
+
+The degree is \(d=C(C+1)+2-m\). Grouping a hit placement and a miss
+placement according to the union of their occupied labels gives
+
+\[
+R_{N,C,k}=
+\sum_{m=C+1}^{\min(N,2C+1)}
+\sum_{\substack{U\subseteq[N]\\|U|=m}}
+\left(\prod_{i\in U}p_i\right)
+Q_{m,C,|U\cap[k]|}(p_U).
+\tag{4}
+\]
+
+Here \(p_U\) lists the selected strengths in their original order. Both factors
+\(G,K\) have degree \(1+C(C+1)/2\), so a cut selecting the whole support gives
+score zero, as does the empty cut. We define both endpoint kernels to be zero. Formula (4) is an identity for every
+catalogue size; no bound on \(N\) is introduced by certifying the finite
+list of primitive kernels.
+
+\subsubsection{2.2 Orbit normalization}\label{orbit-normalization}
+
+Fix \(m,C,\ell\). A state \(e\) is a nonnegative exponent vector of
+total degree \(d\), sorted separately in its first \(\ell\) and last
+\(m-\ell\) coordinates. Define the normalized block orbit average
+
+\[
+A_e(p)=\frac1{\ell!(m-\ell)!}
+\sum_{\sigma\in\mathfrak S_\ell\times\mathfrak S_{m-\ell}}p^{\sigma e}.
+\]
+
+If the common coefficient on that orbit is \(a_e\), and the orbit has
+\(s_e\) distinct monomials, let \(\mu_e=s_ea_e\). Then
+
+\[
+Q=\sum_e\mu_e A_e,\qquad \sum_e\mu_e=0.
+\tag{5}
+\]
+
+The mass sum vanishes by evaluation at equal strengths. By symmetry the upper
+score then averages to \(\ell/m\) times the total score, which is zero for each
+pair of placements. The coefficient in the normalized-average basis is the \textbf{total
+orbit mass} \(\mu_e\), not the coefficient of one monomial.
+
+Permit two kinds of directed edges:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Cross-block transfer:} remove one unit from a positive
+  upper-block exponent and add it to a lower-block exponent; sort both
+  blocks again.
+\item
+  \textbf{Within-block balancing:} in either block, replace two
+  exponents \(a,b\), with \(a\ge b+2\), by \(a-1,b+1\); sort that block
+  again.
+\end{enumerate}
+
+All intermediate exponent states are allowed, including states whose
+kernel mass is zero.
+
+\subsubsection{2.3 Positivity of the
+generators}\label{positivity-of-the-generators}
+
+For a cross-block move, the unsymmetrized difference is
+
+\[
+R\,x^{a-1}y^b(x-y),
+\tag{6}
+\]
+
+where \(R\) is a monomial, and the label carrying \(x\) is in the upper
+block while the label carrying \(y\) is in the lower block. Thus
+\(x\ge y\) on the ordered chamber.
+
+For a balancing move, pair each assignment with the assignment
+interchanging the two distinguished labels. Their averaged difference is
+
+\[
+\frac12R(xy)^b(x-y)^2
+\sum_{h=0}^{a-b-2}x^{a-b-2-h}y^h.
+\tag{7}
+\]
+
+This follows from the exact identity
+
+\[
+x^ay^b+x^by^a-x^{a-1}y^{b+1}-x^{b+1}y^{a-1}
+=(xy)^b(x-y)^2
+\sum_{h=0}^{a-b-2}x^{a-b-2-h}y^h.
+\]
+
+Both generators have nonnegative coefficients after the ordered
+additive-gap substitution
+
+\[
+p_i=x_i+x_{i+1}+\cdots+x_m.
+\tag{8}
+\]
+
+For (7), reverse the two label names if necessary before writing their
+difference as a sum of nonnegative gap variables; its square is
+unchanged. The remaining factors have nonnegative coefficients.
+
+A cross-block orbit difference is strictly positive for every nonuniform
+positive ordered vector. Its group average includes an assignment
+putting the largest variable in the distinguished upper slot and the
+smallest variable in the distinguished lower slot.
+
+\subsubsection{2.4 Exact flow criterion}\label{exact-flow-criterion}
+
+Suppose positive integers \(t_{ef}\), on permitted edges, satisfy
+
+\[
+\mu_e=\sum_f t_{ef}-\sum_g t_{ge}
+\quad\text{for every state }e.
+\tag{9}
+\]
+
+Collecting coefficients of orbit averages yields the identity
+
+\[
+Q=\sum_{e\to f}t_{ef}(A_e-A_f).
+\tag{10}
+\]
+
+Equations (6)-(8) prove coefficientwise nonnegativity in the additive
+gaps. If a certificate contains a cross-block edge, it also proves
+strict positivity on the nonuniform positive ordered chamber.
+
+The optimization algorithm is only a way to find (9). The proof consists
+of the explicit positive edge weights and the exactly verified
+conservation identities.
+
+\subsubsection{2.5 Independent construction of the
+masses}\label{independent-construction-of-the-masses}
+
+For a collision row \(r\), the hit exponents are
+\(\mathbf b+\mathbf e_r\), and the miss exponents are \((\mathbf b,1)\).
+A union of size \(m\) has \(h=2C+1-m\) shared labels, represented by a
+partial matching between the hit and miss rows.
+
+After dividing by \(\prod_{i=1}^m p_i\), each component has an exponent
+and a signed Euler score:
+
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Component & Exponent & Score \\
+\hline
+Unmatched hit row of power $a$ & $a-1$ & $a$ \\
+Unmatched miss row of power $b$ & $b-1$ & $-b$ \\
+Matched hit/miss rows of powers $a,b$ & $a+b-1$ & $a-b$ \\
+\hline
+\end{tabular}
+\end{center}
+
+For each labelled partial matching, choose which \(\ell\) components
+receive upper-block labels, sum their scores, and multiply by
+\(\ell!(m-\ell)!\) for the assignments of labels within the two blocks.
+Aggregate by the separately sorted exponent vectors. This gives
+\(\mu_e\) directly.
+
+The standalone verifier uses this component-subset construction. The
+generator instead uses pointed, per-exponent orbit coefficients with
+stabilizer factorials. The verifier also recognizes edge types from
+multiset differences rather than importing the generator's transition
+routine. Every comparison uses Python integers.
+
+\subsubsection{2.6 Complete capacity-six
+certificate}\label{complete-capacity-six-certificate}
+
+All 51 nonmaximal-support kernels, \textbf{including both complementary
+cuts separately}, passed:
+
+\begin{center}
+\begin{tabular}{rrrr}
+\hline
+Support $m$ & Cuts & Positive transfers & Cross-block transfers \\
+\hline
+7 & 6 & 103,751 & 95,663 \\
+8 & 7 & 337,646 & 303,693 \\
+9 & 8 & 646,508 & 575,185 \\
+10 & 9 & 672,256 & 591,701 \\
+11 & 10 & 386,484 & 343,406 \\
+12 & 11 & 101,140 & 91,932 \\
+\hline
+\textbf{Total} & \textbf{51} & \textbf{2,247,785} & \textbf{2,001,580} \\
+\hline
+\end{tabular}
+\end{center}
+
+The other 246,205 edges comprise 147,762 lower-block balancing moves and
+98,443 upper-block balancing moves. Each certificate includes a
+cross-block move.
+
+The previously obstructed kernel \((C,m,\ell)=(6,12,1)\) now has a
+certificate with 507 positive edges: 459 cross-block moves and 48
+lower-block balancing moves. It routes all 39,797,049,600 units of
+positive orbit mass. Its separate complementary-cut certificate
+\((6,12,11)\) has 606 edges.
+
+At maximal support \(m=2C+1\), the existing analytic identity {[}1{]} is
+
+\[
+Q_{2C+1,C,\ell}=
+\sum_{r=1}^C\sum_{i\le\ell<j}
+\sum_{z\notin\{i,j\}}
+J_r([m]\setminus\{i,j,z\})
+\left[
+r(p_ip_j)^{r-1}(p_i-p_j)
++p_z^{r-1}(p_i^r-p_j^r)
+\right].
+\tag{11}
+\]
+
+Here \(J_r\) is the labelled injection sum with two copies of each
+exponent \(t-1\), for \(t\in[C]\setminus\{r\}\). Every term has
+nonnegative additive-gap coefficients. At \(C=6\), this covers the
+remaining 12 kernels with \(m=13\).
+
+\textit{Derivation of (11).} At disjoint support, each ordinary pair of rows
+of power \(t\ne r\) has the same reduced exponent \(t-1\) and opposite scores.
+Swapping their labels cancels their contribution to the score. The three remaining
+slots \(A,B,D\) have reduced powers \(r,r-1,0\). Writing \(u\) for the upper-block
+indicator, their combined score is
+\(r(u_A-u_B)+(u_A-u_D)\).
+Pair assignments by swapping \(A,B\) in the first difference and \(A,D\) in
+the second. Each straddling pair contributes exactly the corresponding term
+in brackets, with the third label fixed at \(z\). The other slots are labelled
+even at exponent zero, so no extra divisor occurs in \(J_r\).
+
+\textbf{Theorem 1 (computer-assisted).} For every \(N>6\) and every
+nonuniform ordered positive vector \(p\),
+
+\[
+E_kH_{N,6}(p)>0\qquad(1\le k<N).
+\tag{12}
+\]
+
+In particular,
+
+\[
+H'_{N,6}(\alpha)>0\qquad(N>6,\ \alpha>0).
+\tag{13}
+\]
+
+\textbf{Proof.} The 51 certificates and (11) prove nonnegativity of
+every primitive kernel needed in (4). For strictness, choose a support
+\(U\) of size seven containing the largest and smallest catalogue
+labels. It crosses every proper cut under consideration, and its
+minimal-support certificate contains a cross-block edge. Its
+contribution to (4) is therefore strictly positive. Equations (2) and
+(3) finish the proof. \(\square\)
+
+Together with the earlier capacity-one through capacity-five results
+{[}1{]}, this proves the conjecture for every \(N>C\), every
+\(\alpha>0\), and every \(1\le C\le6\).
+
+More generally, on a differentiable ordered path the chain rule gives
+\[
+ \frac{dH}{dt}=\sum_{k<N} E_k H\,
+ \frac{d}{dt}\log(p_k/p_{k+1}).
+\]
+For \(p_i=q_i^{-t}\), with positive nondecreasing nonconstant \(q_i\), the
+gap derivatives are \(\log(q_{k+1}/q_k)\). For \(p_i=u+t v_i\), with \(u>0\)
+and nonincreasing nonconstant \(v_i\), they are \(u(v_k-v_{k+1})/(p_kp_{k+1})\).
+In both cases they are nonnegative and at least one is positive. Thus the
+hit probability increases strictly for \(t>0\) while the strengths stay positive.
+Continuity extends strict monotonicity to an interval starting at zero.
+
+\textbf{Two scope restrictions.} A balancing edge need not have
+nonnegative cumulative coefficients in its Dirichlet-series expansion:
+for instance, take powers \(3,0\) and strengths \(1,2^{-\alpha}\).
+The ordered terms of the paired difference have coefficients \(+1,-1,-1,+1\),
+with a negative third prefix. Thus the new theorem does not
+automatically extend the earlier cumulative-prefix theorem from capacity
+five to six. Also, exchanging blocks and negating a kernel reverses a
+balancing edge; that reverse edge is not a positive generator. This is
+why all 51 cuts were checked separately.
+
+\subsection{3. Effective high-exponent regions at every
+capacity}\label{effective-high-exponent-regions-at-every-capacity}
+
+For the remainder of this section, \(p_i=i^{-\alpha}\). Regard \(F\) and
+\(G\) as finite partition sums over their labelled summands. Let
+\(\mathbb E_F E\) and \(\mathbb E_G E\) be the corresponding Gibbs
+energy means, where the energy is the logarithm of the rank product.
+
+Equation (1) gives
+
+\[
+\frac{H'(\alpha)}{1-H(\alpha)}
+=\mathbb E_G E-\mathbb E_F E.
+\tag{14}
+\]
+
+Set
+
+\[
+z_C=\prod_{i=1}^C i^{C+1-i}=\prod_{r=1}^C r!,
+\qquad e_C=\log z_C.
+\]
+
+Rearrangement gives the minimum energy of \(F\) as \(e_C\), and the
+minimum energy of \(G\) as \(e_C+\log(C+1)\). The extra exponent-one row
+of a miss must use an additional distinct label. Hence
+
+\[
+\mathbb E_G E\ge e_C+\log(C+1).
+\tag{15}
+\]
+
+\subsubsection{3.1 A finite-catalogue entropy
+bound}\label{a-finite-catalogue-entropy-bound}
+
+There are \(M=N(N)_C\) labelled summands in \(F\), where
+\((N)_C=N!/(N-C)!\). Let
+
+\[
+L(\alpha)=e^{\alpha e_C}F(\alpha)
+=\sum_s e^{-\alpha(E_s-e_C)}.
+\]
+
+Its Gibbs entropy \(S\) satisfies
+
+\[
+\alpha(\mathbb E_F E-e_C)=S-\log L(\alpha)<\log M.
+\]
+
+The strict inequality uses \(L(\alpha)>1\). Combining with (14)-(15)
+proves
+
+\[
+\boxed{\quad
+\alpha\ge\frac{\log[N(N)_C]}{\log(C+1)}
+\ \Longrightarrow\ H'_{N,C}(\alpha)>0.
+\quad}
+\tag{16}
+\]
+
+\subsubsection{3.2 A bound uniform in catalogue
+size}\label{a-bound-uniform-in-catalogue-size}
+
+Fix \(\beta>1\), and write
+
+\[
+U_C(\beta)=\zeta(\beta)\prod_{r=1}^C\zeta(r\beta).
+\]
+
+The Gibbs excitation-energy mean decreases with \(\alpha\), its
+derivative being minus its variance. For \(\alpha>\beta\),
+
+\[
+(\alpha-\beta)(\mathbb E_F E-e_C)
+\le\log L(\beta)-\log L(\alpha)
+<\log L(\beta).
+\tag{17}
+\]
+
+Dropping the cache distinctness constraints gives
+\(F_N(\beta)\le U_C(\beta)\). Therefore
+
+\[
+\mathbb E_F E-e_C
+<
+\frac{\beta\log z_C+\log U_C(\beta)}{\alpha-\beta}.
+\]
+
+\textbf{Theorem 2.} For every fixed \(\beta>1\), every capacity
+\(C\ge1\), and every catalogue \(N>C\),
+
+\[
+\boxed{\quad
+\alpha\ge
+\beta+
+\frac{\beta\log z_C+\log U_C(\beta)}{\log(C+1)}
+\ \Longrightarrow\ H'_{N,C}(\alpha)>0.
+\quad}
+\tag{18}
+\]
+
+Strictness also holds at the displayed threshold, because the second
+inequality in (17) is strict.
+
+Two elementary choices avoid evaluating zeta values:
+
+\[
+T_C^{(2)}
+=2+\frac{2\log z_C+\log4}{\log(C+1)},
+\tag{19}
+\]
+
+\[
+T_C^{(1+1/C)}
+=3+\frac1C+
+\frac{(1+1/C)\log z_C+1}{\log(C+1)}.
+\tag{20}
+\]
+
+Both are valid all-\(N\) thresholds, so their minimum is valid too. For
+(19), use
+
+\[
+\sum_{r=1}^{\infty}(\zeta(2r)-1)
+=\sum_{n=2}^{\infty}\frac1{n^2-1}=\frac34
+\]
+
+and \(\zeta(2)e^{3/4}<4\). For (20), use \(\zeta(1+1/C)\le C+1\) and
+
+\[
+\sum_{r=2}^{\infty}(\zeta(r)-1)
+=\sum_{n=2}^{\infty}\frac1{n(n-1)}=1.
+\]
+
+Then \(U_C(1+1/C)<e(C+1)^2\). These bounds apply simultaneously to every
+finite catalogue; the infinite sums merely upper-bound a finite
+partition function.
+
+\subsection{4. An explicit initial interval at every finite
+pair}\label{an-explicit-initial-interval-at-every-finite-pair}
+
+Put
+
+\[
+B=\frac{C(C+1)}2,\qquad
+\bar z=\frac1N\sum_{i=1}^N\log i,\qquad
+S_2=\sum_{i=1}^N(\log i-\bar z)^2,
+\] \[
+A=\frac{2B(N-C)}{N^2(N-1)}S_2>0,
+\] \[
+R=\log N+
+\sum_{r=1}^C r\log\frac{N-C+r}{C+1-r}>0.
+\tag{21}
+\]
+
+\textbf{Theorem 3.} For every \(\alpha\ge0\),
+
+\[
+H'_{N,C}(\alpha)\ge A\alpha-\frac{R^3}{8}\alpha^2.
+\tag{22}
+\]
+
+In particular, \(H'>0\) for \(0<\alpha<8A/R^3\), and
+
+\[
+\boxed{\quad
+0<\alpha\le\frac{4A}{R^3}
+\ \Longrightarrow\
+H'_{N,C}(\alpha)\ge\frac12A\alpha>0.
+\quad}
+\tag{23}
+\]
+
+\textbf{Proof.} Use the joint state \(\omega=(\varphi,J)\) consisting of
+the cache injection and the independent next request. Its Gibbs energy
+and hit observable are
+
+\[
+E(\omega)=\sum_{r=1}^C r\log\varphi(r)+\log J,\qquad
+X(\omega)=\mathbf1_{\{J\in\operatorname{im}\varphi\}}.
+\]
+
+The joint partition function is \(F\), and \(H=\mathbb E_\alpha X\).
+Rearrangement shows that the exact range of \(E\) is the value \(R\) in
+(21).
+
+At uniformity, let \(I_i\) indicate cache occupancy and \(T_j\) denote
+the assigned exponent, or zero if absent. Uniform injections give
+
+\[
+\operatorname{Cov}_0(I_i,T_i)=\frac{B(N-C)}{N^2},
+\quad
+\operatorname{Cov}_0(I_i,T_j)
+=-\frac{B(N-C)}{N^2(N-1)}\quad(i\ne j).
+\]
+
+Consequently, with \(u_i=\mathbb E I_i\) and normalized request
+probabilities \(q_i\),
+
+\[
+u_i'(0)=-\frac{B(N-C)}{N(N-1)}(\log i-\bar z),
+\quad
+q_i'(0)=-\frac1N(\log i-\bar z).
+\]
+
+The identity
+
+\[
+H-\frac CN=\sum_i(q_i-1/N)(u_i-C/N)
+\]
+
+gives \(H'(0)=0\) and \(H''(0)=2\sum_iq_i'(0)u_i'(0)=A\).
+
+For any bounded Gibbs observable \(0\le X\le1\), whose energy range is
+\(R\), write \(\mu=\mathbb E E\), \(V=\operatorname{Var}E\),
+\(a=\mu-E_{\min}\), and \(b=E_{\max}-\mu\). Then \(a+b=R\), \(V\le ab\),
+and
+
+\[
+H'''=\operatorname{Cov}(X,(-E+\mu)^3)-3H'V.
+\]
+
+Indeed, with \(Y=\mu-E\), differentiating the joint density three times
+multiplies it by \(Y^3-3VY-\mathbb E Y^3\), since \(\mu'=-V\) and
+\(V'=\mathbb E Y^3\). Also \(ab-V=\mathbb E[(E-E_{\min})(E_{\max}-E)]\ge0\).
+Cauchy--Schwarz and the bound of one quarter of the squared range for
+each variance give \(|H'|\le R/4\) and
+
+\[
+|\operatorname{Cov}(X,(-E+\mu)^3)|\le(a^3+b^3)/4.
+\]
+
+Thus
+
+\[
+|H'''|
+\le\frac{a^3+b^3}{4}+\frac{3Rab}{4}
+=\frac{R^3}{4}.
+\]
+
+Integrating this estimate in Taylor's formula for \(H'\) proves (22),
+and then (23). \(\square\)
+
+For each fixed pair \((N,C)\), (16), (19)-(20), and (23) make the
+previously qualitative endpoint reductions effective. They leave a
+middle interval; the collection of such intervals remains unbounded in
+the integer parameters.
+
+\subsection{5. A rigorous probabilistic reduction, with one unproved
+lemma}\label{a-rigorous-probabilistic-reduction-with-one-unproved-lemma}
+
+\subsubsection{5.1 Occupancy is strongly
+Rayleigh}\label{occupancy-is-strongly-rayleigh}
+
+For any nonnegative \(C\times N\) matrix \(A\) with a positive injection
+sum, the occupied-set generating polynomial of an injection with weights
+\(\prod_r A_{r,\varphi(r)}\) is
+
+\[
+\mathcal Q_A(z)=
+\sum_{\substack{S\subseteq[N]\\|S|=C}}
+\operatorname{per}(A_{:,S})\prod_{i\in S}z_i.
+\tag{24}
+\]
+
+This polynomial is homogeneous, multiaffine, and real stable. This is
+the classical permanent construction of Choe-Oxley-Sokal-Wagner, Theorem
+10.2 {[}2{]}. Equivalently, take the multiaffine part of
+\(\prod_r\sum_i A_{ri}z_i\). Their right-half-plane formulation is
+equivalent to upper-half-plane stability here by homogeneity.
+
+After normalization, (24) is therefore a strongly Rayleigh probability
+generating polynomial. Theorem 4.9 of Borcea-Br\"{a}nd\'{e}n-Liggett {[}3{]}
+gives conditional negative association, including under external fields.
+For CLIMB take \(A_{ri}=p_i^r\). This is an application of classical
+results, not a new general theorem about permanents.
+
+\subsubsection{5.2 Positive association for ordered
+subsets}\label{positive-association-for-ordered-subsets}
+
+For equally sized subsets, Gale order is coordinatewise order on their
+increasing lists:
+
+\[
+\{s_1<\cdots<s_C\}\preceq
+\{t_1<\cdots<t_C\}
+\quad\Longleftrightarrow\quad s_j\le t_j\text{ for all }j.
+\]
+
+\textbf{Lemma 4.} A homogeneous conditionally negatively associated
+measure on subsets of a totally ordered finite set is positively
+associated in Gale order.
+
+\textbf{Proof.} Induct on the number \(N\) of ground elements,
+conditioning on whether the largest element \(N\) is present. The two
+conditional laws on \([N-1]\) have fixed ranks \(C\) and \(C-1\), remain
+conditionally negatively associated, and are Gale-associated by
+induction.
+
+For a nondegenerate split let \(T,S\) have the remaining-set laws conditional
+on presence and absence, respectively. For every inclusion up-set \(D\),
+negative association of its indicator with the indicator of \(N\) gives
+\(\Pr(T\in D)\le\Pr(S\in D)\). A coupling with \(T\subset S\) follows by
+finite max-flow/min-cut. Connect each possible \(T\) to all its supersets \(S\)
+with capacity one, and give the source and sink arcs their marginal masses.
+For any collection of left vertices the right neighbors have at least its mass
+by applying the inequality to its upward closure. Thus a unit flow exists.
+
+The set \(T\cup\{N\}\) is obtained from \(S\) by replacing
+one element with the largest label, and hence Gale-dominates \(S\). Thus
+the conditional expectations of any two Gale-increasing functions both
+increase when the indicator of \(N\) changes from zero to one. The
+total-covariance formula has a nonnegative conditional covariance term
+and a nonnegative covariance-of-means term. Degenerate indicator cases
+reduce directly to the induction hypothesis. \(\square\)
+
+This proves the needed association without assuming a lattice FKG
+inequality for the CLIMB subset weights.
+
+\newpage
+\subsubsection{5.3 The remaining permutation-energy
+inequality}\label{the-remaining-permutation-energy-inequality}
+
+For \(x=(x_1,\ldots,x_C)\in\mathbb R^C\), define
+
+\[
+\mathcal Z_C(x)=\sum_{\pi\in\mathfrak S_C}
+\exp\left(\sum_{r=1}^C r x_{\pi(r)}\right),
+\] \[
+\mathcal E_C(x)=
+\frac{\displaystyle\sum_\pi
+\left(\sum_{r=1}^C r x_{\pi(r)}\right)
+e^{\sum_r r x_{\pi(r)}}}
+{\mathcal Z_C(x)}.
+\tag{25}
+\]
+
+The following sufficient lemma is \textbf{unproved}:
+
+\[
+\boxed{\qquad
+\partial_{x_j}\mathcal E_C(x)\ge0
+\quad\text{for every }C,\ x,\ j.
+\qquad}
+\tag{U}
+\]
+
+If \(B_j\) is the exponent assigned to item \(j\) under this permutation
+law, (U) is precisely
+
+\[
+\mathbb E B_j+
+\operatorname{Cov}\left(B_j,\sum_i B_i x_i\right)\ge0.
+\tag{26}
+\]
+
+Here is a complete proof that (U) would suffice. Consider arbitrary
+ordered logarithmic strengths \(a_1\le\cdots\le a_N\), and the family
+\(p_i(\alpha)=e^{\alpha a_i}\). Let \(\mu_\alpha\) be the occupied-set
+law, \(u_i=\Pr(i\in S)\), and \(q_i=p_i/\sum_jp_j\). Conditional on the
+occupied set \(S\), the mean assignment score is
+
+\[
+c_\alpha(S)=\frac1\alpha\mathcal E_C(\alpha a_S)
+\qquad(\alpha>0).
+\]
+
+Lemma (U) would make \(c_\alpha(S)\) Gale-increasing. The function
+\(h_\alpha(S)=\sum_{i\in S}q_i\) is also Gale-increasing. By (24) and
+Lemma 4,
+
+\[
+\operatorname{Cov}_{\mu_\alpha}(h_\alpha,c_\alpha)\ge0.
+\]
+
+The logarithmic derivative of the weight of an occupied set equals its
+conditional mean score \(c_\alpha(S)\) before normalization. Normalization
+subtracts its mean. Differentiating \(q_i\) gives \(q_i(a_i-\sum_j q_j a_j)\).
+The product rule for \(\mathbb E_{\mu_\alpha}h_\alpha\) now gives
+
+\[
+H'(\alpha)=
+\operatorname{Cov}_{q}(u_i,a_i)
++\operatorname{Cov}_{\mu_\alpha}(h_\alpha,c_\alpha).
+\tag{27}
+\]
+
+The inclusion probabilities \(u_i\) increase with the strengths: pair
+each placement containing one of two labels but not the other with the
+placement exchanging those labels; its weight comparison is \(p_i^r\)
+versus \(p_j^r\), with \(r>0\). For a proper cache and unequal strengths
+the comparison is strict. Hence the first covariance in (27) is strictly
+positive for every nonuniform family at every \(\alpha>0\). This would
+prove all-capacity power-path monotonicity, including Zipf.
+
+\textit{An equivalent gap formulation.} Sort \(x_1\le\cdots\le x_C\).
+Write \(d_k=x_{k+1}-x_k\), \(I_k=\sum_{i\le k} B_i-k(k+1)/2\) and
+\(D=\sum_{k<C}d_k I_k\). Summation by parts gives
+\(D=\sum_i ix_i-\sum_i B_ix_i\). The permutation weights are proportional
+to \(e^{-D}\), so with \(A_0=A_C=0\) and
+\(A_k=\partial_{d_k}\mathbb E D=\mathbb E I_k-\operatorname{Cov}(I_k,D)\)
+for \(1\le k<C\), we obtain
+\[
+ \partial_{x_j}\mathcal E_C=j-A_{j-1}+A_j.
+\]
+The identity extends to ties by continuity. Controlling the simultaneous
+covariances for general gaps remains an open step.
+
+\subsubsection{5.4 A proved two-level case of the energy
+lemma}\label{a-proved-two-level-case-of-the-energy-lemma}
+
+The coordinate inequality (U) does hold at every vector having at most
+two distinct coordinate values, for every \(C\). In fact every
+coordinate derivative is at least \(1/2\).
+
+To prove this, use translation invariance of the gradient and let \(a\)
+low coordinates equal zero and \(k=C-a\) high coordinates equal
+\(\delta>0\), with \(a,k\ge1\). If \(W\) is the sum of the ranks
+assigned to the \(k\) high coordinates, then
+\(\mathcal E_C=\delta\,\mathbb E W\). Its partition function, up to a
+constant independent of \(\delta\), is the Gaussian-binomial product
+
+\[
+Z(\delta)=
+e^{\delta k(k+1)/2}
+\prod_{i=1}^k
+\frac{e^{\delta(a+i)}-1}{e^{\delta i}-1}.
+\]
+
+Indeed, each rank subset has multiplicity \(a!k!\). Splitting subsets
+according to the presence of rank \(C\) gives
+\(Z_{C,k}=Z_{C-1,k}+e^{\delta C}Z_{C-1,k-1}\) after removing that multiplicity.
+The displayed product obeys this recurrence with \(Z_{C,0}=1\) and
+\(Z_{C,k}=0\) for \(k>C\).
+
+Write \(W_{\max}=k(2C-k+1)/2\). Logarithmic differentiation gives
+
+\[
+\mathbb E W=
+W_{\max}+
+\sum_{i=1}^k
+\left[
+\frac{a+i}{e^{\delta(a+i)}-1}
+-\frac{i}{e^{\delta i}-1}
+\right].
+\]
+
+Define
+
+\[
+\psi(t)=\frac{1+(t-1)e^t}{(e^t-1)^2}.
+\]
+
+For \(t>0\), \(0<\psi(t)<1/2\). The lower bound follows by
+differentiating the numerator; the upper bound is equivalent to
+\(\sinh t>t\). Therefore
+
+\[
+\frac{d}{d\delta}[\delta\,\mathbb E W]
+=W_{\max}+
+\sum_{i=1}^k
+\left[i\psi(\delta i)-(a+i)\psi(\delta(a+i))\right]
+<W_{\max}+\frac{a(a+1)}4.
+\tag{28}
+\]
+
+For the last inequality, cancel the common indices in the intervals
+\([1,k]\) and \([a+1,a+k]\). Every uncancelled positive index lies in
+\([1,a]\); bound its contribution by half that index and discard the
+nonpositive terms.
+
+The sum of all coordinate derivatives of \(\mathcal E_C\) equals
+\(B=C(C+1)/2\). Symmetry within each block and (28) thus give, for each
+low coordinate,
+
+\[
+\partial_{x_j}\mathcal E_C
+>
+\frac{B-W_{\max}-a(a+1)/4}{a}
+=\frac{a+1}{4}\ge\frac12.
+\]
+
+For each high coordinate,
+
+\[
+\partial_{x_j}\mathcal E_C
+=\frac{\mathbb E W+\delta\operatorname{Var}W}{k}
+\ge\frac{C+1}{2},
+\]
+
+since \(\mathbb E W\) increases with \(\delta\) from \(k(C+1)/2\). At a
+completely tied vector every derivative is exactly \((C+1)/2\).
+
+This is a special case of (U), not a proof for three or more distinct
+fields. Moving one coordinate between two blocks generally passes
+through a three-level vector, so endpoint gradient information alone
+does not justify such an extension.
+
+For fixed \(a\), the lower bound is sharp in the limit. Set
+\(\delta=k^{-1/2}\) and send \(k\) to infinity. The correction to \(W_{\max}\)
+in (28) is the sum of \(i\psi(\delta i)\) for \(1\le i\le a\) minus the sum
+for \(k+1\le i\le k+a\). The first sum tends to \(a(a+1)/4\) and the second
+to zero by exponential decay.
+
+\textbf{Two failed extensions.} Averaging all other coordinates need not decrease
+a tagged derivative. With ranks \(1,2,3\), the first partial derivative lies in
+\((0.977,0.978)\) at \((-6,1,-1)\) and in \((0.987,0.988)\) at \((-6,0,0)\).
+Also, replacing the ranks by \(1,13\) gives a negative first derivative at
+\((0,1/6)\). The two permutations give \(1+12/(1+e^2)-24e^2/(1+e^2)^2<0\).
+The script \texttt{check\_examples.py} encloses all three derivatives using
+(26) and 200-bit ball arithmetic.
+
+\subsection{6. A concrete failure of a tempting stronger covariance
+claim}\label{a-concrete-failure-of-a-tempting-stronger-covariance-claim}
+
+Let \(N=3,C=2\), and scale the Zipf vector at \(\alpha=3\) to
+
+\[
+(p_1,p_2,p_3)=(27,27/8,1).
+\]
+
+Let \(I_3\) indicate occupancy of item 3 and \(L_1\) be the exponent
+assigned to item 1, or zero if absent. Direct rational calculation gives
+
+\[
+\operatorname{Cov}(I_3,L_1)=\frac{5589}{868624}>0.
+\tag{29}
+\]
+
+Indeed, for strengths \((A,B,1)\),
+
+\[
+\Pr(I_3=1)=
+\frac{A^2+A+B^2+B}
+{(B+1)A^2+(B^2+1)A+B^2+B},
+\]
+
+and the covariance is \(A\partial_A\Pr(I_3=1)\). Equation (29) follows
+by substituting \(A=27,B=27/8\).
+
+Thus mixed occupancy/exponent covariances do not have a universal
+off-diagonal negative sign, even on actual Zipf vectors. This does not
+contradict occupancy negative association or the positive full Zipf
+derivative.
+
+\textbf{A single hit row can also decrease relative to misses.}
+For \(C=5\), let \(K_1\) be the injection sum with powers \((2,2,3,4,5)\).
+Set \(p_i(t)=v_i^t\), where
+\[
+ v=(1,15/16,9/10,1/9,1/10,3/40,1/6000000).
+\]
+Then \(-0.039<\left.(d/dt)\log(K_1/G)\right|_{t=1}<-0.038\).
+For either list of exponents the logarithmic derivative is the sum over
+labels of \(\log v_i\) times the mean exponent assigned to label \(i\).
+The archived script \texttt{support/rowwise\_counterexample.py} computes the
+two vectors of means by exact rational enumeration and evaluates the difference
+using 200-bit Arb intervals. This rules out a proof that treats every hit
+row separately. The combined hit probability still increases by [1].
+
+\subsection{7. Reproducibility and the outstanding
+scope}\label{reproducibility-and-the-outstanding-scope}
+
+From the repository root run
+\begin{verbatim}
+python3 research/capacity6/audit.py --probes
+\end{verbatim}
+This standard-library command checks the original December 5 archive and all
+51 witness hashes, reconstructs the masses from labelled components, checks
+every move and balance, and compares both sides of (11) coefficient by
+coefficient for all 12 cuts. It also checks (29). The optional probes compare
+each finite kernel at two integer vectors with a direct placement calculation.
+The polynomial identities supply the proof for all strengths.
+
+The archive preserves the original note, supporting arguments, manifest,
+generator and verifier. The accompanying audit documents the replay, including
+the separate dependencies for regeneration and the auxiliary examples.
+
+The new settled range is all \(N>C\), all \(\alpha>0\), and \(C\le6\),
+together with the earlier independent finite-catalogue and other
+special-family results. The full statement for unrestricted \(C\ge7\),
+unrestricted \(N>C\), and intermediate positive exponents remains
+unproved here. Neither successful transports at finitely many
+capacities, the endpoint bounds, nor the unproved lemma (U) closes that
+gap.
+
+\subsection{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Christopher D. Long, \emph{Floor paths, miss bounds, and
+  finite-support certificates for CLIMB caches}, version 2,
+  \href{https://hexagonmath.org/2612.00041v2}{Manuscript, version 2}. Computational baseline:
+  \href{https://github.com/long-mathematics/climb-cache-monotonicity/tree/7ae3c934f1d36e4ff5e536b0338e217347740415}{Repository at the pinned commit}.
+  In particular, the primitive support reduction, maximal-support
+  formula, capacity-five certificates, and finite-catalogue Zipf
+  certificates are prior results.
+\item
+  Young-Bin Choe, James G. Oxley, Alan D. Sokal, and David G. Wagner,
+  \emph{Homogeneous Multivariate Polynomials with the Half-Plane
+  Property}, Theorem 10.2,
+  \href{https://arxiv.org/pdf/math/0202034}{arXiv:math/0202034}.
+\item
+  Julius Borcea, Petter Br\"{a}nd\'{e}n, and Thomas M. Liggett, \emph{Negative
+  Dependence and the Geometry of Polynomials}, Journal of the American
+  Mathematical Society 22 (2009), 521--567, especially Theorem 4.9,
+  \href{https://arxiv.org/pdf/0707.2340}{arXiv:0707.2340}.
+\item
+  Sarut Vanichpun, \emph{Comparing Strength of Locality of Reference:
+  Popularity, Temporal Correlations, and Some Folk Theorems for the Miss
+  Rates and Outputs of Caches}, doctoral dissertation, University of
+  Maryland (2005), Conjecture 8.9, p.~85,
+  \href{https://api.drum.lib.umd.edu/server/api/core/bitstreams/43860a4a-17aa-4b4d-84c4-f17926b610f3/content}{University of Maryland dissertation}.
+  This is the CLIMB conjecture, distinct from the thesis's LRU
+  conjecture.
+\end{enumerate}
+
+\end{document}

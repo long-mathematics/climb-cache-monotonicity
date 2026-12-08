@@ -139,7 +139,7 @@ For disjoint sets $`S,T`$ the joint avoidance probability is bounded by the prod
 
 ## 3. The monotonicity question remains separate
 
-The [current research status](../README.md) distinguishes unrestricted global log-gap, radial, and log-radial conjectures from results already proved through capacity five. The [capacity-six transport obstruction](zipf/transport.tex) rules out a particular restricted certificate cone. A global slice move is a possible alternative framework, but its existence does not prove a derivative sign.
+The [current research status](../README.md) distinguishes unrestricted global log-gap, radial, and log-radial conjectures from results proved [through capacity six](capacity6/). The [capacity-six transport obstruction](zipf/transport.tex) rules out a particular restricted certificate cone. A global slice move is a possible alternative framework, but its existence does not prove a derivative sign.
 
 For example, temper strengths to $`\lambda_i^\beta`$ and hold an observable $`H(\phi)`$ fixed. Direct differentiation gives
 
