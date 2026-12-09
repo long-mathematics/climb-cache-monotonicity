@@ -9,3 +9,5 @@ Recovered research sources and associated verification programs. Each entry link
 - [thermal half unit results 2026 10 10](thermal_half_unit_results_2026_10_10/) — replayed `verify_half_unit.py`, `thermal_finite_certificate.py`, `verify_obstruction.py`.
 
 - [Negative alternating-path contribution](alternating-path-obstruction/) in the radial comparison.
+
+- [Full-list rank and prefix comparisons](full-list-prefix/), including a correction to the first-crossing reflection.

@@ -1,0 +1,7 @@
+# Prefix comparisons for the full-list transposition model
+
+The October derivation uses exponents $N-1,\ldots,0$ on all list positions, with $C$ indicating how many leading positions count as hits. The [rank calculation](rank-and-prefix.md) gives a permanent formula, the three-item prefix derivative factors, the two-level argument and a finite-scale reformulation. In the two-level argument the binary-word measure is log-supermodular in the prefix order (its exponent is a sum of heights), so the increasing observables used in the covariance step are positively associated. The [obstructions](column-and-coefficient-obstructions.md) concern proposed coefficient and path injections.
+
+**Correction to the original reflection argument.** Swapping the first segment that pushes the hit copy above $q$ can leave the miss copy above $q$ as well. For $N=3$, $C=m=1$, use hit order $(2,3,1)$ with request rank 1 and miss order $(1,2,3)$ with request rank 2. Their prefix slot counts are respectively 0 and 2. At $q=0$ the first gain transfers one slot, leaving counts $(1,1)$. The claimed simultaneous crossing already fails on the binary skeleton. The separate split-column example in the source remains valid.
+
+Run `python3 check_prefix.py` with SymPy. It expands the requested-rank polynomials from the six list orders, verifies the three-item derivatives, and checks both reflection examples. The general prefix inequality is open in this discussion.
