@@ -1,0 +1,153 @@
+{
+  "polynomial_checks": {
+    "scope": "Core A_m and radial Q; no noise minors included here.",
+    "case_identity": "(kind,N,sorted positive cache exponent tuple,m for core or rho for Q)",
+    "files": {
+      "large_gap_results.json": {
+        "run_count": 54,
+        "distinct_case_count": 54,
+        "run_counts_by_kind": {
+          "core": 54
+        },
+        "distinct_counts_by_kind": {
+          "core": 54
+        },
+        "repeated_cases": [],
+        "nonzero_gap_coefficients_across_runs": 91219,
+        "largest_gap_polynomial": 8707,
+        "negative_coefficients_across_runs": 0,
+        "independently_recomputed_derivative_cases": 4
+      },
+      "small_case_results.json": {
+        "run_count": 139,
+        "distinct_case_count": 139,
+        "run_counts_by_kind": {
+          "Q": 9,
+          "core": 130
+        },
+        "distinct_counts_by_kind": {
+          "Q": 9,
+          "core": 130
+        },
+        "repeated_cases": [],
+        "nonzero_gap_coefficients_across_runs": 38992,
+        "largest_gap_polynomial": 2217,
+        "negative_coefficients_across_runs": 0,
+        "independently_recomputed_derivative_cases": 51
+      },
+      "stress_gap_results.json": {
+        "run_count": 221,
+        "distinct_case_count": 220,
+        "run_counts_by_kind": {
+          "Q": 51,
+          "core": 170
+        },
+        "distinct_counts_by_kind": {
+          "Q": 50,
+          "core": 170
+        },
+        "repeated_cases": [
+          {
+            "key": [
+              "Q",
+              3,
+              [
+                1,
+                2
+              ],
+              1
+            ],
+            "runs": 2
+          }
+        ],
+        "nonzero_gap_coefficients_across_runs": 5135014,
+        "largest_gap_polynomial": 324577,
+        "negative_coefficients_across_runs": 0,
+        "independently_recomputed_derivative_cases": 0
+      }
+    },
+    "pairwise_overlaps": [
+      {
+        "files": [
+          "large_gap_results.json",
+          "small_case_results.json"
+        ],
+        "distinct_overlap": 12,
+        "counts_by_kind": {
+          "core": 12
+        }
+      },
+      {
+        "files": [
+          "large_gap_results.json",
+          "stress_gap_results.json"
+        ],
+        "distinct_overlap": 0,
+        "counts_by_kind": {}
+      },
+      {
+        "files": [
+          "small_case_results.json",
+          "stress_gap_results.json"
+        ],
+        "distinct_overlap": 17,
+        "counts_by_kind": {
+          "Q": 2,
+          "core": 15
+        }
+      }
+    ],
+    "triple_overlap": 0,
+    "union": {
+      "distinct_case_count": 384,
+      "counts_by_kind": {
+        "Q": 57,
+        "core": 327
+      },
+      "nonzero_gap_coefficients_across_distinct_cases": 5257004,
+      "negative_coefficients": 0
+    },
+    "all_duplicate_polynomial_hashes_agree": true
+  },
+  "noise_checks": {
+    "scope": "Our explicitly defined adjacent noise minors; separate from A_m/Q and not attributed to Claude.",
+    "files": {
+      "noise_minor_results.json": {
+        "planned_cases": 216,
+        "recorded_cases": 205,
+        "distinct_cases": 205,
+        "fully_checked_passing_cases": 204,
+        "failing_cases_stopped_at_first_negative": 1,
+        "adjacent_minors_computed": 2114,
+        "zero_polynomial_minors": 243,
+        "negative_minors": 1,
+        "negative_coefficients": 1,
+        "nonzero_coefficients_across_computed_minors": 536014
+      },
+      "noise_localization_results.json": {
+        "planned_cases": 7,
+        "recorded_cases": 7,
+        "distinct_cases": 7,
+        "fully_checked_passing_cases": 4,
+        "failing_cases_stopped_at_first_negative": 3,
+        "adjacent_minors_computed": 60,
+        "zero_polynomial_minors": 4,
+        "negative_minors": 3,
+        "negative_coefficients": 3,
+        "nonzero_coefficients_across_computed_minors": 89752
+      }
+    },
+    "overlapping_cases": 1,
+    "overlapping_minors": 9,
+    "union": {
+      "distinct_cases": 211,
+      "distinct_computed_minors": 2165,
+      "fully_checked_passing_cases": 208,
+      "failing_cases": 3,
+      "negative_minors": 3,
+      "negative_coefficients": 3,
+      "nonzero_coefficients_across_distinct_minors": 589100
+    },
+    "all_duplicate_minor_hashes_agree": true
+  }
+}

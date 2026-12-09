@@ -1,0 +1,22 @@
+{
+  "trials": 7000,
+  "capacity_range": [
+    4,
+    140
+  ],
+  "escort_exponent_range": [
+    1.0100131266556482,
+    32.565048935700595
+  ],
+  "common_shift_range": [
+    0.0,
+    9.920715315503124
+  ],
+  "competitor_maximum_range": [
+    0.01001562878786161,
+    39.354943911232674
+  ],
+  "truncated_rank_comparisons_per_family": 261656,
+  "maximum_group_dp_states": 54144,
+  "note": "Three families: ordinary conditional-entropy covariance, escort-weighted conditional-entropy covariance, and finite full-versus-escort truncated means. Numerical searches, not universal proofs."
+}

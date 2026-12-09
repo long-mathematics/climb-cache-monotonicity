@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\cL}{\mathcal L}
+\title{Analytical audit of the CLIMB gap reductions}
+\author{Independent derivations}
+\date{11 October 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Status.}
+The identities and implications below are proved. The universal core sign is an assumption, not a theorem established by these reductions. Computational claims in the supplied notes require their original scripts and outputs or independent computation. This note does not modify or re-audit earlier finite-capacity certificates.
+
+\section{Model, homogeneity, and the derivative sign}
+Fix $1\le C<N$, positive real slot exponents $b=(b_1,\ldots,b_C)$, and a positive request exponent $\rho$. Write $B=\sum_r b_r$. For positive $p$, set
+\[
+ I=I_b(p)=\sum_{\phi:[C]\hookrightarrow[N]}w_\phi,\quad
+ w_\phi=\prod_{r=1}^C p_{\phi(r)}^{b_r},\quad
+ P_\eta=\sum_i p_i^\eta,\quad
+ G_\eta=I(b,\eta)=\sum_\phi w_\phi\sum_{j\notin\operatorname{im}\phi}p_j^\eta .
+\]
+The definition of $G_\eta$ permits any real $\eta$, including negative $\eta$. The miss and hit probabilities are
+\[
+ F=P_\rho I,\qquad M_{b,\rho}=G_\rho/F,\qquad H_{b,\rho}=1-M_{b,\rho}.
+\]
+Both numerator and denominator have degree $B+\rho$. Put
+\begin{equation}\label{eq:Q}
+ D=\sum_i\partial_{p_i},\qquad Q=F\,DG_\rho-G_\rho\,DF.
+\end{equation}
+Exactly,
+\[
+ DM=Q/F^2,\qquad DH=-Q/F^2.
+\]
+For $p_\theta=\one/N+\theta(q-\one/N)$, Euler's identity gives
+\begin{equation}\label{eq:radial}
+ \frac{d}{d\theta}H(p_\theta)
+ =-\frac1{N\theta}DH(p_\theta)
+ =\frac{Q(p_\theta)}{N\theta F(p_\theta)^2}\qquad(\theta>0).
+\end{equation}
+Thus the supplied sign convention is correct. At $\rho=1$ this is ordinary radial monotonicity of request probabilities. For $\rho\ne1$, the generalized statement dilutes the base variables $p_i$; the actual request probabilities $p_i^\rho/P_\rho$ need not follow an affine ray.
+
+For integer $b_r,\rho\ge1$, $Q$ is a polynomial with integer coefficients and degree $2(B+\rho)-1$. In ordered gaps
+\[
+ p_i=x_i+\cdots+x_N,\quad x_i\ge0\ (i<N),\quad x_N>0,
+\]
+the chain rule gives $D=\partial_{x_N}$. Nonnegative gap coefficients therefore suffice for the required pointwise sign.
+
+\section{The two-term split and its positive pair part}
+Define the state score and reward
+\[
+ V_\phi=\sum_r b_r/p_{\phi(r)},\qquad
+ h_\phi=\sum_{i\in\operatorname{im}\phi}p_i^\rho.
+\]
+Expectations below use the law $w_\phi/I$.
+\begin{proposition}\label{prop:split}
+For all positive real exponents,
+\begin{align}
+ Q&=P_\rho S+\rho I T_1,\label{eq:split}\\
+ S&=I\,DG_\rho-G_\rho\,DI-\rho I G_{\rho-1}
+    =-I^2\Cov(h_\phi,V_\phi),\label{eq:S}\\
+ T_1&=P_\rho G_{\rho-1}-P_{\rho-1}G_\rho.\label{eq:T}
+\end{align}
+The term $T_1$ is nonnegative, strictly positive for nonconstant $p$. For integer positive exponents it has nonnegative integer gap coefficients.
+\end{proposition}
+\begin{proof}
+The identities follow by using $DF=P_\rho DI+\rho P_{\rho-1}I$ and
+\[
+ DG_\rho=\sum_\phi w_\phi V_\phi(P_\rho-h_\phi)+\rho G_{\rho-1}.
+\]
+For the sign, put $J_i=\sum_{\phi:i\in\operatorname{im}\phi}w_\phi$. Since $G_\eta=P_\eta I-\sum_i p_i^\eta J_i$, pairing ordered indices gives
+\begin{equation}\label{eq:Tpair}
+ T_1=\sum_{i<j}(p_ip_j)^{\rho-1}(p_i-p_j)(J_i-J_j).
+\end{equation}
+Replacing the selected label $i$ by $j$ in its occupied slot gives
+\begin{equation}\label{eq:Jpair}
+ J_i-J_j=
+ \sum_{r=1}^C\ \sum_{\substack{\psi:[C]\setminus\{r\}\hookrightarrow
+ [N]\setminus\{i,j\}}}
+ (p_i^{b_r}-p_j^{b_r})\prod_{s\ne r}p_{\psi(s)}^{b_s}.
+\end{equation}
+Each inner sum is nonempty because $C<N$. Every factor
+$(p_i-p_j)(p_i^{b_r}-p_j^{b_r})$ is nonnegative for real $b_r>0$, strictly positive if $p_i\ne p_j$. The factor $(p_ip_j)^{\rho-1}$ remains positive if $0<\rho<1$. This proves the pointwise sign and strictness.
+
+For integer $b_r\ge1$, use
+\[
+ (p_i-p_j)(p_i^{b_r}-p_j^{b_r})
+ =(p_i-p_j)^2\sum_{a=0}^{b_r-1}p_i^{b_r-1-a}p_j^a.
+\]
+When $i<j$, $p_i-p_j=x_i+\cdots+x_{j-1}$. For integer $\rho\ge1$ every remaining exponent is nonnegative, proving the coefficient certificate.
+\end{proof}
+Integrality is needed only for this polynomial certificate, not the pair inequality.
+
+\section{Exact Abel reduction to the prefix core}
+Order $p_1\ge\cdots\ge p_N>0$. For $1\le m<N$, let
+\[
+ U_m(\phi)=|\operatorname{im}\phi\cap[m]|,\quad
+ N_m=\sum_\phi U_m(\phi)w_\phi,\quad
+ K_m=N_m DI-I DN_m.
+\]
+Then
+\begin{equation}\label{eq:core}
+ D\E U_m=-K_m/I^2,\qquad K_m=-I^2\Cov(U_m,V_\phi).
+\end{equation}
+\begin{theorem}\label{thm:prefix}
+The difficult part has the exact decomposition
+\begin{equation}\label{eq:Abel}
+ S=\sum_{m=1}^{N-1}(p_m^\rho-p_{m+1}^\rho)K_m.
+\end{equation}
+Hence pointwise $K_m\ge0$ for all prefixes implies $Q\ge0$ for every real $\rho>0$, strictly for nonconstant $p$. For integer positive exponents, gap coefficient positivity of the $K_m$ implies the same for $S$ and $Q$.
+\end{theorem}
+\begin{proof}
+Use
+\[
+ h_\phi=Cp_N^\rho+\sum_{m=1}^{N-1}(p_m^\rho-p_{m+1}^\rho)U_m(\phi)
+\]
+in \eqref{eq:S}. The factors in the sum are nonnegative, and for integer $\rho$ they are gap-positive. Strictness follows from $T_1>0$.
+\end{proof}
+The core sign controls expected prefix counts. It does not by itself imply stochastic domination of each count or of the whole cached set. It is equivalent to the first-order order of the label of an item sampled uniformly from the cache. Coefficient positivity is stronger than the pointwise sign needed in this theorem.
+
+For $C=1$, $I=P_b$, and direct pairing proves
+\[
+ K_m=b\sum_{i\le m<j}p_i^{b-1}p_j^{b-1}(p_i-p_j)\ge0.
+\]
+This proves strict generalized radial monotonicity for every real $b,\rho>0$ at capacity one. Alternatively $H=P_{b+\rho}/(P_bP_\rho)$, and log-convexity of power sums makes $P_{t-1}/P_t$ decreasing in $t$, giving $D\log H\le0$.
+
+\section{An additive-to-logarithmic derivative limit}
+\begin{lemma}[Homogeneous blow-up]\label{lem:blowup}
+Let $f$ be continuously differentiable and homogeneous of degree zero on the positive orthant. Set $f^{[k]}(x)=f(x_1^k,\ldots,x_N^k)$ and
+$\cL f(p)=\sum_i p_i\log p_i\,\partial_{p_i}f(p)$. Then
+\begin{equation}\label{eq:limit}
+ \lim_{k\to\infty}D f^{[k]}(p^{1/k})=-\cL f(p).
+\end{equation}
+Any unbounded sequence of positive integers $k$ suffices.
+\end{lemma}
+\begin{proof}
+The chain rule and Euler's identity give
+\begin{align*}
+ Df^{[k]}(p^{1/k})
+ &=k\sum_i p_i^{1-1/k}\partial_{p_i}f(p)\\
+ &=\sum_i p_i\,k(e^{-(\log p_i)/k}-1)\partial_{p_i}f(p)
+ \longrightarrow-\cL f(p).
+\end{align*}
+This is a finite-sum limit; it does not interchange differentiation with a limiting path.
+\end{proof}
+Exactly,
+\[
+ H_{kb,k\rho}(x)=H_{b,\rho}(x^k).
+\]
+Thus $Q_{kb,k\rho}\ge0$ at every positive input for an unbounded sequence of integer dilations implies $\cL H_{b,\rho}\ge0$. Along $p_i(\beta)=e^{\beta a_i}$,
+\[
+ \frac{d}{d\beta}H_{b,\rho}(p(\beta))
+ =\beta^{-1}\cL H_{b,\rho}(p(\beta))\ge0\qquad(\beta>0).
+\]
+Normalization has no effect and continuity includes $\beta=0$. The sufficient input for CLIMB is the additive theorem for dilations of both the staircase and request exponent, not only the undilated staircase theorem.
+
+The finite-path version requires normalization:
+\begin{equation}\label{eq:path}
+ \frac{(p_i^{1/k}+t)^k}{\sum_j(p_j^{1/k}+t)^k}
+ \longrightarrow
+ \frac{p_i^{1/(1+t)}}{\sum_jp_j^{1/(1+t)}}.
+\end{equation}
+Indeed $k\log(p_i^{1/k}+t)=k\log(1+t)+(\log p_i)/(1+t)+O_p(k^{-1})$, uniformly for $t$ in compact subsets of $[0,\infty)$. The divergent common factor cancels; literal unnormalized convergence is false for $t>0$. Starting from $p^{\beta_2}$ and taking $t=\beta_2/\beta_1-1$ compares arbitrary $0<\beta_1<\beta_2$.
+
+\begin{theorem}[Only dilated cores are needed]\label{thm:dilated}
+Fix positive slots $b$. Suppose all prefix core signs hold at every ordered positive input for slot vectors $kb$ along an unbounded integer sequence. Then every expected prefix count is nondecreasing along $p_i=e^{\beta a_i}$ for ordered $a$. For every real request exponent $\rho>0$, hit probability has strictly positive temperature derivative when $\beta>0$ and $a$ is nonconstant.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:blowup} to $f_m=N_m/I$ and use \eqref{eq:core}; this gives $\cL f_m\ge0$ and hence $d\E U_m/d\beta\ge0$. Let $q_i$ be inclusion probabilities and $r_i=e^{\rho\beta a_i}/\sum_j e^{\rho\beta a_j}$ the request probabilities. Then
+\[
+ \sum_i r_i' q_i
+ =\rho\sum_{i<j}r_ir_j(a_i-a_j)(q_i-q_j)>0
+\]
+for nonconstant $a$ and $\beta>0$, by \eqref{eq:Jpair}. Also
+\[
+ \sum_i r_iq_i'
+ =\sum_{m=1}^{N-1}(r_m-r_{m+1})\frac{d}{d\beta}\E U_m\ge0.
+\]
+Their sum is the hit derivative.
+\end{proof}
+
+\section{A precise noise-token criterion}
+For integer $b_r,\rho\ge1$ and fixed $z_i\ge0$, write
+\[
+ F(z+t\one)=\sum_{k=0}^{B+\rho}f_k(z)t^k,\qquad
+ G_\rho(z+t\one)=\sum_{k=0}^{B+\rho}g_k(z)t^k.
+\]
+Each factor $(z_i+t)^d$ represents $d$ labeled slot or request tokens; choosing $t$ in a token marks it as uniform noise. Then $f_k$ counts all weighted cache/request configurations with $k$ noise tokens, while $g_k$ restricts to misses. For positive signals $f_k>0$, and $g_k/f_k$ is the conditional miss probability.
+Direct multiplication and pairing give
+\begin{equation}\label{eq:noise}
+ Q(z+t\one)=\sum_{0\le j<k\le B+\rho}
+ (k-j)(f_jg_k-g_jf_k)t^{j+k-1}.
+\end{equation}
+Thus monotonicity of $g_k/f_k$ is sufficient for additive monotonicity at the chosen signal vector. Gap coefficient positivity of every cross-product in \eqref{eq:noise} is a stronger sufficient certificate for full gap positivity of $Q$. This makes precise a possible meaning of the supplied phrase \emph{coefficientwise conditional miss monotonicity}; the phrase alone does not prove these cross-products.
+
+\section{Universal local expansion and certificate checks}
+\begin{proposition}\label{prop:local}
+Let $I_0=(N)_C=N!/(N-C)!$. For $\sum_i v_i=0$,
+\begin{align}
+ H_{b,\rho}(\one+\varepsilon v)
+ &=\frac CN+\frac{\rho B(N-C)}{N^2(N-1)}
+       \varepsilon^2\sum_i v_i^2+O(\varepsilon^3),\label{eq:localH}\\
+ Q(\one+\varepsilon v)
+ &=\frac{2\rho B(N-C)I_0^2}{N-1}
+       \varepsilon^2\sum_i v_i^2+O(\varepsilon^3).\label{eq:localQ}
+\end{align}
+For each fixed positive real exponent system, radial and log-radial hit monotonicity are strict in a sufficiently small nonconstant neighborhood of uniform.
+\end{proposition}
+\begin{proof}
+At uniform, $q_i=C/N$. Let $X_j$ be the exponent assigned to item $j$, or zero if unselected. Logarithmic differentiation gives $\partial_{\log p_j}q_i=\Cov(\one_{\{i\ {\rm selected}\}},X_j)$, and uniform assignment gives
+\[
+ \left.\partial_{\log p_j}q_i\right|_{\one}
+ =\begin{cases}
+ B(N-C)/N^2,&i=j,\\
+ -B(N-C)/(N^2(N-1)),&i\ne j.
+ \end{cases}
+\]
+Consequently,
+\begin{align*}
+ q_i(\one+\varepsilon v)&=C/N+
+       \frac{B(N-C)}{N(N-1)}\varepsilon v_i+O(\varepsilon^2),\\
+ p_i^\rho/P_\rho&=1/N+(\rho/N)\varepsilon v_i+O(\varepsilon^2).
+\end{align*}
+Since both centered vectors sum to zero, $H-C/N$ is exactly their inner product. This proves \eqref{eq:localH}. By homogeneity the quadratic term at $\lambda\one+\varepsilon v$ is divided by $\lambda^2$. The operator $D$ differentiates $\lambda$ with $v$ fixed, giving the leading term of $DH$ as minus twice that in \eqref{eq:localH}. Since $F(\one)=NI_0$ and $Q=-F^2 DH$, \eqref{eq:localQ} follows. Analyticity and compactness of the centered unit sphere give uniform strict signs over directions. The expansion along $p_i=e^{\beta a_i}$ has the same quadratic coefficient with centered $a$, proving the logarithmic assertion.
+\end{proof}
+
+Symmetry and homogeneity imply that $Q$ and its first derivatives vanish on the uniform line. This excludes an expression solely as a nonnegative sum of Schur polynomials, and excludes nonnegative coefficients in original positive coordinates even after a multiplier strictly positive at uniform. It does not exclude Schur or Muirhead differences, weighted squares, or other summands vanishing at uniform. The statement that uniform vanishing rules out all Schur or P\'olya certificates is therefore too broad. Gap coordinates allow uniform zeros because $x_1=\cdots=x_{N-1}=0$ there.
+
+\section{Relation to thermal and entropy targets}
+The core route concerns $-\Cov(U_m,\sum_r b_r/p_{\phi(r)})$ in the full finite-cache model. The thermal route instead conditions on a selected set of $C$ labels. For staircase ranks,
+\[
+ L=\sum_i a_iR_i,\quad g(a)=\E_aL,\quad
+ \partial_{a_i}g=\E_aR_i+\Cov_a(R_i,L).
+\]
+Coordinatewise nonnegativity of $g$, combined with the previously proved Gale association of the unordered cache-set law, is sufficient for all-$N$ log-radial CLIMB monotonicity. For a minimum tag,
+\[
+ \partial_{a_i}g=\E R_i+\Cov(R_i,\log q_{R_i})-\Cov(R_i,H_{R_i}).
+\]
+Thus $E_{\min}:\Cov(R_i,H_{R_i})\le0$, together with the established monotone log-concave rank bound, implies the sharp half-unit thermal inequality for minimum tags. Extending to all coordinates is a separate step.
+
+These identities establish no equivalence between $E_{\min}$ and the core conjecture. A core proof would reach global hit monotonicity by a different route without proving the half-unit bound or entropy sign. The staircase thermal statement does not by itself give additive core signs for arbitrary exponents or dilated systems. Failure of a local all-exponent thermal or score-monotonicity statement therefore does not alone refute the global all-exponent core.
+
+\section{Relevance of the primary literature}
+Coester's March 2026 paper proves an additive-one bound for full-list Transposition, using a sign-eliminating injection on word tuples in additive probability gaps \cite{coester}. This is a relevant integer-exponent proof pattern. Its objective is a per-item weighted inversion bound, whereas the present core is a two-partition-function derivative. Full Transposition has exponents $(N-1,\ldots,0)$; finite CLIMB has $(C,\ldots,1,0,\ldots,0)$, coinciding only at $C=N-1$. A new injection or a demonstrated extension is required.
+
+Skandera--Soskin Theorem 3.3 characterizes bounded ratios of products of generalized submatrix permanents on totally positive matrices, with a factorial upper bound \cite{skandera}. Theorem 2.6 characterizes positive differences of balanced monomials through a Bruhat/prefix-sum criterion. Such a criterion could certify explicitly paired terms, but total positivity alone supplies neither the sharp derivative sign nor the entropy covariance sign. Their ratio theorem does not establish $Q\ge0$ or $K_m\ge0$.
+
+\begin{thebibliography}{9}
+\bibitem{coester}
+Christian Coester, \emph{Transposition is Nearly Optimal for IID List Update}, arXiv:2603.10244, 10 March 2026.
+\url{https://arxiv.org/html/2603.10244v1}.
+\bibitem{skandera}
+Mark Skandera and Daniel Soskin, \emph{Permanental inequalities for totally positive matrices}, arXiv:2406.00963, 3 June 2024.
+\url{https://arxiv.org/html/2406.00963v1}.
+\end{thebibliography}
+\end{document}

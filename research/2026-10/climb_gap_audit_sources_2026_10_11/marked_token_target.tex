@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{example}[proposition]{Example}
+\newcommand{\one}{\mathbf1}
+\DeclareMathOperator{\Cov}{Cov}
+\title{A precise marked-token injection target for the CLIMB core}
+\author{Independent reduction and obstruction audit}
+\date{11 October 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Status.}
+This note gives an exact combinatorial interpretation and cancels all
+objects whose derivative token lies outside their distinguished
+alternating path. The remaining injection is an open problem. A
+two-slot counterexample shows why it cannot be solved independently
+inside each fixed path union.
+
+\section{The core and its exact coefficient objects}
+Fix integers $1\le C<N$, $b_r\ge1$, and a prefix $[m]$, $1\le m<N$.
+Write
+\[
+ I=\sum_{\phi:[C]\hookrightarrow[N]}w_\phi,\quad
+ w_\phi=\prod_r p_{\phi(r)}^{b_r},\quad
+ U_m(\phi)=|\operatorname{im}\phi\cap[m]|,\quad
+ N_m=\sum_\phi U_m(\phi)w_\phi.
+\]
+Put $B=\sum_r b_r$, $D=\sum_i\partial_{p_i}$, and
+$K_m=N_m DI-I DN_m$. In gaps $p_i=x_i+\cdots+x_N$, one has
+$D=\partial_{x_N}$.
+
+For an injection $\phi$, let $\mathcal W(\phi)$ be the collection of
+ordered word tuples $(W_1,\ldots,W_C)$ in which $W_r$ has exactly
+$b_r$ labeled positions and each letter belongs to
+$\{\phi(r),\ldots,N\}$. Let $E_\phi(d)$ count such word tuples having
+histogram $d\in\mathbb Z_{\ge0}^N$. Then
+\[
+ E_\phi(d)=[x^d]\prod_r(x_{\phi(r)}+\cdots+x_N)^{b_r}.
+\]
+
+\begin{proposition}[Exact coefficient formula]\label{prop:coeff}
+For $|\alpha|=2B-1$,
+\begin{equation}\label{eq:coeff}
+ [x^\alpha]K_m
+ =
+ \sum_{\phi,\psi}\bigl(U_m(\phi)-U_m(\psi)\bigr)
+ \sum_{d+e=\alpha+\mathbf e_N}e_N\,E_\phi(d)E_\psi(e).
+\end{equation}
+Here $\mathbf e_N$ is the $N$th unit vector; the scalar $e_N$
+multiplying the product denotes the $N$th coordinate of histogram $e$.
+\end{proposition}
+\begin{proof}
+Expand $N_m\partial_{x_N}I-I\partial_{x_N}N_m$. In both terms the
+derivative acts on the second copy. For a second-copy monomial $x^e$,
+its derivative contributes the factor $e_N$ and lowers its histogram
+by the $N$th unit vector.
+\end{proof}
+This has the following literal signed-set interpretation. An object
+contains two injections $\phi,\psi$, one word tuple for each, and a
+distinguished occurrence of the letter $N$ in the second tuple.
+Delete that occurrence while retaining its slot and position as a
+distinguished hole. The histogram of all remaining letters is
+$\alpha$. A positive object additionally marks one item of
+$\operatorname{im}\phi\cap[m]$; a negative object instead marks one
+item of $\operatorname{im}\psi\cap[m]$. Thus
+\[
+ [x^\alpha]K_m
+ =|\mathcal B_\alpha|-|\mathcal A_\alpha|.
+\]
+A histogram-preserving injection
+$\mathcal A_\alpha\hookrightarrow\mathcal B_\alpha$ for every
+$\alpha$ would prove exactly the desired core coefficient theorem.
+There is only one derivative token, and it is always in the second
+copy. No stronger noise-minor or rectangle covariance statement is
+part of this target.
+
+\section{Canonical cancellations before the hard step}
+Form the bipartite multigraph with slot vertices $1,\ldots,C$ and
+item vertices $1,\ldots,N$. Give the edges of $\phi$ and $\psi$
+different colors. Each slot has degree two, one edge of each color;
+each item has degree at most two. Common edges count twice.
+Every nontrivial component is an alternating cycle or an alternating
+path. The endpoints of a path are item vertices, one selected only
+by $\phi$, the other only by $\psi$.
+
+\begin{proposition}[Localization of the injection problem]\label{prop:local}
+There are explicit histogram-preserving cancellations of all signed
+objects except those in which:
+\begin{enumerate}
+\item the marked item is the selected endpoint on one side of a
+cut-crossing alternating path, whose other endpoint lies on the other
+side of $[m]$; and
+\item the derivative hole lies in a slot of that same path.
+\end{enumerate}
+The remaining negative objects have their prefix endpoint selected
+by $\psi$; the remaining positive objects have it selected by $\phi$.
+\end{proposition}
+\begin{proof}
+If the marked prefix item is selected in both copies, cancel the
+positive and negative object with the same data and the same item
+mark. Otherwise the mark lies at an endpoint of an alternating path.
+
+If both endpoints lie in $[m]$, cancel by moving the mark from the
+$\psi$ endpoint to the $\phi$ endpoint, keeping all other data fixed.
+If neither endpoint lies in $[m]$, there is no mark to consider.
+Thus only cut-crossing paths remain.
+
+Suppose now that the derivative hole is outside the marked path.
+Swap the two edge colors on that path and, for each slot of the path,
+swap the entire two words at that slot between copies.
+The words have equal length $b_r$ at the same slot, and their
+alphabet constraints remain valid because each word follows the
+item label of its old edge. The hole remains in the second copy
+because its slot is outside the swapped path. The total histogram
+is unchanged.
+
+The same prefix endpoint is now selected by the opposite copy, so
+the operation pairs a negative and positive object. It is an
+involution, with the same distinguished path recovered after the
+swap. This cancels all such objects.
+\end{proof}
+
+When the derivative hole lies on the marked path, the same swap moves
+it to the first copy. It therefore fails to produce an allowed
+positive object. This is a concrete obstruction to the immediate
+involution, and isolates the required repair: a token-bumping or
+re-routing operation must restore the derivative token to the second
+copy while preserving the total histogram and all alphabet
+constraints. The fixed-path obstruction below shows that the repair
+must be allowed to change the union path or interact with other
+unions.
+
+\paragraph{Zero slots.}
+Extending an injection to a full permutation by adding $N-C$ slots
+of exponent zero gives $(N-C)!$ extensions of each injection.
+Thus the full-permutation versions of $I$ and $N_m$ are multiplied
+by $(N-C)!$, and their core by $(N-C)!^2$.
+The coefficient problem is unchanged by this positive factor.
+Derivative tokens cannot lie in the zero slots. Such slots only
+join the path endpoints when one chooses to work with full
+permutation cycles.
+
+\section{Replica identity and a fixed-path obstruction}
+Put $V_\phi=\sum_r b_r/p_{\phi(r)}$. Symmetrizing gives
+\begin{equation}\label{eq:replica}
+ K_m=\frac12\sum_{\phi,\psi}w_\phi w_\psi
+       (U_m(\phi)-U_m(\psi))(V_\psi-V_\phi).
+\end{equation}
+For a path $P$ in the union, let $i_P$ be its $\phi$-only endpoint
+and $j_P$ its $\psi$-only endpoint, and set
+\[
+ \delta U_P=\one_{\{i_P\le m\}}-\one_{\{j_P\le m\}},
+ \qquad
+ \delta V_P=\sum_{r\in P}b_r
+       \left(\frac1{p_{\psi(r)}}-\frac1{p_{\phi(r)}}\right).
+\]
+The product $w_\phi w_\psi$ is unchanged under an independent color
+flip of any component. Contributions involving different components
+therefore cancel, and \eqref{eq:replica} becomes
+\begin{equation}\label{eq:path}
+ K_m=\frac12\sum_{\phi,\psi}w_\phi w_\psi
+                   \sum_{\text{paths }P}\delta U_P\delta V_P.
+\end{equation}
+This is the real-variable counterpart of the coefficient-level
+cancellation in Proposition~\ref{prop:local}.
+
+\begin{example}[A negative contribution from a single path]\label{ex:path}
+Take $N=3$, $C=2$, $b=(2,1)$, prefix $m=1$, and injections
+\[
+ \phi=(2,3),\qquad \psi=(3,1).
+\]
+Their union is one alternating path, with endpoints $2$ and $1$.
+The two ordered replica orientations together contribute
+\begin{align}
+ &w_\phi w_\psi(U_m(\phi)-U_m(\psi))(V_\psi-V_\phi)\nonumber\\
+ &\qquad=2p_1p_2p_3^3-p_1p_2^2p_3^2-p_2^2p_3^3.\label{eq:negativepath}
+\end{align}
+At $(p_1,p_2,p_3)=(3,2,1)$ this is $-4$: explicitly,
+$w_\phi w_\psi=12$, $U_m(\phi)-U_m(\psi)=-1$, and
+$V_\psi-V_\phi=1/3$.
+In ordered gaps \eqref{eq:negativepath} equals
+\[
+ x_1x_3^4-x_1x_2^2x_3^2-x_2^3x_3^2
+        -2x_2^2x_3^3-x_2x_3^4.
+\]
+Thus neither pointwise positivity nor coefficient positivity holds
+for each fixed union path. This does not contradict the full core
+inequality, which sums over all pairs of injections.
+\end{example}
+Both polynomial expansions and the rational value in this example
+were independently checked by symbolic differentiation and exact
+substitution. The factor of $1/2$ in \eqref{eq:replica} is canceled
+by including both ordered orientations; \eqref{eq:negativepath}
+is the resulting unordered-pair contribution.
+
+\section{Why stability alone does not finish the comparison}
+The unordered selected-set measure is strongly Rayleigh at each
+fixed parameter vector. This supplies useful negative dependence and
+Gale association within that measure, but does not order an arbitrary
+one-parameter family of such measures.
+
+Here the edge-weight change under additive dilution is
+\[
+ \frac{(p_i+t)^{b_r}}{p_i^{b_r}}=(1+t/p_i)^{b_r}.
+\]
+It can be factored into a row multiplier times an item multiplier
+only when the relevant cross-ratios vanish:
+\[
+ (b_r-b_s)
+ \left(\log(1+t/p_i)-\log(1+t/p_j)\right)=0.
+\]
+For distinct exponents and distinct popularities this fails, so the
+usual column-multiplier representation is unavailable at the edge
+level. More strongly, an external-field representation of the
+selected-set law itself fails in general. For $C=2$, $N=4$, and
+$b=(2,1)$, its two-item set weights are
+$Z_{\{i,j\}}=p_ip_j(p_i+p_j)$. At $p=(1,2,3,4)$ and $t=1$, put
+$R_{ij}=Z_{\{i,j\}}(p+t\one)/Z_{\{i,j\}}(p)$. Then
+\[
+ \frac{R_{12}R_{34}}{R_{13}R_{24}}
+ =\frac{(5/3)(9/7)}{(6/4)(8/6)}=\frac{15}{14}\ne1.
+\]
+An external-field tilt would have $R_{ij}=c\,v_iv_j$ and would make
+this ratio one. Hence even this staircase deformation is not
+generally an external-field tilt of its original selected-set law.
+
+The alternative sufficient condition that the conditional
+common-dilution score be decreasing in each selected popularity also
+fails for arbitrary slots. For $b=(20,1)$, on a two-item selected set,
+let
+\[
+ Z(x,y)=x^{20}y+xy^{20},\qquad
+ s(x,y)=(\partial_x+\partial_y)\log Z(x,y).
+\]
+Direct exact differentiation gives
+\[
+ \partial_xs(1,11/10)
+ =\frac{1487458163062549536383524294636618143319}
+ {5063616153445642314736475705363381856681}>0.
+\]
+This obstructs that local score route and the corresponding immediate
+Gale likelihood-ratio comparison. It does not refute the global
+prefix inequality.
+
+Neither the cited Coester injection nor the cited
+Skandera--Soskin permanent-ratio theorem supplies the required
+histogram-preserving injection for the residual objects above.
+The exact remaining target is $K_m$ itself, allowing its signed
+objects to be matched across different union paths.
+\end{document}

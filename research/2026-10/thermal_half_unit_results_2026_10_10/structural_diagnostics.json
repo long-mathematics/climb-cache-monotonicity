@@ -1,0 +1,42 @@
+[
+  {
+    "C": 10,
+    "trials": 100,
+    "min_gradient": 0.7890535904435155,
+    "max_min_tag_entropy_cov": -0.00012427335436431705,
+    "min_rank_logconcavity_curvature": 1.6498553534916027e-05,
+    "gradient_ordering_failures": 0
+  },
+  {
+    "C": 12,
+    "trials": 60,
+    "min_gradient": 0.7316195532631992,
+    "max_min_tag_entropy_cov": -5.532986473447132e-06,
+    "min_rank_logconcavity_curvature": 1.7550595583060158e-05,
+    "gradient_ordering_failures": 0
+  },
+  {
+    "C": 16,
+    "trials": 20,
+    "min_gradient": 0.8845600197166593,
+    "max_min_tag_entropy_cov": -0.002972045189083208,
+    "min_rank_logconcavity_curvature": 1.7165755252790404e-06,
+    "gradient_ordering_failures": 0
+  },
+  {
+    "C": 18,
+    "trials": 8,
+    "min_gradient": 0.8664679798898184,
+    "max_min_tag_entropy_cov": -0.00018777134801241445,
+    "min_rank_logconcavity_curvature": 2.166421325000556e-05,
+    "gradient_ordering_failures": 0
+  },
+  {
+    "C": 20,
+    "trials": 3,
+    "min_gradient": 2.227883600790667,
+    "max_min_tag_entropy_cov": -0.08359109744168575,
+    "min_rank_logconcavity_curvature": 0.0006852167338635695,
+    "gradient_ordering_failures": 0
+  }
+]

@@ -1,0 +1,19 @@
+Validation performed 10 October 2026
+
+python verify_independent.py
+C=2: independent all-N audit PASS; 11 orbit terms, 10 Muirhead differences, 0 averaged squares.
+C=3: independent all-N audit PASS; 49 orbit terms, 60 Muirhead differences, 0 averaged squares.
+C=4: independent all-N audit PASS; 248 orbit terms, 356 Muirhead differences, 0 averaged squares.
+C=5: independent all-N audit PASS; 1360 orbit terms, 2092 Muirhead differences, 1 averaged square.
+
+python verify_saved_certificates.py
+C=3: exact all-N certificate verified; 60 Muirhead differences, 0 midpoint-convexity terms.
+C=4: exact all-N certificate verified; 356 Muirhead differences, 0 midpoint-convexity terms.
+C=5: exact all-N certificate verified; 2092 Muirhead differences, 1 midpoint-convexity term.
+C=5,N=36: exact dual obstruction to the ordinary Muirhead-difference cone verified; this is not a counterexample to the radial theorem.
+
+The numerical thermal diagnostics also completed; they are exploratory evidence.
+The PDF compiled with resolved references and no overfull boxes.
+All 10 rendered pages were visually inspected.
+
+The universal thermal-gradient inequality remains conjectural.

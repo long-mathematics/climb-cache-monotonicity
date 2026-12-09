@@ -1,0 +1,137 @@
+[
+  {
+    "C": 1,
+    "total_coefficients": 1,
+    "minimum": 1,
+    "maximum": 1,
+    "tags": [
+      {
+        "tag": 1,
+        "count": 1,
+        "minimum": 1,
+        "maximum": 1
+      }
+    ],
+    "elapsed_seconds": 0.0
+  },
+  {
+    "C": 2,
+    "total_coefficients": 10,
+    "minimum": 1,
+    "maximum": 22,
+    "tags": [
+      {
+        "tag": 1,
+        "count": 5,
+        "minimum": 1,
+        "maximum": 8
+      },
+      {
+        "tag": 2,
+        "count": 5,
+        "minimum": 3,
+        "maximum": 22
+      }
+    ],
+    "elapsed_seconds": 0.0
+  },
+  {
+    "C": 3,
+    "total_coefficients": 243,
+    "minimum": 1,
+    "maximum": 45088,
+    "tags": [
+      {
+        "tag": 1,
+        "count": 81,
+        "minimum": 1,
+        "maximum": 7212
+      },
+      {
+        "tag": 2,
+        "count": 81,
+        "minimum": 3,
+        "maximum": 24356
+      },
+      {
+        "tag": 3,
+        "count": 81,
+        "minimum": 5,
+        "maximum": 45088
+      }
+    ],
+    "elapsed_seconds": 0.0
+  },
+  {
+    "C": 4,
+    "total_coefficients": 11492,
+    "minimum": 1,
+    "maximum": 218137648516,
+    "tags": [
+      {
+        "tag": 1,
+        "count": 2873,
+        "minimum": 1,
+        "maximum": 21637231832
+      },
+      {
+        "tag": 2,
+        "count": 2873,
+        "minimum": 3,
+        "maximum": 74166377360
+      },
+      {
+        "tag": 3,
+        "count": 2873,
+        "minimum": 5,
+        "maximum": 143033480264
+      },
+      {
+        "tag": 4,
+        "count": 2873,
+        "minimum": 7,
+        "maximum": 218137648516
+      }
+    ],
+    "elapsed_seconds": 0.02
+  },
+  {
+    "C": 5,
+    "total_coefficients": 903125,
+    "minimum": 1,
+    "maximum": 47547634221742447399624,
+    "tags": [
+      {
+        "tag": 1,
+        "count": 180625,
+        "minimum": 1,
+        "maximum": 3149158149374387840120
+      },
+      {
+        "tag": 2,
+        "count": 180625,
+        "minimum": 3,
+        "maximum": 11776932948767653583956
+      },
+      {
+        "tag": 3,
+        "count": 180625,
+        "minimum": 5,
+        "maximum": 22992225592987030953972
+      },
+      {
+        "tag": 4,
+        "count": 180625,
+        "minimum": 7,
+        "maximum": 34491921549747192776888
+      },
+      {
+        "tag": 5,
+        "count": 180625,
+        "minimum": 9,
+        "maximum": 47547634221742447399624
+      }
+    ],
+    "elapsed_seconds": 2.454
+  }
+]

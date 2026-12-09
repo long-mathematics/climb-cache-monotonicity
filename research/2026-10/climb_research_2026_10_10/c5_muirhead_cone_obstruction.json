@@ -1,0 +1,71 @@
+{
+  "scope": "This obstructs only a certificate by positive linear combinations of pairwise Muirhead differences. It does not obstruct the radial inequality, which is proved by adding a single exponent-midpoint convexity term.",
+  "upper_ideal_generators": [
+    [
+      8,
+      5,
+      5,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1,
+      1
+    ],
+    [
+      10,
+      4,
+      4,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1,
+      1
+    ],
+    [
+      8,
+      5,
+      4,
+      4,
+      3,
+      2,
+      2,
+      1,
+      1,
+      1
+    ],
+    [
+      9,
+      5,
+      4,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1,
+      1
+    ]
+  ],
+  "block_functional_values": [
+    216,
+    512,
+    230,
+    18,
+    -1,
+    0
+  ],
+  "parameter": "t=N-6",
+  "polynomial_coefficients_low_to_high": [
+    216,
+    324,
+    165,
+    24,
+    -1
+  ],
+  "witness_N": 36,
+  "witness_functional_value": -3564
+}

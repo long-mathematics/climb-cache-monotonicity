@@ -1,0 +1,22 @@
+Validation record — 11 October 2026
+
+Mathematics: independent analytic audits of the split, Abel identity,
+homogeneous derivative limit, equal-exponent coefficient theorem, two-level
+coefficient theorem, noise-family obstruction, and marked-token reduction.
+The final synthesis incorporates the audited M>=2 noise restriction and
+explicit same-side path-mark cancellation.
+
+Exact computations: 384 distinct A_m/Q polynomial expansions; 5,257,004
+nonzero coefficients; no negative coefficients. Accounting recomputed and
+duplicate hashes agree. Independent obstruction verifier rerun successfully,
+including M=2..12 coefficient checks and direct rational witnesses.
+Two-level certificate independently compared with direct injection sums:
+427 cases, 2,891 prefix polynomials, 44,422 coefficients, including boundaries.
+
+Earlier baseline: independent all-N radial verifier rerun and passed C=2..5;
+thermal half-unit integer verifier rerun and passed C=1..5, all tags.
+
+PDF: 11pt LaTeX, 10 pages. Final compilation has no errors, undefined
+references, overfull/underfull boxes or LaTeX warnings. Every final rendered
+page visually inspected at 100 dpi. Sources and data packaged without caches
+or compilation artifacts. The universal claims are explicitly left open.

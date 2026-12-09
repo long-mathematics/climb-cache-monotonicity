@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ent}{\operatorname{H}}
+\title{Variational identities and an escort interpolation for the minimum-tag entropy sign}
+\author{Independent derivation and proof audit}
+\date{11 October 2026}
+\begin{document}
+\maketitle
+
+\section{Scope and notation}
+Let $C\ge2$, let $\Omega_C$ be the permutations of $1,\ldots,C$, with coordinates indexed by $0,\ldots,C-1$, and set
+\[
+ P_a(R)=Z(a)^{-1}e^{a\cdot R},\qquad
+ Z(a)=\sum_{R\in\Omega_C}e^{a\cdot R},\qquad a\in\mathbb R^C.
+\]
+Coordinate $0$ is the tag. Write $T=R_0$, $q_r=P_a(T=r)$, and
+\[
+ W_r(a)=\sum_{R:T=r}e^{a\cdot R},\quad F=\log Z,\quad F_r=\log W_r,
+ \quad H_r=\Ent(P_a(\cdot\mid T=r)).
+\]
+The full conditional entropy and its tag-field derivative are
+\[
+ G(a)=\sum_rq_rH_r,\qquad \mathcal E(a)=\Cov_a(T,H_T).
+\]
+The conjecture under investigation is $\mathcal E(a)\le0$ whenever $a_0\le a_j$ for every $j$. This note proves identities, a compactification lemma, and a special-family escort comparison. It does not prove that universal conjecture.
+
+All entropies use natural logarithms and labeled assignments. A constant added to all parameters leaves the law unchanged. We may therefore impose $a_0=0$ when discussing the minimum-tag region. The full-coordinate calculus below is performed before fixing this gauge.
+
+\section{A Gibbs elliptic identity}
+Put
+\[
+ \begin{aligned}
+ m&=\nabla F=\E R,& K&=\nabla^2F=\Cov(R),\\
+ m^r&=\nabla F_r=\E[R\mid T=r],& K_r&=\nabla^2F_r=\Cov(R\mid T=r).
+ \end{aligned}
+\]
+Here $K_r$ is a $C\times C$ matrix with zero row and column $0$. Define
+\[
+ S_2=\sum_{j=1}^Cj^2,
+ \qquad \mathcal L=\Delta+2m\cdot\nabla,
+ \qquad V_{\mathrm{cond}}=\sum_rq_r\tr K_r.
+\]
+The Laplacian is the ordinary Euclidean Laplacian in all $C$ parameter coordinates.
+
+\begin{lemma}[Entropy of a finite spherical exponential family]\label{lem:sphere}
+Let $\mathcal A$ be a finite set of vectors with $\|x\|^2=S_2$ for every $x\in\mathcal A$. Set $U(a)=\sum_{x\in\mathcal A}e^{a\cdot x}$, $f=\log U$, $\mu=\nabla f$, $J=\nabla^2f$, and $h=f-a\cdot\mu$. Then
+\[
+ \Delta U=S_2U,\qquad \tr J=S_2-\|\mu\|^2,\qquad
+ \nabla h=-Ja,
+\]
+and
+\begin{equation}\label{eq:sphericalentropy}
+ (\Delta+2\mu\cdot\nabla)h=-\tr J.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiate the finite exponential sum to obtain $\Delta U=S_2U$ and hence $\Delta f+\|\nabla f\|^2=S_2$. The gradient of $h=f-a\cdot\nabla f$ is $-Ja$. Taking its divergence gives
+\[
+ \Delta h=-\tr J-a\cdot\nabla(\tr J).
+\]
+The identity $\tr J=S_2-\|\mu\|^2$ gives $\nabla(\tr J)=-2J\mu$. Consequently
+\[
+ \Delta h=-\tr J+2a^{\mathsf T}J\mu,
+ \qquad 2\mu\cdot\nabla h=-2\mu^{\mathsf T}Ja,
+\]
+which proves \eqref{eq:sphericalentropy}.
+\end{proof}
+
+\begin{theorem}[Conditional entropy and its derivative]\label{thm:elliptic}
+For every finite $a\in\mathbb R^C$,
+\begin{align}
+ \mathcal Lq_r&=0,\label{eq:harmonic}\\
+ \partial_{a_0}G&=\mathcal E,\label{eq:tagderivative}\\
+ \mathcal LG&=-V_{\mathrm{cond}},\label{eq:Gpde}\\
+ \mathcal L\mathcal E
+ &=-\Cov(T,\tr K_T)-2(Ke_0)\cdot\nabla G\label{eq:Epde}\\
+ &=\Cov(T,\|m^T\|^2)-2(Ke_0)\cdot\nabla G.\notag
+\end{align}
+These are identities at ties as well as away from ties.
+\end{theorem}
+\begin{proof}
+Both $Z$ and $W_r$ satisfy the same equation $\Delta U=S_2U$. The quotient rule therefore gives
+\[
+ \Delta(W_r/Z)+2\nabla\log Z\cdot\nabla(W_r/Z)=0,
+\]
+proving \eqref{eq:harmonic}. We also have $\nabla q_r=q_r(m^r-m)$.
+
+Conditional on $T=r$, the factor $e^{a_0r}$ cancels from every probability. Therefore $\partial_{a_0}H_r=0$, whereas $\partial_{a_0}q_r=q_r(r-m_0)$. This proves \eqref{eq:tagderivative}.
+
+Apply Lemma~\ref{lem:sphere} to the conditional support $\{R:T=r\}$. Since $H_r=F_r-a\cdot m^r$, it gives
+\[
+ (\Delta+2m^r\cdot\nabla)H_r=-\tr K_r.
+\]
+The product rule, \eqref{eq:harmonic}, and $\nabla q_r=q_r(m^r-m)$ imply
+\begin{align*}
+ \mathcal L(q_rH_r)
+ &=q_r\bigl[-\tr K_r+2(m-m^r)\cdot\nabla H_r\bigr]
+       +2q_r(m^r-m)\cdot\nabla H_r\\
+ &=-q_r\tr K_r.
+\end{align*}
+Summation proves \eqref{eq:Gpde}.
+
+The matrix $K_r$ is independent of $a_0$, again because the conditional law is. Hence
+\[
+ \partial_{a_0}V_{\mathrm{cond}}=\Cov(T,\tr K_T).
+\]
+Differentiating the operator itself contributes $2(\partial_{a_0}m)\cdot\nabla G=2(Ke_0)\cdot\nabla G$. Thus differentiation of \eqref{eq:Gpde} proves \eqref{eq:Epde}. Finally $\tr K_r=S_2-\|m^r\|^2$ proves the alternative form.
+\end{proof}
+
+\begin{remark}[Gauge and factors]
+The functions $q_r,H_r,G,\mathcal E$ are constant in the direction $(1,\ldots,1)$. Their full Laplacians equal their Laplacians on the orthogonal gauge hyperplane. In particular the redundant translation coordinate introduces no extra factor in \eqref{eq:Epde}. At a genuine unconstrained local maximum of $\mathcal E$ modulo translation, one has $\mathcal L\mathcal E=\Delta\mathcal E\le0$.
+\end{remark}
+
+\begin{proposition}[Stationarity equations]\label{prop:stationary}
+Put $L=a\cdot R$, $h=H_T$, and $v_j(T)=\Cov(R_j,L\mid T)=(K_Ta)_j$. Then
+\begin{equation}\label{eq:stationarity}
+ \partial_{a_j}\mathcal E=\kappa(T,h,R_j)-\Cov(T,v_j(T)),
+\end{equation}
+where $\kappa(X,Y,Z)=\E[(X-\E X)(Y-\E Y)(Z-\E Z)]$.
+At an unconstrained stationary point this implies
+\begin{align}
+ \Cov(T,K_Ta)
+ &=\E[(T-\E T)(h-\E h)(m^T-m)],\label{eq:vectorstat}\\
+ \Cov(T,\Var(L\mid T))&=\kappa(T,h,L).\label{eq:radialstat}
+\end{align}
+\end{proposition}
+\begin{proof}
+Within each conditional family, $\partial_{a_j}H_r=-(K_ra)_j$. For an observable depending on $a$, differentiation of its covariance with the fixed observable $T$ yields the third cumulant with the score $R_j$, plus its explicit derivative covariance. This is \eqref{eq:stationarity}. Conditioning its third cumulant on $T$ proves \eqref{eq:vectorstat}; contraction with $a$ proves \eqref{eq:radialstat}.
+\end{proof}
+
+\section{Compactification by separated parameter blocks}
+For a minimum tag, order the remaining item labels so that
+\[
+ 0=a_0\le a_1\le\cdots\le a_{C-1},\qquad d_j=a_j-a_{j-1}\ge0.
+\]
+Write $\mathcal E_C$ when the capacity must be explicit, and set $\mathcal E_1=0$.
+
+\begin{lemma}[Uniform separation of two blocks]\label{lem:blocks}
+Fix $1\le k<C$. Suppose $d_k\to\infty$ along a sequence of ordered profiles, while $(a_0,\ldots,a_{k-1})$ converges to a finite lower profile. No boundedness condition is imposed on the upper parameters. Then
+\begin{equation}\label{eq:blocklimit}
+ \mathcal E_C(a)\longrightarrow\mathcal E_k(a_0,\ldots,a_{k-1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $A$ be the event that the lower $k$ items occupy precisely the ranks $1,\ldots,k$. For each cut $j$, put
+\[
+ S_j(R)=\sum_{i=j}^{C-1}R_i,
+ \qquad M_j=\sum_{r=j+1}^Cr.
+\]
+The energy is $\sum_jd_jS_j(R)$, and every $M_j-S_j(R)$ is a nonnegative integer. The sorted assignment attains all $M_j$ simultaneously. On $A^c$, $M_k-S_k(R)\ge1$. Comparing every assignment with this sorted assignment gives
+\begin{equation}\label{eq:unconditionalcross}
+ P_a(A^c)\le C!e^{-d_k}.
+\end{equation}
+
+For $r\le k$, condition on $T=r$. Assigning the remaining ordered item parameters to the remaining ordered ranks maximizes every suffix rank sum simultaneously. At the cut $k$ its maximal sum is still $M_k$, since $r\le k$. Thus the same comparison within the conditional space gives the bound
+\begin{equation}\label{eq:conditionalcross}
+ P_a(A^c\mid T=r)\le (C-1)!e^{-d_k},\qquad r\le k.
+\end{equation}
+Both bounds are uniform in all other parameter gaps.
+
+Conditional on $A$, the assignments in the two rank blocks are independent Gibbs assignments, by factorization of their exponential weights. The tag law is exactly the tag law of the lower $k$-item model. Conditional further on $T=r\le k$, the entropy is
+\[
+ H_r^{\mathrm{low}}+H^{\mathrm{up}}.
+\]
+The upper entropy may depend on the entire varying upper profile, but is common to all such $r$.
+
+For completeness, if a law on at most $N$ atoms gives a bad event mass $\varepsilon$, its entropy differs from its entropy conditional on the complementary good event by at most
+\[
+ h_2(\varepsilon)+\varepsilon\log N,
+\]
+where $h_2$ is binary Shannon entropy. This follows from the chain rule for the good/bad indicator and the bound $0\le H\le\log N$. Applying this observation to \eqref{eq:conditionalcross} proves uniformly for $r\le k$ that
+\[
+ H_r=H_r^{\mathrm{low}}+H^{\mathrm{up}}+o(1).
+\]
+Every conditional entropy is bounded by $\log((C-1)!)$. Equation~\eqref{eq:unconditionalcross} shows that the tag tail above $k$ vanishes and that its law below $k$ approaches the lower-block law. The common upper entropy cancels from the covariance. These statements prove \eqref{eq:blocklimit}; continuity in the finite lower profile finishes the limit.
+\end{proof}
+
+\begin{corollary}[A smallest counterexample has a finite maximizer]\label{cor:maximizer}
+Suppose $C$ is the smallest capacity for which some minimum-tag profile has $\mathcal E_C>0$. Then $\mathcal E_C$ attains a positive global maximum at a finite minimum-tag profile.
+\end{corollary}
+\begin{proof}
+The function is continuous and bounded, since ranks and conditional entropies are bounded at fixed $C$. Choose a sequence approaching its positive supremum, put $a_0=0$, and order the competitors. Pass to a subsequence for which every adjacent gap converges in $[0,\infty]$. If this sequence escapes to infinity, there is a first divergent gap $d_k$; all parameters below it have finite limits. Lemma~\ref{lem:blocks} makes the limiting value an instance of $\mathcal E_k$, with $k<C$, hence nonpositive. This contradicts the positive limiting supremum. The sequence is therefore bounded, and continuity gives a finite maximizer.
+\end{proof}
+
+\subsection{What is and is not stationary at tied minima}
+At a finite maximizer with a unique minimum, every relative competitor parameter is strictly positive. All its relative derivatives vanish; translation invariance then gives $\nabla\mathcal E=0$ in the full coordinates. Its full Hessian is negative semidefinite modulo translation, so Theorem~\ref{thm:elliptic} supplies a legitimate maximum-principle constraint.
+
+If the minimum block $I$ has size $k\ge2$, then, for the fixed tagged member $0\in I$, derivatives with respect to positive competitors vanish while derivatives with respect to zero competitors are only known to be nonpositive. Symmetry of the other members of $I$ makes the latter derivatives equal to some $B\le0$. Writing $A=\partial_{a_0}\mathcal E_0$, translation invariance gives
+\[
+ A+(k-1)B=0.
+\]
+There is no deduction that $A=B=0$. Relabeling the tag among the tied minima gives gradients with self-entry $A$ and other minimum-block entries $B$. For a perturbation $v$ and a tag selected to remain minimal, the corresponding one-sided derivative is
+\[
+ B\left(\sum_{i\in I}v_i-k\min_{i\in I}v_i\right)\le0.
+\]
+It can be a nonzero cusp derivative. Stationarity and a negative semidefinite Hessian are assured only on the stratum that keeps the minimum block tied. One must not apply the full Laplacian maximum test at such a point without an additional argument.
+
+\subsection{The remaining maximum-principle obstruction}
+At a unique-minimum positive maximizer, a contradiction would follow from a new inequality making the right side of \eqref{eq:Epde} strictly positive. The identities above do not provide that sign.
+
+In particular, the system
+\[
+ \mathcal L\nabla G+2K\nabla G=-\nabla V_{\mathrm{cond}}
+\]
+is not automatically a cooperative system: item-rank covariance can have positive off-diagonal entries. An exact example is $C=3$, $a=(0,\log8,2\log8)$, for which
+\[
+ \Cov(R_0,R_2)=\frac{104512}{26388769}>0.
+\]
+Indeed for $a=(0,\log x,2\log x)$, canceling a common $x^4$ from the six assignment weights gives denominator $D=x^4+2x^3+2x+1$, and direct summation gives
+\[
+ \Cov(R_0,R_2)=\frac{x^2(x^4-4x^3-6x^2-4x+1)}{D^2}.
+\]
+
+The covariance-trace argument in the OpenAI manuscript
+\emph{Entropy and Face Dimension of the Perfect-Matching Polytope}, Section~3,
+is a useful motivation. There stationarity of a separable entropy deficit cancels acceleration terms, leaving an explicit covariance trace. Here stationarity of a derivative of conditional entropy does not cancel the $\nabla G$ term in \eqref{eq:Epde}. The present note imports no theorem about that sign from the manuscript.
+
+\section{Independent audit of the escort interpolation}
+Return to the original minimum-tag parametrization: fixed $b_j\ge0$, inverse temperature $\beta>0$, and
+\[
+ Z_r(\theta)=\operatorname{per}(e^{\theta b_js})_{j,\ s\in[C]\setminus\{r\}},
+ \qquad H_r(\theta)=\log Z_r(\theta)-\theta\partial_\theta\log Z_r(\theta).
+\]
+For fixed $\alpha\ge1$ and $1\le t\le\alpha$, define
+\begin{equation}\label{eq:interpolation}
+ p_t(r)=\frac{Z_r(t\beta)^{\alpha/t}}{\sum_s Z_s(t\beta)^{\alpha/t}}.
+\end{equation}
+Then $p_1$ is the order-$\alpha$ escort of the tag law at $\beta$, and $p_\alpha$ is the physical tag law at $\alpha\beta$.
+
+\begin{proposition}[Exact interpolation derivative]\label{prop:interpolation}
+For every function $f:[C]\to\mathbb R$ independent of $t$,
+\begin{equation}\label{eq:interpolationderivative}
+ \frac{d}{dt}\E_{p_t}f(R)
+ =-\frac{\alpha}{t^2}\Cov_{p_t}(f(R),H_R(t\beta)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The logarithmic derivative of the unnormalized weight is
+\begin{align*}
+ \frac{d}{dt}\left[\frac\alpha t\log Z_r(t\beta)\right]
+ &=-\frac\alpha{t^2}\log Z_r(t\beta)
+      +\frac{\alpha\beta}{t}\partial_\theta\log Z_r(t\beta)\\
+ &=-\frac\alpha{t^2}H_r(t\beta).
+\end{align*}
+Differentiating normalized finite weights converts this to the covariance in \eqref{eq:interpolationderivative}.
+\end{proof}
+
+\begin{remark}[The strength of a sufficient hypothesis]
+To deduce an increasing-concave comparison along the whole path from \eqref{eq:interpolationderivative}, it suffices to know
+\[
+ \Cov_{p_{\theta,\gamma}}(f(R),H_R(\theta))\le0,
+ \qquad p_{\theta,\gamma}(r)\propto Z_r(\theta)^\gamma,
+\]
+for all $\theta>0$, $\gamma\ge1$, and increasing concave $f$. This is a strengthened conjecture, not a consequence of the original sign with $\gamma=1$ and $f(r)=r$. Conversely, an endpoint comparison differentiated at $\alpha=1$ recovers the $\gamma=1$ condition, but does not by itself recover the conditions at every $\gamma>1$.
+\end{remark}
+
+\subsection{Increasing-concave extension of the interval lemma}
+For a function on $[C]$, ``increasing concave'' means that its successive increments are nonnegative and nonincreasing. Weak monotonicity is allowed.
+
+\begin{lemma}[Conditioning on a right-centered interval]\label{lem:icvinterval}
+Let $q$ be a positive nonincreasing law on $[C]$. If the nonempty interval $I=[a,b]$ satisfies $a+b\ge C+1$, then for every increasing concave $f$,
+\[
+ \E_q[f(R)\mid R\in I]\ge\E_qf(R).
+\]
+If $q$ is strictly decreasing, $I$ is proper, and $f$ is nonconstant, the inequality is strict.
+\end{lemma}
+\begin{proof}
+First, the conditional mean on $I$ is at least the full mean. A short proof is as follows. Pair ranks around $M=(C+1)/2$. At radius $x$, the pair mean is
+\[
+ M-x\frac{q_{M-x}/q_{M+x}-1}{q_{M-x}/q_{M+x}+1}.
+\]
+As $x$ increases, the ratio is nondecreasing and at least one, so this pair mean is nonincreasing. Removing outer symmetric pairs cannot lower the mean. For $a\le M$, first condition on $[a,C+1-a]$, and then adjoin any extra rightmost ranks up to $b$; those ranks exceed $M$ and cannot lower the mean. For $a>M$ the result is immediate. With strictly decreasing $q$ and proper $I$, this mean inequality is strict.
+
+Write $F_j=P_q(R\le j)$, let $F_j^I$ be the conditional CDF, and put $D_j=F_j^I-F_j$. Before $a$ this difference is negative; between $a$ and $b$ it has the form
+\[
+ D_j=\frac{(1-p)F_j-F_{a-1}}p,
+ \qquad p=P_q(R\in I),
+\]
+and is nondecreasing; from $b$ onward it is nonnegative. Thus it changes sign at most once, from negative to positive. The mean inequality gives
+\[
+ \sum_{j=1}^{C-1}D_j=\E_qR-\E_q[R\mid I]\le0.
+\]
+Every partial sum $\sum_{j=1}^{k-1}D_j$ is therefore nonpositive: it first decreases, then increases toward a nonpositive final value. Equivalently,
+\[
+ \E_q[\min(R,k)\mid I]-\E_q\min(R,k)
+ =-\sum_{j=1}^{k-1}D_j\ge0,\qquad 2\le k\le C.
+\]
+Every increasing concave function on $[C]$ is a constant plus a nonnegative linear combination of these capped rank functions. This proves the claim. In the strict case the final partial sum is negative and the first difference is negative (a proper such interval has $a\ge2$). All displayed capped-rank inequalities are strict, and every nonconstant increasing concave function has at least one positive coefficient in that representation.
+\end{proof}
+
+\begin{corollary}[Layer cake]\label{cor:icvlayer}
+Suppose $\Delta_r\ge0$ and every nonempty strict superlevel set $\{r:\Delta_r>s\}$, $s\ge0$, is a right-centered interval as in Lemma~\ref{lem:icvinterval}. Then
+\[
+ \Cov_q(f(R),\Delta_R)\ge0
+\]
+for every increasing concave $f$. If $q$ is strictly decreasing, $f$ is nonconstant, $\Delta$ is nonzero, and $\Delta_1=\Delta_C=0$, the inequality is strict.
+\end{corollary}
+\begin{proof}
+Use the finite layer-cake identity
+\[
+ \Cov_q(f(R),\Delta_R)
+ =\int_0^\infty P_q(\Delta_R>s)
+ \bigl(\E_q[f(R)\mid\Delta_R>s]-\E_qf(R)\bigr)\,ds.
+\]
+Lemma~\ref{lem:icvinterval} supplies the sign and strictness.
+\end{proof}
+
+\begin{corollary}[One higher competitor: all positive escorts]\label{cor:onehighescort}
+Let $C\ge3$, $u\ge0$, $d>0$, and let the tagged parameter be $0$ with competitors $(u,\ldots,u,u+d)$. For every $\theta>0$, every $\gamma>0$, and every nonconstant increasing concave $f$,
+\[
+ \Cov_{p_{\theta,\gamma}}(f(R),H_R(\theta))<0.
+\]
+Consequently, when $\alpha>1$ and $\beta>0$, the physical tag law at $\alpha\beta$ strictly dominates the order-$\alpha$ escort of the law at $\beta$ against every such test function, and \eqref{eq:interpolation} is strictly increasing against each test throughout $[1,\alpha]$.
+\end{corollary}
+\begin{proof}
+The previously proved one-higher-competitor entropy formula gives $\Delta_r=H_1-H_r\ge0$, with positive interior deficits and zero endpoint deficits, and all its nonempty strict superlevel sets are right-centered intervals. The relevant facts can be seen from the auxiliary geometric categorical probabilities $p_j=e^{\theta d j}/S$: after deleting category $r$, its entropy is
+\[
+ h(r)=\frac{h_0+p_r\log p_r}{1-p_r}+\log(1-p_r),
+\]
+up to the common label entropy. Its continuous derivative is $h'(x)=g(x)(x-\mu)$ with $g(x)>0$ strictly increasing and $\mu>(C+1)/2$; endpoint equality and the reflection argument in the established one-high proof place all deficit intervals to the right of center.
+
+The tag cofactor has the form
+\[
+ Z_r(\theta)\propto e^{-\theta u r}(S-e^{\theta d r}),
+\]
+which is strictly decreasing in $r$. Raising it to any positive power $\gamma$ preserves strict decrease. Corollary~\ref{cor:icvlayer} now gives the covariance sign. Apply Proposition~\ref{prop:interpolation} with $\theta=t\beta$ and $\gamma=\alpha/t$ to obtain the interpolation conclusion.
+\end{proof}
+
+\section{Audit conclusions}
+The elliptic calculation uses ordinary parameter derivatives; the factor $2$ comes from the product rule and from differentiating $\|\nabla F\|^2$. The block limit is uniform in unbounded upper parameters because it uses finite-state entropy continuity rather than energy derivatives. The finite-maximizer result requires induction over all smaller capacities, and permits a tied-minimum maximizer. At ties, the full Laplacian maximum test is not automatic.
+
+The escort derivative has factor $-\alpha/t^2$ exactly; its entropy is evaluated at $t\beta$, with the current escort exponent $\alpha/t$. The interval argument requires concave increasing test functions; it does not give the order for arbitrary increasing functions. Its one-high consequence holds for every positive escort exponent, but strictness requires $C\ge3$, $d>0$, positive temperature, and a nonconstant test function. The endpoint comparison is an equality when $\alpha=1$. Equal competitors have constant conditional entropy and hence zero covariance.
+\end{document}

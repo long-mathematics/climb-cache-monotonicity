@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\begin{document}
+\title{A strict high-temperature minimum-tag entropy inequality}
+\author{Working derivation}
+\date{}
+\maketitle
+
+Let $C\ge3$, $n=C-1$, and fix a tag whose parameter has been translated
+to zero. Write $b_1,\ldots,b_n$ for the remaining parameters, and let
+$q_r(\beta)$ and $H_r(\beta)$ denote respectively the tagged-rank
+probability and the Shannon entropy of the conditional remaining
+assignment, under Gibbs weights
+$\exp(\beta\sum_{j=1}^n b_jR_j)$. All logarithms are natural.
+Set
+\[
+ \mu=\frac1n\sum_j b_j,\qquad
+ c_j=b_j-\mu,\qquad B_k=\sum_j c_j^k.
+\]
+
+\begin{theorem}
+For every fixed competitor profile,
+\[
+ \Cov_{q(\beta)}(R,H_R(\beta))
+ =-\frac{C(C+1)}{360}
+ \bigl[(C+2)\mu B_2+(C+1)B_3\bigr]\beta^3
+ +O(\beta^5).
+ \tag{1}
+\]
+If all $b_j\ge0$ and the competitors are not all equal, the coefficient
+inside the minus sign is strictly positive. Consequently there exists
+$\varepsilon>0$, depending on the fixed profile, such that
+\[
+ \Cov_{q(\beta)}(R,H_R(\beta))<0
+ \qquad (0<\beta<\varepsilon).
+\]
+If the competitors all have the same parameter, the covariance is
+identically zero for every $\beta$.
+\end{theorem}
+
+\begin{proof}
+Put $z_r=r-(C+1)/2$, and write $\mathbb E_0$ for averaging uniformly
+over the $C$ possible deleted ranks. The first-order tagged-rank
+expansion is
+\[
+ q_r(\beta)=\frac1C\bigl(1-\beta\mu z_r\bigr)+O(\beta^2).
+ \tag{2}
+\]
+Indeed, the uniform conditional mean energy after deleting rank $r$
+is $\mu(C(C+1)/2-r)$.
+
+For a rank set $s_1,\ldots,s_n$, let
+$t_k=s_k-n^{-1}\sum_\ell s_\ell$ and $S_k=\sum_\ell t_\ell^k$.
+For a uniform random permutation $\pi$,
+\[
+ \kappa_2\!\left(\sum_j c_js_{\pi(j)}\right)
+       =\frac{B_2S_2}{n-1},
+ \qquad
+ \kappa_3\!\left(\sum_j c_js_{\pi(j)}\right)
+       =\frac{nB_3S_3}{(n-1)(n-2)}\quad(n\ge3).
+ \tag{3}
+\]
+These identities follow by expanding the powers and using
+$\sum_jc_j=\sum_kt_k=0$. In particular, the third-moment terms for
+three distinct indices use
+$\sum_{i,j,k\text{ distinct}}c_ic_jc_k=2B_3$.
+For $n=2$, the energy distribution is symmetric, so its third cumulant
+and $B_3$ both vanish.
+
+For the full rank set $1,\ldots,C$ with rank $r$ deleted, let
+$V=(C^2-1)/12$ and $S=C V$. The remaining rank set has mean
+$(C+1)/2-z_r/n$, and its second and third central sums are
+\[
+ S_{2,r}=S-\frac{C}{n}z_r^2,
+ \qquad
+ S_{3,r}=\frac{3S}{n}z_r
+          -\frac{C(C+1)}{n^2}z_r^3.
+ \tag{4}
+\]
+If $L_r(\beta)$ is the conditional log partition function, then
+$H_r=L_r-\beta L_r'$. The cumulant expansion therefore gives
+\[
+ H_r(\beta)=\log(n!) +\beta^2 A_r+\beta^3D_r+O(\beta^4),
+ \tag{5}
+\]
+where
+\[
+ A_r=-\frac{B_2}{2(n-1)}S_{2,r},\qquad
+ D_r=-\frac{nB_3}{3(n-1)(n-2)}S_{3,r}\quad(n\ge3).
+\]
+For $n=2$, set $D_r=0$.
+
+Since $A_r$ is even in $z_r$, the uniform $\beta^2$ covariance vanishes.
+Equations (2)--(5), including the first-order change of the mean rank,
+show that the coefficient of $\beta^3$ is
+\[
+ -\mu\Cov_0(z_R^2,A_R)+\mathbb E_0[z_RD_R].
+ \tag{6}
+\]
+The needed uniform rank moments are
+\[
+ \mathbb E_0z_R^2=\frac{C^2-1}{12},\qquad
+ \mathbb E_0z_R^4=\frac{(C^2-1)(3C^2-7)}{240}.
+\]
+Substitution into (6) yields respectively
+\[
+ -\frac{C(C+1)(C+2)}{360}\mu B_2,
+ \qquad
+ -\frac{C(C+1)^2}{360}B_3,
+\]
+which proves the cubic coefficient in (1). The same formula holds
+for $n=2$, where $B_3=0$.
+
+The covariance is real analytic in $\beta$. Reflecting all ranks by
+$R_j\mapsto C+1-R_j$ identifies the $-\beta$ distribution with the
+reflected $\beta$ distribution. Its conditional entropies reflect
+as well. Hence the covariance is odd in $\beta$, which upgrades the
+remainder to $O(\beta^5)$.
+
+Finally,
+\[
+ (C+2)\mu B_2+(C+1)B_3
+   =\mu B_2+(C+1)\sum_j b_j(b_j-\mu)^2.
+ \tag{7}
+\]
+For nonnegative competitors the right-hand side is nonnegative.
+If they are not all equal, $B_2>0$ and $\mu>0$, so it is strictly
+positive. For equal competitors every conditional assignment is
+uniform on $n!$ states, and its entropy is independent of the deleted
+rank, proving the equality assertion.
+\end{proof}
+
+\begin{theorem}[Uniform neighborhood of equal positive competitors]
+Fix $C\ge3$ and $0<B_-\le B_+<\infty$. There is a number
+$\delta>0$ such that, for every $B\in[B_-,B_+]$, every vector $c$ with
+$\sum_jc_j=0$ and $\sum_jc_j^2=1$, and every $0<|\varepsilon|<\delta$,
+the profile $b_j=B+\varepsilon c_j$ is nonnegative and satisfies the
+strict entropy covariance inequality at inverse temperature one.
+More precisely, uniformly over this compact set of $B,c$,
+\[
+ \Cov(R,H_R)
+ =\frac{C\varepsilon^2}{2(C-1)(C-2)}
+    \Cov_{g_B}(R,z_R^2)+O(|\varepsilon|^3),
+ \qquad
+ g_B(r)=\frac{e^{-Br}}{\sum_{s=1}^C e^{-Bs}},
+ \tag{8}
+\]
+and $\Cov_{g_B}(R,z_R^2)<0$ whenever $B>0$.
+\end{theorem}
+\begin{proof}
+At $\varepsilon=0$, all conditional assignment entropies equal
+$\log(n!)$, and the tagged-rank distribution is $g_B$. Since
+$\sum_jc_j=0$, the uniform conditional mean of the perturbing energy
+vanishes for every deleted rank. Therefore $q_r=g_B(r)+O(\varepsilon^2)$.
+The second-cumulant calculation already proved gives
+\[
+ H_r=\log(n!)-\frac{\varepsilon^2}{2(n-1)}
+       \left(S-\frac Cn z_r^2\right)+O(|\varepsilon|^3),
+\]
+which yields (8). All Gibbs probabilities involved are finite sums of
+analytic functions with positive denominators. Their derivatives on
+the displayed compact set of parameters are bounded, so the remainder
+is uniform in $B,c$.
+
+To establish its sign, use the symmetry of the un-tilted rank set about
+zero and put $Y=|z_R|$. Under $g_B$, the probability weights for the
+distinct values of $Y$ are proportional to their un-tilted multiplicities
+times $\cosh(BY)$. Differentiating their expectation gives
+\[
+ \frac{d}{dB}\mathbb E_{g_B}z_R^2
+   =\Cov\bigl(Y^2,Y\tanh(BY)\bigr)>0.
+\]
+Both functions of $Y$ are strictly increasing on its distinct
+nonnegative support values when $B>0$, and there are at least two such
+values for $C\ge3$. On the other hand, differentiating the original
+exponential tilt shows
+\[
+ \frac{d}{dB}\mathbb E_{g_B}z_R^2
+    =-\Cov_{g_B}(R,z_R^2).
+\]
+The negative leading coefficient in (8) is bounded away from zero on
+$B\in[B_-,B_+]$. The uniform remainder therefore gives a common
+$\delta$ for strict negativity; reducing it to at most $B_-/2$ also
+ensures $b_j\ge0$, since $|c_j|\le1$.
+\end{proof}
+
+\paragraph{Scope.}
+This proves the entropy covariance conjecture in a neighborhood of
+infinite temperature for every fixed minimum-tag profile, and in a
+uniform neighborhood of the equal-competitor line separated from the
+tag. It does not provide a uniform temperature range for all profiles,
+an all-temperature theorem, or the global escort comparison.
+\end{document}

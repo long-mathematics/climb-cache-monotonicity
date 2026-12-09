@@ -1,0 +1,99 @@
+Entropy-minimum stress tests, October 11, 2026
+
+Status: no counterexample to Cov_q(R,H_R)<=0 for a minimum tag was found.
+No counterexample to the stronger global escort mean comparison was found.
+All search statements below are numerical diagnostics, not universal proofs.
+
+Independent implementations and checks
+  - Build from this directory with:
+      g++ -O3 -std=c++17 -shared -fPIC group_entropy.cpp -o group_entropy_kernel.so
+  - Existing full subset DP: thermal_half_unit_work/thermal_dp.py.
+  - New group-count DP: group_entropy.cpp, group_entropy.py. Complexity
+    O(K product_j(count_j+1)); it sums multiset words and omits a constant
+    label entropy, which cancels from every tested covariance.
+  - 150 comparisons to the original full subset DP, maximum q/H error
+    1.7763568394002505e-15.
+  - Independent unnormalized arbitrary-precision group DP:
+    high_precision_group.py, used on wrong-sign roundoff cases.
+  - Direct finite group-word enumeration with 60-digit outward intervals:
+    verify_pair_intervals.py, used to establish failures of shape lemmas.
+
+Random clustered search (search_clusters.py)
+  - 12,000 seeded profiles, C=3..70, 2/3/4 groups in 4006/3965/4029 cases.
+  - First competitor group at zero in 7,801 profiles; otherwise a common
+    nonnegative shift was added (actual maximum 3.1582504998318743).
+  - Actual total competitor spread: .031626021891756145..15.829042463076608.
+  - Every profile also tested beta=1.0316380550865452..32.61983454806873,
+    comparing mean rank under q(beta*a) with mean under q(a)^beta normalized.
+  - Largest apparent positive entropy covariance: +1.0304654494498673e-20.
+    Independent 120-digit reevaluation gives -1.1129655000796830892e-29.
+  - Most negative apparent escort difference: -5.560015891578128e-16.
+    Independent 150-digit reevaluation gives +6.7924795954972497567e-27.
+  - Largest apparent entropy endpoint excess was 8.881784197001252e-16.
+  - Complete best-case records: random_clusters.json.
+  - Exact sample counts/ranges: search_metadata.json.
+  - Decimal inputs and arbitrary-precision near-zero results:
+    nearzero_high_precision.json.
+
+Targeted optimizations
+  - 12 initial normalized-covariance optimizations of 2..4 groups; all
+    remained negative and mostly moved to the smallest allowed gap.
+    Results: optimized_clusters.json.
+  - To avoid that degeneracy, 40 fixed-spread optimizations were run at
+    spreads .3,1,3,10. They used strongly skewed counts including
+    (1,3,100), (1,100,3), (1,1,300), and (2,30,2,30). Interior group
+    positions and a weak common shift in [0,2/C] were optimized.
+  - 56,273 objective evaluations; every returned optimum was negative.
+  - Largest returned raw covariance: -0.0004841812565635603.
+  - Largest normalized covariance Cov / E_q|H1-H_R|: -0.09340129929512951
+    at counts (1,3,100), parameters approximately (0,.1405716,10),
+    covariance -0.000574619736386892, mean rank 2.7907969353890323.
+  - Results: skew_optimized.json; script search_skew_and_pairs.py.
+
+Shape obstructions (interval checked, not just rounded outputs)
+  1. C=8, tag0, competitors (0,0,0,.05,.1,.1,.1). H is exactly symmetric,
+     but the mirrored pair ranks (2,7) contributes negatively to the
+     deficit covariance:
+       q2(2-m)(H1-H2)+q7(7-m)(H1-H7)
+       = -0.00010472960857473859182868103119311313...
+     The total entropy covariance remains -0.00145455424556558...
+     Thus favorable contributions cannot be demanded pair by pair.
+     The same obstruction is proved analytically near t=0 in
+     high_temperature_proof.tex.
+  2. C=7, competitors (0,0,3,3,6,6.1), centered third sum B3=.9605555...>0.
+     The normalized deficits d_r/[(r-1)(C-r)] for r=2..6 are
+       .00319086151947, .02531110287850, .00321895220880,
+       .02439264704113, .00363263602933.
+     They have multiple rises and falls despite nonzero skewness.
+     Hence the proposed normalized-deficit monotonicity is unavailable.
+  - Input and diagnostic records: pair_obstructions.json.
+  3. The stronger claim Cov(R,1{H_R<=h})>=0 for every entropy threshold h
+     is false already at C4. Take the full vector
+       (0,0,log(11/10),log(11/10)), with the first coordinate tagged.
+     Exactly q=(40051,37741,35410,33100)/146302 and mean=354163/146302.
+     At h=17847/10000, the threshold event is exactly {R=2}, as verified
+     by70-digit outward intervals for the full labeled entropies. Thus
+       Cov(R,1{H_R<=h})=-2323298219/21404275204<0.
+     The actual entropy covariance is still -0.0000742053840352761...
+     Standalone verifier/data: threshold_counterexample.py/.json.
+
+Rigorous asymptotic results (separate from the searches)
+  - high_temperature_proof.tex gives the all-C cubic expansion with a
+    manifestly nonnegative coefficient for a minimum tag, so every fixed
+    nonconstant minimum-tag ray satisfies the entropy inequality near0.
+    Exact rational moments from direct enumeration pass311 checks in C2..5.
+    The same file proves local stability around every equal-competitor
+    profile with common gap m>0, by an explicit negative quadratic term
+    and a cosh-tilt covariance argument.
+  - low_temperature_tied_proof.tex gives the precise large-t expansion
+    -[(k-1)/(2k)](td+1)exp(-td) for a tied minimum block of size k>=2,
+    including the tag, with a strictly positive next parameter gap d.
+    Requested independent high-precision checks use128..988 decimal digits
+    and are saved in low_temperature_checks.json. For (0,0,1,1,1), the
+    actual/leading ratio at t30 is .9999999999997208. For the slow upper
+    block (0,0,0,1,1.01,2), the ratio is .8333100347 at t100,
+    .9556322193 at t300, and .9999551483546 at t1000. Convergence need not
+    be monotone at moderate temperatures. These checks are not the proof.
+
+No conclusion here proves the all-temperature E_min conjecture or the
+all-coordinate thermal half-unit inequality.

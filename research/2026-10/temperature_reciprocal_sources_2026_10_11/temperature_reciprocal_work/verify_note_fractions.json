@@ -1,0 +1,15 @@
+{
+  "local_defect_exponential": "729/644",
+  "local_derivative_over_log4": "-313/13041",
+  "capped_mean_differences": [
+    "336/9095",
+    "656/9095",
+    "572/9095"
+  ],
+  "finite_defect_exponential": "617463/656903",
+  "fixed_background_ratio": "70667/40670",
+  "fixed_derivative_over_log10": "119999022/287402689",
+  "fixed_derivative_upper_bound": "299997555/287402689",
+  "fixed_defect_lower_bound": "119988/111337",
+  "note": "All quantities checked using exact rational arithmetic; log bounds are proved in the note."
+}

@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\title{An obstruction to averaging competitor parameters}
+\author{Working proof for independent audit}
+\date{}
+\maketitle
+
+For the Gibbs law on the six permutations of $(1,2,3)$, let
+\[
+ g(a)=\mathbb E_a\sum_j a_jR_j,
+ \qquad d_i(a)=\partial_{a_i}g(a).
+\]
+
+\begin{proposition}
+The function $d_1$ is not convex in the competitor parameters, even
+when the tagged parameter is strictly smaller than both competitors.
+In particular, for every sufficiently small nonzero $h$,
+\[
+ d_1(0,4+h,4-h)<d_1(0,4,4).
+\]
+Thus averaging two competitors at a fixed mean need not decrease the
+thermal derivative.
+\end{proposition}
+\begin{proof}
+Write $a=(0,m+h,m-h)$. The exact three-rank partition formula gives
+\[
+ d_1(0,m+h,m-h)=2-\partial_m q(m,h),
+\]
+where
+\[
+ q(m,h)=h\tanh h+
+ \frac{m\sinh m+h k'(h)}{\cosh m+k(h)},
+ \qquad k(h)=\frac{\cosh2h}{2\cosh h}.
+\]
+For fixed $m$, put $c=\cosh m$, $s=\sinh m$, and $D=c+1/2$.
+The expansions
+\[
+ k(h)=\tfrac12+\tfrac34h^2+O(h^4),\qquad
+ hk'(h)=\tfrac32h^2+O(h^4),\qquad
+ h\tanh h=h^2+O(h^4)
+\]
+give
+\[
+ q(m,h)=\frac{ms}{D}
+ +h^2\left(1+\frac{3}{2D}-\frac{3ms}{4D^2}\right)+O(h^4).
+\]
+Consequently
+\[
+ \left.\partial_h^2 d_1(0,m+h,m-h)\right|_{h=0}
+ =\frac{3}{2D^3}
+ \left[3s(c+\tfrac12)+m(2-c^2+\tfrac12c)\right].
+ \tag{1}
+\]
+At $m=4$, the bracket in (1) is strictly smaller than
+\[
+ 3c(c+\tfrac12)+4(2-c^2+\tfrac12c)
+ =-c^2+\tfrac72c+8<0.
+\]
+Here $\sinh4<\cosh4=c$, while
+$c>1+4^2/2=9$; the final quadratic is negative and decreasing for
+$c\ge9$. Thus the second derivative in (1) is negative. The first
+derivative in $h$ vanishes at zero by symmetry, so the asserted strict
+inequality follows for sufficiently small nonzero $h$. For $|h|<4$,
+the tagged parameter $0$ is still strictly minimal.
+\end{proof}
+
+\paragraph{Scope.}
+This disproves a direct Jensen argument or a rule that repeatedly
+averages competitors while keeping their mean fixed. It does not
+disprove the half-unit bound, nor the weaker conjecture that a global
+minimum over both the competitor mean and their dispersion occurs at
+tied competitors.
+\end{document}

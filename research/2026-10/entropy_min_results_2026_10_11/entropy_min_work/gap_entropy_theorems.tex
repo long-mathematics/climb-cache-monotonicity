@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Entropy under widening a rank gap: proved regions and obstructions}
+\author{Independent CLIMB entropy analysis}
+\date{11 October 2026}
+\begin{document}
+\maketitle
+
+\section{Setup and status}
+Let $b_1\le\cdots\le b_n$ be item parameters, $s_1\le\cdots\le s_n$ ordered rank values, and
+\[
+ P_{\beta,b,s}(\sigma)=Z^{-1}\exp\!\left(\beta E(\sigma)\right),
+ \qquad E(\sigma)=\sum_{j=1}^n s_jb_{\sigma(j)},\qquad \beta>0.
+\]
+The items are labeled even when their parameters coincide. Let $H(b,s;\beta)$ be the Shannon entropy of this distribution. Fix $k\in\{1,\ldots,n-1\}$ and widen the gap after position $k$ by replacing $s_j$ by $s_j+t\mathbf1_{j>k}$, $t\ge0$. Put
+\[
+ T_k(\sigma)=\sum_{j>k}b_{\sigma(j)}.
+\]
+Differentiating finite sums gives
+\begin{equation}\label{eq:derivative}
+ \frac{dH}{dt}=-\beta^2\Cov(E,T_k).
+\end{equation}
+The conjecture that this derivative is nonpositive for every $b,s$ remains unproved here. The results below establish it for two-valued $b$, and give an explicit general low-temperature region. They do not prove the all-temperature minimum-tag entropy covariance conjecture.
+
+\section{All temperatures for two-valued competitors}
+\begin{lemma}\label{lem:binary}
+Let $X\in\{0,1\}^n$ have fixed sum $h$, with probability proportional to $\prod_jw_j^{X_j}$ for positive $w_j$. Then $\Cov(X_j,X_l)\le0$ whenever $j\ne l$, with strict inequality if $0<h<n$.
+\end{lemma}
+\begin{proof}
+For distinct $j,l$, let $e_r$ be the degree-$r$ elementary symmetric polynomial in the $n-2$ other weights; take $e_0=1$ and $e_r=0$ outside its natural range. Writing $Z$ for the degree-$h$ elementary symmetric polynomial in all weights, direct expansion gives
+\[
+ \Cov(X_j,X_l)=\frac{w_jw_l}{Z^2}
+       \left(e_{h-2}e_h-e_{h-1}^{\,2}\right)\le0.
+\]
+For completeness, $e_r^2\ge e_{r-1}e_{r+1}$ follows coefficientwise: a monomial with $r-m$ squared variables and $2m$ variables to the first power has coefficients $\binom{2m}{m}$ and $\binom{2m}{m-1}$ respectively, the first larger. The boundary conventions cover $h=1,n-1$. For positive weights and $0<h<n$, the difference is strictly positive.
+\end{proof}
+
+\begin{theorem}\label{thm:binary}
+Suppose the competitors take at most two distinct values. For every ordered rank vector $s$, every inverse temperature $\beta>0$, and every cut $k$, widening the gap at that cut cannot increase $H$. If there are two distinct values, both occur, and at least one strict rank inequality crosses the cut, the entropy derivative is strictly negative.
+\end{theorem}
+\begin{proof}
+Write $b_j\in\{u,v\}$, $d=v-u>0$, and let $h$ be the number of items at value $v$. Let $X_j$ indicate that slot $j$ contains a $v$-item. Every occupancy vector has the same number $h!(n-h)!$ of labeled assignments. Thus
+\[
+ P(X)\propto\prod_j\exp(\beta d s_j)^{X_j},\qquad\sum_jX_j=h.
+\]
+The extra labeled entropy $\log(h!(n-h)!)$ is constant. Put $C_{jl}=\Cov(X_j,X_l)$. Since $\sum X_j$ is fixed, $\sum_l C_{jl}=0$. Expanding and canceling the terms with both indices above the cut yields the exact identity
+\begin{align*}
+ \Cov\!\left(\sum_j s_jX_j,\sum_{j>k}X_j\right)
+ &=\sum_{j>k,\,l\le k}(s_j-s_l)(-C_{jl})\ge0.
+\end{align*}
+By Lemma~\ref{lem:binary}, every summand is nonnegative. Also,
+\[
+ \Cov(E,T_k)=d^2\Cov\!\left(\sum_j s_jX_j,\sum_{j>k}X_j\right).
+\]
+Equation~\eqref{eq:derivative} gives the conclusion, including strictness.
+\end{proof}
+
+\begin{corollary}\label{cor:binaryendpoint}
+In the consecutive-rank CLIMB model on $\{1,\ldots,C\}$, suppose the $n=C-1$ competitors of a tagged item take at most two parameter values. Their conditional entropies satisfy $H_r\le H_1=H_C$ for every omitted rank $r$. If the two values are distinct and both occur, then $H_r<H_1$ for every $2\le r\le C-1$.
+Consequently the minimum-tag entropy sign $\Cov(R,H_R)\le0$ holds for these profiles whenever $\E R\le2$; it is strict when $\E R<2$ and the competitors are nonconstant.
+\end{corollary}
+\begin{proof}
+The rank set with an interior rank $r$ omitted is obtained from $1,\ldots,n$ by widening the gap after position $r-1$ from $1$ to $2$. Apply Theorem~\ref{thm:binary}. The endpoint rank sets differ by a common translation, proving their entropy equality.
+Write $\Delta_r=H_1-H_r$. Then $\Delta_1=\Delta_C=0$ and
+\[
+ \Cov(R,H_R)=-\sum_{r=2}^{C-1}q_r(r-\E R)\Delta_r.
+\]
+Every term on the right is nonpositive under the stated mean condition.
+\end{proof}
+
+
+\section{All-temperature entropy sign with exactly one high competitor}
+This theorem removes the mean-rank restriction in a nontrivial subfamily of the preceding binary-competitor case.
+
+\begin{lemma}\label{lem:rightinterval}
+Let $q$ be a positive nonincreasing law on $\{1,\ldots,C\}$ and $M=(C+1)/2$. Every nonempty interval $I=[a,b]$ with $a+b\ge C+1$ satisfies
+\[
+ \E_q[R\mid R\in I]\ge\E_q R.
+\]
+If $q$ is strictly decreasing and $I$ is proper, the inequality is strict.
+\end{lemma}
+\begin{proof}
+Pair ranks symmetrically around $M$. At radius $x>0$, put $\rho_x=q_{M-x}/q_{M+x}\ge1$. As the radius increases, the numerator does not decrease and the denominator does not increase; hence $\rho_x$ does not decrease. The conditional mean on this pair is
+\[
+ \mu_x=M-x\frac{\rho_x-1}{\rho_x+1},
+\]
+which does not increase with $x$. For odd $C$, the central singleton has mean $M$. Thus conditioning on any centered inner interval cannot lower the mean: it discards only shells with smaller conditional means.
+
+If $a\le M$, the centered interval $J=[a,C+1-a]$ is contained in $I$. Its mean is at least the full mean and at most $M$. All extra ranks in $I\setminus J$ exceed $M$, so adjoining them cannot lower the mean. If $a>M$, every rank in $I$ exceeds $M\ge\E_qR$. Strictness follows from the strict decrease of shell means when $q$ is strictly decreasing, with the same argument for added ranks.
+\end{proof}
+
+\begin{lemma}\label{lem:rightdeficit}
+Under the assumptions on $q$ in Lemma~\ref{lem:rightinterval}, let $\Delta_r\ge0$ have the property that each nonempty strict superlevel set $\{r:\Delta_r>t\}$, $t\ge0$, is an interval $[a,b]$ satisfying $a+b\ge C+1$. Then
+\[
+ \Cov_q(R,\Delta_R)\ge0.
+\]
+If $q$ is strictly decreasing, $\Delta$ is nonzero, and $\Delta_1=\Delta_C=0$, then the covariance is strictly positive.
+\end{lemma}
+\begin{proof}
+Layer cake and Lemma~\ref{lem:rightinterval} give
+\[
+ \Cov(R,\Delta_R)
+ =\int_0^\infty P(\Delta_R>t)
+     \bigl(\E[R\mid\Delta_R>t]-\E R\bigr)\,dt\ge0.
+\]
+Under the strict assumptions, all nonempty superlevel sets are proper and the integrand is positive for a nonempty interval of levels.
+\end{proof}
+
+\begin{theorem}\label{thm:onehigh}
+For every $C\ge3$, every $u\ge0$, every $d>0$, and every $\beta>0$, the CLIMB profile
+\[
+ a=(0,\ \underbrace{\beta u,\ldots,\beta u}_{C-2\ \mathrm{competitors}},\ \beta(u+d))
+\]
+has strictly negative minimum-tag entropy covariance:
+\[
+ \boxed{\ \Cov_q(R,H_R)<0\ }.
+\]
+No restriction on $\E R$ is required.
+\end{theorem}
+\begin{proof}
+Absorb $\beta$ into $u,d$. Conditional on tag rank $r$, let $J$ be the high competitor's rank. Its law is proportional to $e^{dJ}$ on all ranks except $r$. All assignments of the $C-2$ labeled low competitors are uniform conditional on $J$, so they add the same constant $\log((C-2)!)$ to every $H_r$. We omit this constant below.
+
+Introduce the auxiliary geometric categorical law
+\[
+ p_j=\frac{e^{dj}}{S},\quad S=\sum_{j=1}^C e^{dj},\quad
+ h_0=-\sum_jp_j\log p_j,\quad
+ \mu=\sum_jjp_j>M:=\frac{C+1}{2}.
+\]
+The entropy after deleting category $r$ is
+\[
+ H_r=f(p_r),\qquad
+ f(p)=\frac{h_0+p\log p}{1-p}+\log(1-p).
+\]
+A direct derivative gives $f'(p)=(h_0+\log p)/(1-p)^2$. Define a continuous interpolation $p(x)=e^{dx}/S$, $h(x)=f(p(x))$ for $1\le x\le C$. Since $h_0=\log S-d\mu$,
+\[
+ h'(x)=g(x)(x-\mu),\qquad
+ g(x)=\frac{d^2p(x)}{(1-p(x))^2}>0.
+\]
+The function $g$ is strictly increasing. Therefore $h$ has one valley, strictly decreasing up to $\mu$ and increasing thereafter. Also $h(1)=h(C)$ because deleting either endpoint leaves geometric probabilities with the same common ratio. Consequently $\Delta(x):=h(1)-h(x)$ is positive on $(1,C)$ and has interval superlevel sets.
+
+It remains to locate those intervals. Put $L=(C-1)/2$, $\delta=\mu-M>0$, and
+\[
+ F(x)=h(M+x)-h(M-x),\qquad 0\le x\le L.
+\]
+Then $F(0)=F(L)=0$, and
+\[
+ F'(x)=\bigl(g(M+x)+g(M-x)\bigr)
+ \left[
+ x\frac{g(M+x)-g(M-x)}{g(M+x)+g(M-x)}-\delta
+ \right].
+\]
+The ratio in brackets is nonnegative and strictly increasing with $x$, because $g(M+x)/g(M-x)$ strictly increases. Thus the entire bracket strictly increases from $-\delta$, and $F'$ changes sign at most once, from negative to positive. Since $F$ returns to zero at $L$, it follows that $F(x)<0$ for $0<x<L$. Equivalently,
+\[
+ h(r)\ge h(C+1-r),\qquad
+ \Delta_r\le\Delta_{C+1-r}\qquad(r\le M).
+\]
+Together with the single valley, this implies that every nonempty discrete superlevel set of $\Delta$ is an interval $[a,b]$ with $a+b\ge C+1$: if $a\le M$, its reflection $C+1-a$ is also in the superlevel set, while if $a>M$ the assertion is immediate.
+
+Finally, the actual tag law is
+\[
+ q_r\propto e^{-ur}\bigl(S-e^{dr}\bigr),
+\]
+which is strictly decreasing for $u\ge0$. Lemma~\ref{lem:rightdeficit} gives $\Cov_q(R,\Delta_R)>0$, and hence $\Cov_q(R,H_R)<0$.
+\end{proof}
+
+\section{A sharp finite-spectrum bound}
+\begin{lemma}\label{lem:loss}
+Let a Gibbs law on $N\ge2$ states have nonnegative dimensionless losses $\ell_j$, with at least one $\ell_j=0$, and probabilities proportional to $e^{-\ell_j}$. Define $\kappa_N>0$ by
+\[
+ \kappa_N e^{\kappa_N}=(N-1)/e,
+ \qquad\text{equivalently }\kappa_N=W((N-1)/e).
+\]
+Then $\E\ell\le\kappa_N$. This bound is sharp over arbitrary such spectra: equality holds when one loss is zero and all $N-1$ other losses equal $1+\kappa_N$.
+\end{lemma}
+\begin{proof}
+Select one zero-loss state. For every other loss $x\ge0$,
+\[
+ (x-\kappa_N)e^{-x}\le e^{-1-\kappa_N},
+\]
+since the left side is maximized at $x=1+\kappa_N$. Summing over all states gives
+\[
+ \sum_j(\ell_j-\kappa_N)e^{-\ell_j}
+ \le-\kappa_N+(N-1)e^{-1-\kappa_N}=0.
+\]
+Divide by the partition function. The same computation verifies equality for the displayed spectrum.
+\end{proof}
+A weaker elementary sufficient bound is $\E\ell\le\log N$: it follows from $H=\log\sum e^{-\ell_j}+\E\ell\le\log N$ and $\sum e^{-\ell_j}\ge1$.
+
+\section{General low-temperature gap monotonicity}
+Assume $b$ is nonconstant. Let its distinct values have multiplicities $m_1,\ldots,m_p$, and define
+\[
+ N=\frac{n!}{\prod_{a=1}^p m_a!},\qquad
+ \Delta=\min_{a<p}(v_{a+1}-v_a)>0.
+\]
+Here $N$ counts distinct words of parameter values. Each word represents the same number $\prod m_a!$ of labeled permutations, so its entropy differs from labeled entropy by the constant $\log\prod m_a!$.
+
+\begin{theorem}\label{thm:lowtemp}
+Suppose the ordered ranks have every adjacent gap at least $\eta>0$. If
+\[
+ \boxed{\ \beta\Delta\eta>\kappa_N=W((N-1)/e)\ },
+\]
+then widening any rank gap strictly decreases $H(b,s;\beta)$.
+\end{theorem}
+\begin{proof}
+The sorted parameter word uniquely maximizes energy on the space of distinct words. Let
+\[
+ D(\sigma)=E_{\max}-E(\sigma)\ge0,
+ \qquad
+ A_k(\sigma)=\sum_{j>k}b_j-\sum_{j>k}b_{\sigma(j)}\ge0.
+\]
+The nonnegativity of $A_k$ follows because the largest $n-k$ values have maximal sum. Every nonground word has an adjacent inversion of two distinct parameter values. Correcting it raises energy by at least $\Delta\eta$, and continuing adjacent corrections only raises energy. Therefore
+\[
+ D(\sigma)\ge\Delta\eta\quad\text{for every nonground word}.
+\]
+When the chosen rank gap is increased by $t\ge0$, the loss changes to $D_t=D_0+tA_k$. All rank gaps remain at least $\eta$, so the same lower bound holds uniformly in $t$. Apply Lemma~\ref{lem:loss} to $\ell=\beta D_t$. It gives
+\[
+ \ell(\sigma)>\kappa_N\ge\E\ell
+ \quad\text{on every nonground word}.
+\]
+The ground word has $A_k=0$. Hence
+\[
+ \Cov(\ell,A_k)
+ =\sum_{\sigma\ne\mathrm{ground}}
+       P(\sigma)A_k(\sigma)(\ell(\sigma)-\E\ell)>0.
+\]
+Strictness follows because a nonconstant parameter vector and a nontrivial cut admit a word with $A_k>0$, for example by exchanging a smaller value from the lower block with a larger value from the upper block of the ground word. Finally
+\[
+ \frac{dH}{dt}=-\beta\Cov(\ell,A_k)<0.
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:lowendpoint}
+For consecutive CLIMB ranks and nonconstant competitors, if $\beta\Delta>\kappa_N$, then
+\[
+ H_r<H_1=H_C\qquad(2\le r\le C-1).
+\]
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:lowtemp} with $\eta=1$ along the single-gap opening from consecutive ranks $1,\ldots,n$ to those with rank $r$ omitted. Endpoint equality follows by translation.
+\end{proof}
+
+\section{Explicit unique-minimum entropy-sign region}
+\begin{corollary}\label{cor:unique}
+Consider the CLIMB ray with tagged parameter $0$ and competitors $\beta b_1,\ldots,\beta b_n$, where $b_{\min}:=\min_j b_j>0$ and the competitors are nonconstant. If
+\[
+ \boxed{\quad
+  \beta\Delta>W((N-1)/e),\qquad
+  \beta b_{\min}\ge\log2,
+ \quad}
+\]
+then $\Cov(R,H_R)<0$. In particular this holds eventually along every such fixed ray.
+\end{corollary}
+\begin{proof}
+Pair assignments with tag at $r$ with assignments with tag at $r+1$ by swapping the tag and the item at rank $r+1$. The weight ratio is $e^{-\beta b_j}\le t:=e^{-\beta b_{\min}}$. Thus $q_{r+1}\le t q_r$. Writing $S_r=P(R\ge r)$ gives $S_{r+1}\le tS_r$, hence
+\[
+ \E R=\sum_{r=1}^C S_r\le\sum_{r=1}^C t^{r-1}
+ <\frac1{1-t}\le2.
+\]
+By Corollary~\ref{cor:lowendpoint}, $\Delta_r=H_1-H_r>0$ at every interior rank. Therefore
+\[
+ \Cov(R,H_R)=-\sum_{r=2}^{C-1}q_r(r-\E R)\Delta_r<0.
+\]
+The nonconstant-competitor assumption implies $C\ge3$, so there is at least one interior rank.
+\end{proof}
+
+\section{Obstructions to stronger shortcuts}
+These observations are counterexamples to auxiliary claims only, not to the CLIMB entropy sign.
+\begin{enumerate}
+\item The integral identity
+$H_r=\log(n!)-\int_0^1\beta\Var_\beta(E\mid R=r)\,d\beta$
+does not give a termwise sign: $\Cov_{q\text{ at }1}(R,\Var_\beta(E\mid R))$ can be negative already for $C=3$.
+\item Nested suffix sums need not have nonnegative pairwise covariance. Take $b=(0,\log2,\log3)$, ranks $s=(0,2,7)$, and $\beta=1$. The six assignment weights, in lexicographic item order, are $(8748,1152,2187,9,128,4)$. Writing $A=\log2$, $B=\log3$, direct finite summation gives
+\[
+ \Cov(T_1,T_2)=\frac5{4153444}
+    \left(15616A^2-22920AB+8019B^2\right)<0,
+\]
+where here $T_1$ means the top-one sum and $T_2$ the top-two sum. To certify the strict sign without decimals, $3/2<B/A<8/5$ follows from $2^3<3^2$ and $3^5<2^8$; the convex quadratic $15616-22920t+8019t^2$ is negative at both endpoints, taking values $-2885/4$ and $-13184/25$. The covariance is approximately $-0.000327803$. Thus association of all suffix sums is false.
+\item Ordinary majorization of the entire Gibbs probability vector is too strong even for a unit gap opening. Take $b=(0,\log6,\log13)$ and change ranks from $(0,1,2)$ to $(0,1,3)$. The six weights are respectively $(1014,468,169,13,36,6)$ and $(13182,2808,2197,13,216,6)$. The sum of the two largest normalized weights drops from $741/853$ to $7995/9211$, with exact difference
+\[
+ -\frac{5616}{7856983}<0.
+\]
+For comparison, direct high-precision entropy evaluations are approximately $1.03153215344$ and $0.839683444374$. The decrease of entropy therefore does not come from ordinary probability-vector majorization in this example.
+\end{enumerate}
+The numerical probes and a general-rank subset DP are supplied beside this note. The DP was cross-checked against direct enumeration at sizes $3$ through $7$; maximum absolute covariance discrepancies were below $5\cdot10^{-15}$. Wide-range tests (2,000 profiles each at $n=3,4,6,8,10,12$ and 500 at $n=14$) found no counterexample to general gap entropy monotonicity, but this numerical evidence is not an inequality proof.
+\end{document}

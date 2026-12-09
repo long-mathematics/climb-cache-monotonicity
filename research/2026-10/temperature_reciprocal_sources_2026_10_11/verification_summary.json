@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "checks": [
+    "verify_note_fractions.py",
+    "search_exact_coefficients.py",
+    "power_mean_boundary_check.py",
+    "search_verify_common_shift.py",
+    "search_verify_sensitive.py",
+    "search_mean_anchor.py"
+  ],
+  "build": "All four C++17 kernels compiled successfully from staged relative paths.",
+  "kernel_cross_checks": [
+    "Group/full C4 exact rational marginal and conditional entropy agreement.",
+    "General-rank gap covariance versus direct permutation enumeration."
+  ],
+  "broader_searches_rerun": false,
+  "main_note_sha256": "7666366d651323f2ad515ffa90321727d3de6ef591bf5e986beda49cb0dd0709",
+  "source_only_cleanup": true
+}

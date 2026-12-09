@@ -1,0 +1,68 @@
+[
+  {
+    "capacity": 3,
+    "multiplier": 2,
+    "original_nonzero_monomials": 8,
+    "positive_factored_y_exponents": [
+      14,
+      5
+    ],
+    "residual_multidegree": [
+      4,
+      6
+    ],
+    "shifted_nonzero_coefficients": 24,
+    "shifted_minimum_nonzero_coefficient": 2,
+    "shifted_negative_coefficients": 0,
+    "shifted_coefficient_sum": "882",
+    "shifted_sparse_coefficient_sha256": "d8bfb442c9a60c6f767e66a8f7c79edba32f3d1315fa5110e3d0be31de6d86d6",
+    "arithmetic": "Python arbitrary-precision integers",
+    "scope": "Global beta=2 escort mean comparison only; no Shannon implication."
+  },
+  {
+    "capacity": 4,
+    "multiplier": 2,
+    "original_nonzero_monomials": 264,
+    "positive_factored_y_exponents": [
+      26,
+      13,
+      4
+    ],
+    "residual_multidegree": [
+      8,
+      14,
+      12
+    ],
+    "shifted_nonzero_coefficients": 1702,
+    "shifted_minimum_nonzero_coefficient": 2,
+    "shifted_negative_coefficients": 0,
+    "shifted_coefficient_sum": "67181098950",
+    "shifted_sparse_coefficient_sha256": "26275018aa2922325845a8b084a9632a55df2db910793232db5670c27383a966",
+    "arithmetic": "Python arbitrary-precision integers",
+    "scope": "Global beta=2 escort mean comparison only; no Shannon implication."
+  },
+  {
+    "capacity": 5,
+    "multiplier": 2,
+    "original_nonzero_monomials": 11866,
+    "positive_factored_y_exponents": [
+      42,
+      25,
+      12,
+      4
+    ],
+    "residual_multidegree": [
+      12,
+      22,
+      24,
+      16
+    ],
+    "shifted_nonzero_coefficients": 126430,
+    "shifted_minimum_nonzero_coefficient": 2,
+    "shifted_negative_coefficients": 0,
+    "shifted_coefficient_sum": "208043889093252207259110",
+    "shifted_sparse_coefficient_sha256": "bec34867f8938394220bd04f9985597a265954e0e57b66361102e195d790d044",
+    "arithmetic": "Python arbitrary-precision integers",
+    "scope": "Global beta=2 escort mean comparison only; no Shannon implication."
+  }
+]

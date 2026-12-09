@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,fullpage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\begin{document}
+\title{The core gap inequality on every two-popularity-level face}
+\author{Independent derivation and audit}
+\date{11 October 2026}
+\maketitle
+
+For $1\le C\le N$ and exponents $b_1,\ldots,b_C>0$, put
+\[
+ I_b(p)=\sum_{\phi:[C]\hookrightarrow[N]}
+             \prod_{r=1}^C p_{\phi(r)}^{b_r},\qquad
+ N_m(p)=\sum_{\phi:[C]\hookrightarrow[N]}
+  |\operatorname{im}\phi\cap[m]|\prod_{r=1}^C p_{\phi(r)}^{b_r},
+\]
+and $D=\sum_{i=1}^N\partial_{p_i}$,
+$A_m=N_mDI_b-I_bDN_m$. The sign convention is
+$D(N_m/I_b)=-A_m/I_b^2$.
+
+\begin{theorem}
+Fix $1\le h<N$ and specialize
+\[
+ p_1=\cdots=p_h=u,\qquad p_{h+1}=\cdots=p_N=v.
+\]
+For positive integer $b_r$, every $A_m(u,v)$ has nonnegative
+coefficients after substituting $u=x+v$. In fact,
+\[
+ A_h(u,v)=(u-v)\sum_{E=1}^{2B-1}a_Eu^{E-1}v^{2B-E-1},
+ \qquad a_E\ge0,\qquad B=\sum_{r=1}^Cb_r.
+\]
+For arbitrary positive real $b_r$, the pointwise inequality
+$A_m(u,v)\ge0$ holds whenever $u\ge v>0$. It is strict if
+$u>v$, $1\le C<N$, and $0<m<N$.
+Thus the full conjectured gap expansion is nonnegative on every face
+on which only $x_h$ and $x_N$ can be nonzero.
+\end{theorem}
+
+\begin{lemma}[An elementary-symmetric coefficient identity]
+With $e_j=e_j(t_1,\ldots,t_M)$ and $e_j=0$ outside $0\le j\le M$,
+the polynomial $e_k^2-e_{k-1}e_{k+1}$ is coefficientwise nonnegative.
+It is strictly positive at positive arguments for $0\le k\le M$.
+\end{lemma}
+\begin{proof}
+Every occurring monomial has the form $t_A^2t_B$, with $A,B$
+disjoint and $|B|=2s$, $|A|+s=k$. Its coefficient is
+\[
+ \binom{2s}{s}-\binom{2s}{s-1}
+ =\frac{1}{s+1}\binom{2s}{s}>0,
+\]
+where $\binom{0}{-1}=0$. Terms appearing in the second product
+are included among these same monomial types. Strict positivity follows,
+for example, from a squarefree-in-each-factor monomial $t_A^2$ with
+$|A|=k$ (including the empty monomial when $k=0$).
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Write $\ell=N-h$, $z=u/v$, and
+\[
+ w=(z^{b_1},\ldots,z^{b_C},\underbrace{1,\ldots,1}_{N-C}),
+ \quad Z=e_h(w),\quad c=\frac{h!\ell!}{(N-C)!}.
+\]
+Completing a cache injection to a permutation of $N$ positions shows
+\begin{equation}\label{eq:partition}
+ I_b(u,v)=c\,v^B Z.
+\end{equation}
+Indeed, each injection has $(N-C)!$ completions. Each $h$-subset of
+positions occupied by the high-weight labels has $h!\ell!$ labelings.
+The constant $c$ need not be an integer, but it is positive and
+\eqref{eq:partition} is an exact identity.
+
+Let $X\subseteq[N]$ have size $h$ with probability proportional to
+$\prod_{i\in X}w_i$, and write $X_i=\mathbf1_{i\in X}$. Then
+\[
+ K=\sum_{i\le C}X_i,\qquad T=\sum_{i\le C}b_iX_i,
+ \qquad \frac{N_h}{I_b}=\E K,
+ \qquad \frac{d}{d\log z}\E K=\Cov(K,T).
+\]
+Since $\sum_iX_i=h$ is constant,
+\begin{equation}\label{eq:cov}
+ \Cov(K,T)=-\sum_{i\le C<j}b_i\Cov(X_i,X_j).
+\end{equation}
+For distinct $i,j$, put $e_k^{ij}=e_k(w_{[N]\setminus\{i,j\}})$.
+An expansion in $w_i,w_j$ gives
+\[
+ -Z^2\Cov(X_i,X_j)
+  =w_iw_j\bigl[(e_{h-1}^{ij})^2-e_{h-2}^{ij}e_h^{ij}\bigr].
+\]
+Set $Q_{ij}=(e_{h-1}^{ij})^2-e_{h-2}^{ij}e_h^{ij}$.
+Along common translation, $D=\partial_u+\partial_v$ on the
+specialized functions and
+\[
+ D\log z=\frac1u-\frac1v=-\frac{u-v}{uv}.
+\]
+Equations \eqref{eq:partition}--\eqref{eq:cov} therefore yield
+the exact certificate
+\begin{equation}\label{eq:certificate}
+ \boxed{\displaystyle
+ A_h(u,v)=c^2\frac{u-v}{uv}\,v^{2B}
+    \sum_{i\le C<j}b_i z^{b_i}Q_{ij}.}
+\end{equation}
+This already proves the pointwise inequality for positive real $b_r$.
+If $C<N$ and $u>v$, the sum is nonempty, and each $Q_{ij}$ is positive:
+its index is $k=h-1\in[0,N-2]$ in $M=N-2$ positive variables.
+
+For positive integer exponents, every $Q_{ij}$ has nonnegative
+$z$-coefficients by the lemma. A monomial of $z^{b_i}Q_{ij}$
+has exponent
+\[
+ E=b_i+\sum_{\substack{k\le C\\k\ne i}}m_kb_k,
+ \qquad m_k\in\{0,1,2\}.
+\]
+Consequently $b_i\le E\le2B-b_i$, and in particular
+$1\le E\le2B-1$. Each term of \eqref{eq:certificate} becomes
+a nonnegative multiple of
+$(u-v)u^{E-1}v^{2B-E-1}$. Substituting $u=x+v$ proves the coefficient
+statement for $m=h$.
+
+For other prefixes, exchangeability within each popularity class gives
+\[
+ \frac{N_m}{I_b}=
+ \begin{cases}
+  \dfrac{m}{h}\E K,&0\le m\le h,\\[6pt]
+  \dfrac{(m-h)C}{N-h}+\dfrac{N-m}{N-h}\E K,&h\le m\le N.
+ \end{cases}
+\]
+Hence $A_m=(m/h)A_h$ for $m\le h$, and
+$A_m=((N-m)/(N-h))A_h$ for $m\ge h$. These factors are positive
+for $0<m<N$. If $C=N$, all hit counts are deterministic and $A_m=0$;
+also $A_0=A_N=0$ and the common-weight case $u=v$ gives zero.
+\end{proof}
+
+\paragraph{Scope.}
+This proves every two-level specialization for arbitrary exponents.
+It does not prove the coefficient sign of mixed monomials involving
+two or more distinct nonconstant gaps $x_i$ with $i<N$. The proof
+does not require an assertion about negative dependence for general
+unequal-exponent cache-set weights; only the elementary weighted
+fixed-cardinality subset law in \eqref{eq:partition} is used.
+
+\end{document}

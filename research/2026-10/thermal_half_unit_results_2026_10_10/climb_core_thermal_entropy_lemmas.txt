@@ -1,0 +1,103 @@
+Thermal half-unit work: precise proved auxiliary lemmas (2026-10-10)
+
+1. A variance bound for positive-integer log-concave laws.
+Let R have a log-concave pmf supported on a consecutive subset of {1,2,...}, with mean m. Then Var(R) <= m(m-1).
+Proof. Put X=R-1, p_n=P(X=n), T_n=P(X>=n), T_0=1. Log-concavity of p implies T is log-concave: T_{n+1}/p_{n+1} = sum_{k>=0} p_{n+1+k}/p_{n+1} <= sum_{k>=0} p_{n+k}/p_n = T_n/p_n, because each ratio p_{n+1+k}/p_{n+1} <= p_{n+k}/p_n. Thus the hazard p_n/T_n is nondecreasing, so T_{n+1}/T_n=1-p_n/T_n is nonincreasing. It follows T_{i+j} <= T_i T_j. Therefore
+ E[X(X-1)] = 2 sum_{i,j>=1} T_{i+j} <= 2 (sum_{i>=1} T_i)^2 = 2(EX)^2.
+Consequently Var(R)=Var(X) <= (EX)^2+EX = m(m-1).
+If the support starts beyond zero for X, the same tail-log-concavity proof or a shift gives the result (with slack).
+
+2. A sharp universal half-unit bound for monotone log-concave rank laws.
+For a monotone log-concave pmf q on {1,...,C}, with R~q and m=ER,
+ m + Cov(R,log q_R) > 1/2.
+If the pmf is increasing, covariance is nonnegative by Chebyshev. If it is decreasing, Melbourne and Palafox-Castillo, Theorem 2.5 of arXiv:2111.06997 (2021; subsequently Ann. Appl. Probab.), prove Var(log q_R)<1. Combining with Lemma 1 and Cauchy-Schwarz gives
+ m+Cov(R,log q_R) >= m-sqrt(Var(R) Var(log q_R)) >= m-sqrt(m(m-1)) > 1/2.
+For a point mass the claim is immediate. The constant 1/2 cannot be improved uniformly: an untruncated geometric distribution q_r proportional exp(-dr) has m-d Var(R) -> 1/2 as d decreases to zero. Finite truncations approximate this by taking C*d -> infinity and d -> zero.
+Primary source verified at https://arxiv.org/pdf/2111.06997, Theorem 2.5, page 3. The monotonicity assumption on varentropy is essential; this proof does not establish the corresponding statement for all unimodal log-concave q.
+
+3. Exact entropy decomposition for a tagged Gibbs-permutation rank.
+Let P_a(R) proportional exp(L), L=sum_j a_j R_j, R a permutation of 1,...,C. For a fixed tag i, write q_r=P(R_i=r) and H_r=Shannon entropy of P(R_{-i}|R_i=r). Then
+ partial_i G = ER_i + Cov(R_i,L)
+             = ER_i + Cov(R_i,log q_{R_i}) - Cov(R_i,H_{R_i}).
+Proof: condition log P=L-log Z on R_i=r. Its conditional expectation is log q_r-H_r. Hence E[L|R_i=r]=log Z+log q_r-H_r; take covariance.
+
+4. Two elementary minimum-tag and endpoint facts.
+If a_i=min_j a_j, q_{r+1} <= q_r. Pair every permutation with R_i=r to one with R_i=r+1 by swapping the tag with the unique item at r+1. The weight ratio is exp(a_i-a_j)<=1. This pairing is bijective.
+For any a and tag, H_1=H_C: after deleting the tag, the remaining exponent sets {2,...,C} and {1,...,C-1} differ only by common translation, which multiplies every state weight by the same constant.
+If H_r <= H_1 for all r and m=ER_i <=2, then Cov(R_i,H_{R_i})<=0. Indeed, with Delta_r=H_1-H_r>=0, Delta_1=Delta_C=0,
+ Cov(R_i,H_{R_i})=-sum_{r=2}^{C-1}(r-m) q_r Delta_r <=0.
+Endpoint maximality H_r<=H_1 is an OPEN auxiliary assertion in general, not proved here.
+
+5. Exact three-item entropy correction.
+After translating the tagged log to zero, write the other two logs as m+d and m-d, with d>=0. Put
+ k=cosh(2d)/cosh(d), D=2 cosh(m)+k,
+ q=(exp(m),k,exp(-m))/D,
+ h(t)=log(2 cosh(t))-t tanh(t), Delta=h(d)-h(2d)>=0.
+Then (H_1,H_2,H_3)=(h(d),h(2d),h(d)), ER=2-2sinh(m)/D, and
+ Cov(R,H_R)=-2 Delta*k*sinh(m)/D^2.
+Thus the entropy correction is favorable whenever the tagged log is at most the mean of the other two logs, in particular for a minimum tag. Here q is log-concave since k>=1; it is decreasing for a minimum tag. Lemma 2 therefore yields the half-unit bound for that tagged coordinate. This is superseded, for C=3, by repo_transfer's all-coordinate proof, but the entropy computation isolates the remaining higher-C mechanism.
+
+UPDATE: repo_transfer has proved omitted-column rank log-concavity for every C via a Lorentzian quadratic-form argument, independently audited by root. See thermal_half_unit_work/deleted_rank_logconcavity.tex. OPEN: Cov(R_i,H_{R_i})<=0 for every minimum tag; a way from minimum-tag results to all tagged coordinates. Thermal gradient ordering remains a candidate for the last step. A proposed C=10 counterexample was withdrawn after an independent audit found a factor-of-two error.
+
+
+6. Exact obstruction to dropping all favorable covariance terms.
+For sorted a, gaps d_k=a_{k+1}-a_k, t_k(R)=sum_{j>k}R_j-(C-k)(C-k+1)/2, and two independent Gibbs replicas R,S, define
+ Q/Z^2 = 2 ER_i-1 - sum_k 2 sinh(d_k/2) E[(-(R_i-S_i)(t_k(R)-t_k(S)))_+].
+This arises from symmetrizing the half-unit numerator, deleting its nonnegative pair terms, and replacing d_k by 2 sinh(d_k/2) in the negative terms. Q>=0 would imply the thermal half bound, but is FALSE.
+For C=7, i=1, y=(5,8,8,8,9,12,20), a_j=2 log y_j, all inputs x_j=y_j^2 are positive integers, and all 2 sinh(d_k/2)=y_{k+1}/y_k-y_k/y_{k+1} are rational. Exact enumeration gives
+ Q/Z^2 = -2811774980753680070330994040466316942793584575526041708075 / 665556342180518098606495122464273505379330087086272889618084,
+which lies strictly between -0.00422469865067 and -0.00422469865066.
+The actual thermal derivative is approximately 0.835275160516793. Thus this counterexample only rules out the stronger lower bound, and does not disprove T.
+Exact integer verification: climb_core_exact_Q_counterexample.py. Data: climb_core_exact_Q_counterexample.json.
+
+7. Conditional entropy need not have a single valley.
+For C=7, remaining logs (0,0,3,3,6,6) produce H_r approximately
+ (2.5258267241,2.5098804335,2.3234615817,2.4958036350,2.3234615817,2.5098804335,2.5258267241).
+Thus no argument based solely on convexity or single-valley shape of H can prove the entropy covariance. This numerical example can be evaluated by the finite 6! sum. The exact endpoint equality remains valid.
+
+8. Exact cycle averaging before a negative-part estimate.
+Let R,S be independent assignment permutations and C_i(R,S) the alternating cycle containing i in the union of their two item-rank matchings. Then
+ Cov(R_i,L) = (1/2) E[(R_i-S_i) sum_{j in C_i(R,S)} a_j(R_j-S_j)].
+Proof: condition on the union multigraph. Every alternating cycle can independently be assigned either orientation between replicas, and all assignments have the same product weight. For each cycle other than C_i, reversing that cycle keeps R_i-S_i unchanged and changes that cycle's energy difference sign, so its contribution cancels. This argument requires no association hypothesis.
+Thus the genuine half-unit numerator admits a stronger finite lower bound obtained from Q by replacing each Delta t_k by
+ Delta t_k^(i) = sum_{j>k, j in C_i}(R_j-S_j)
+before taking the negative part. Call the result Q_cycle. Conditional Jensen for the convex function (-z)_+ proves Q_cycle>=Q. More precisely, cycle orientation flips preserve the total exponent A=t(R)+t(S). Therefore Q_cycle-Q has nonnegative coefficients after y=1+u: each improvement multiplies y^(2A+e_k)-y^(2A-e_k), and every coefficient of this difference in u is nonnegative.
+This automatically transfers any coefficientwise Q certificate at a given C to Q_cycle. It does not prove Q_cycle>=0 in all dimensions.
+At the exact C7 counterexample in section 6, an independent long-double 7!^2 enumeration gives
+ Q_cycle/Z^2 = 0.2708550079119942 >0,
+where Q/Z^2 is negative. The full and cycle-averaged covariance contributions agree cut by cut (numerical residual below 2e-16). The improvement is substantive; other cycles had contributed negative parts that later canceled in the exact covariance.
+Implementation: climb_core_cycle_Q.cpp. This is a promising replacement for the refuted universal Q inequality, not an established universal theorem.
+
+9. The cycle negative-part strengthening also shows a higher-dimensional obstruction.
+The cycle identity is exact, but numerical evidence indicates Q_cycle>=0 is also false universally. For C=10 take
+ a=(0,0.9,0.90390625,0.93125,1.00546875,1.15,1.38828125,1.74375,2.23984375,2.9).
+An exact-Gibbs categorical sampler over all 10! weighted permutations, with 5,000,000 independent replica pairs and deterministic seed 478281, estimates
+ Q_cycle/Z^2=-0.03579925298, standard error 0.00193738.
+This is approximately 18.5 standard errors below zero; it is strong numerical evidence, not a deterministic or exact inequality proof. The independently evaluated subset DP gives the true thermal derivative 0.7901174634492877, mean rank 1.5761259413366602, and entropy covariance -0.0560205206560815. Thus the original target and entropy correction remain consistent with this example.
+Sampler: climb_core_cycle_Q_mc10.cpp. Its reported actual-gradient line itself is a Monte Carlo estimate; the derivative just quoted comes from thermal_half_unit_work/thermal_dp.py and is a deterministic full finite-sum calculation.
+Consequence: retaining favorable tagged-cycle contributions appears necessary even after exact cancellation of other cycles. Do not promote Q_cycle into a universal conjecture without acknowledging this numerical obstruction.
+
+10. A signed cycle-collapse identity with a bounded even kernel.
+This exact reformulation keeps both favorable and unfavorable tagged-cycle contributions.
+For a pair R,S and its tagged cycle C, set
+ delta=R_i-S_i,
+ u=sum_{j in C} a_j(R_j-S_j),
+ kappa(u)=u/(2 sinh u), with kappa(0)=1/2.
+Let R^- agree with S on C and R off C; let S^+ agree with R on C and S off C. Both are valid permutations because an alternating cycle uses the same rank set in both replicas. Their product weights satisfy
+ w_R w_{S^+}=w_R w_S exp(u),
+ w_{R^-} w_S=w_R w_S exp(-u).
+Consequently, pointwise,
+ w_R w_S delta*u = delta*kappa(u) [w_R w_{S^+}-w_{R^-}w_S].
+The kernel is even, positive, and at most 1/2, but one cannot replace it by 1/2 in a signed sum as a one-sided bound.
+
+There is a useful collapsed-pair form. Given two independent Gibbs permutations A,B, let U={j:A_j=B_j} be their common item-rank edges. For every single directed cycle pi on a subset of U containing i, of length at least 2, define
+ delta_pi=A_i-A_{pi(i)},
+ u_pi=sum_{j in supp(pi)} a_j(A_j-A_{pi(j)}).
+Then exactly
+ Cov(R_i,L) = E_{A,B}[ 1_{i in U} sum_{pi} delta_pi*kappa(u_pi) ].
+Proof: insert the preceding pointwise identity into the tagged-cycle covariance formula. The two difference terms become negatives of each other under R,S interchange, canceling the factor 1/2. In the remaining term use A=R and B=S^+. Its preimages are precisely the single cycles pi on subsets of the common-edge set U containing i; off pi, S equals B. This change of variables is bijective. Numerical independent checks at C=3,4,5 agree with direct covariance to roundoff, but the proof is the explicit bijection just given.
+
+This casts the response as a signed sum of cycle drifts on the common edges of two replicas. An adjacent-rank splice or a bound on the aggregated incoming cycle weights could potentially yield the half-unit constant. No such bound is proved here.
+The kernel also has the positive Fourier representation
+ kappa(u)=(pi/8) integral_{-infinity}^{infinity} sech^2(pi t/2) cos(ut) dt,
+which follows from the Fourier transform of sech^2; equivalently 2*kappa(u)=product_{n>=1}(1+u^2/(pi^2 n^2))^(-1). These formulas may be useful for retaining signs without the invalid negative-part truncations. They are identities, not a proof of T.

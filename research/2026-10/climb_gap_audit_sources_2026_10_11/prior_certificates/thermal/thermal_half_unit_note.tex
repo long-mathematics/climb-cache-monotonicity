@@ -1,0 +1,698 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,xcolor,enumitem,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!50!black,citecolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\zh}{\widehat Z}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small CLIMB: the thermal half-unit inequality}
+\rhead{\small 10 October 2026}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\title{The thermal half-unit inequality for CLIMB\\[3pt]
+\large Proved steps, exact certificates, and the remaining gap}
+\author{Research note}
+\date{10 October 2026}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+The universal thermal inequality remains unproved in this investigation.
+We establish its sharp half-unit form for every real parameter profile
+and every tag at capacities $C\le5$, by an exact integer certificate.
+We also give a short analytic proof for $C=3$, and an all-capacity theorem:
+every tagged rank marginal is log-concave. The latter follows from a
+reciprocal-column permanent inequality proved by balancing two columns
+and using a quadratic stability argument. Combining this structural
+theorem with a monotone varentropy bound supplies the desired half-unit
+constant for the marginal part of the thermal derivative. A conditional
+entropy covariance remains uncontrolled. Exact and numerical obstructions
+identify several tempting shortcuts that cannot complete the proof.
+\end{abstract}
+
+\section{The target and what is now proved}
+
+Let $R=(R_1,\ldots,R_C)$ range over the permutations of $(1,\ldots,C)$.
+For $a\in\R^C$, define
+\[
+ L_a(R)=\sum_{j=1}^C a_jR_j,\qquad
+ Z_C(a)=\sum_R e^{L_a(R)},\qquad
+ \Pp_a(R)=\frac{e^{L_a(R)}}{Z_C(a)},\qquad
+ g_C(a)=\E_a L_a.
+\]
+The thermal derivative is
+\begin{equation}
+ D_i(a):=\partial_{a_i}g_C(a)
+       =\E_aR_i+\Cov_a(R_i,L_a).
+ \label{eq:thermal}
+\end{equation}
+The original thermal inequality is $D_i\ge0$. The sharper target is
+\begin{equation}
+ \boxed{D_i(a)\ge\tfrac12\quad
+        \text{for every }C,\ a\in\R^C,\ i\in[C].}
+ \tag{$T_{1/2}$}\label{eq:target}
+\end{equation}
+The following statements are proved in this note.
+
+\begin{center}
+\begin{tabular}{p{0.61\linewidth}p{0.29\linewidth}}
+\toprule
+Statement & Scope\\\midrule
+Tagged rank marginals are log-concave & Every capacity and profile\\
+Marginal half-unit inequality for monotone log-concave laws & Every finite support size\\
+Thermal bound $D_i\ge1-3/e^2-(\log2)/8>1/2$ & Every profile, $C=3$\\
+Thermal bound $D_i>1/2$ & Every profile, $1\le C\le5$; exact certificate\\
+Strict CLIMB log-radial monotonicity away from the uniform point & $1\le C\le5$, every catalogue size $N>C$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last conclusion uses the strongly Rayleigh/Gale-order bridge recalled
+in Section~\ref{sec:climb}. Nothing here establishes
+\eqref{eq:target} for arbitrary $C$.
+
+Useful exact checks are
+\[
+ D_i(a+t\one)=D_i(a),\qquad
+ \sum_iD_i(a)=\frac{C(C+1)}2,\qquad
+ D_i(a)+D_i(-a)=C+1.
+\]
+The first follows because a common shift adds a constant to every
+permutation energy. The second uses $\sum_iR_i=C(C+1)/2$.
+The third follows by reflecting ranks, $R\mapsto(C+1)\one-R$.
+
+\subsection{Why one half is the correct universal constant}
+
+Take $a_1=0$ and $a_2=\cdots=a_C=d>0$. Then
+$q_r=\Pp(R_1=r)$ is proportional to $e^{-dr}$, and
+\[
+ D_1=\E R_1-d\Var(R_1).
+\]
+For an untruncated geometric law on $\{1,2,\ldots\}$ this expression is
+\[
+ \frac1{1-e^{-d}}-\frac{d e^{-d}}{(1-e^{-d})^2}
+ =\frac12+\frac d6+O(d^3).
+\]
+Choose, for example, $d=C^{-1/2}$. Truncation errors tend to zero
+exponentially in $\sqrt C$, and $D_1\to1/2$. Consequently no lower
+constant greater than one half can hold uniformly over all capacities.
+
+\section{A permanent inequality that proves rank log-concavity}
+\label{sec:permanent}
+
+The key structural result is valid in every dimension. Its proof does
+not use the finite-capacity computation.
+
+\begin{lemma}[Quadratic signature]
+Let $B$ be a positive $n\times(n-2)$ matrix, $n\ge2$, and set
+\[
+ K_{ii}=0,\qquad
+ K_{ij}=\per(B\text{ with rows }i,j\text{ deleted})\quad(i\ne j).
+\]
+The empty permanent is one. Then
+\[
+ \per(B,u,v)=u^TKv,
+ \qquad
+ \one^TKs=0\ \Longrightarrow\ s^TKs\le0.
+ \label{eq:signature}\tag{2.1}
+\]
+\end{lemma}
+
+\begin{proof}
+Expansion in the last two columns proves the bilinear identity.
+For completeness, a short stability proof supplies the signature fact.
+A real polynomial is stable if it has no zero when all variables have
+positive imaginary parts. The polynomial $z_1\cdots z_n$ is stable.
+
+A positive directional derivative $D_b=\sum_jb_j\partial_{z_j}$
+preserves stability for a nonzero homogeneous stable polynomial $p$
+with nonnegative coefficients and positive degree. Indeed, fix $z$ in
+the product upper half-plane and write $F(t)=p(z+tb)$. Its leading
+coefficient is $p(b)>0$, and all its roots $\rho$ have strictly negative
+imaginary part. Thus
+\[
+ \frac{F'(0)}{F(0)}=\sum_\rho\frac1{-\rho}
+\]
+has strictly negative imaginary part, so $D_bp(z)\ne0$.
+
+Applying the $n-2$ directional derivatives given by the columns of $B$
+shows that
+\[
+ f(z)=\sum_{i<j}K_{ij}z_iz_j=\tfrac12z^TKz
+\]
+is stable. For real $s$, $f(s+t\one)$ has only real roots: stability
+excludes upper-half-plane roots, and real coefficients exclude their
+conjugates. If $\one^TKs=0$, this polynomial is
+$\tfrac12(s^TKs+t^2\one^TK\one)$. Its real-rootedness and
+$\one^TK\one>0$ imply $s^TKs\le0$.
+\end{proof}
+
+\begin{theorem}[Reciprocal-column inequality]
+For nonnegative $B\in\R^{n\times(n-2)}$ and $x\in\R_{>0}^n$,
+\begin{equation}
+ \boxed{\per(B,x,x^{-1})^2
+ \ge\per(B,x,\one)\per(B,\one,x^{-1}).}
+ \label{eq:reciprocal}
+\end{equation}
+Here reciprocals are taken coordinatewise. If $B$ is positive, equality
+holds if and only if $x$ is constant.
+\end{theorem}
+
+\begin{proof}
+First take $B$ positive and let $K$ be as in the lemma. Write
+$P=x^TK\one$, $Q=\one^TKx^{-1}$. Replace $x$ by $t x$, with
+$t=\sqrt{Q/P}$, and its reciprocal by $t^{-1}x^{-1}$. This preserves
+$x^TKx^{-1}$ and balances the two other permanents at $M=\sqrt{PQ}$.
+For the balanced vectors put
+\[
+ c=\tfrac12(x+x^{-1}),\qquad s=\tfrac12(x-x^{-1}).
+\]
+Then $c\ge\one$ and $\one^TKs=0$. Therefore
+\begin{equation}
+ x^TKx^{-1}=c^TKc-s^TKs
+ \ge c^TKc\ge\one^TKc=M.
+ \label{eq:balance}
+\end{equation}
+Squaring proves the result. If $x$ is not constant, the balanced $c$
+has a coordinate strictly greater than one. Since $Kc>0$,
+$(c-\one)^TKc>0$, so the second inequality is strict. Constant $x$
+gives equality. Nonnegative $B$ follows by approximation.
+\end{proof}
+
+\begin{theorem}[Deleted-rank permanents]
+For $b_1,\ldots,b_{C-1}\in\R$, let
+\[
+ Z_r=\per\bigl(e^{b_j s}\bigr)_{
+ j\in[C-1],\ s\in[C]\setminus\{r\}}.
+\]
+Then $Z_r^2\ge Z_{r-1}Z_{r+1}$ for every interior rank.
+For $C\ge3$, all these inequalities are strict unless all $b_j$ are equal.
+\end{theorem}
+
+\begin{proof}
+Fix an interior $r$ and divide row $j$ by $e^{r b_j}$. The three
+distinguished columns $r-1,r,r+1$ become $x^{-1},\one,x$, where
+$x_j=e^{b_j}$. The other columns form one common matrix $B$.
+Up to the same row factor, the three permanents are
+\[
+ Z_r=\per(B,x^{-1},x),\quad
+ Z_{r-1}=\per(B,\one,x),\quad
+ Z_{r+1}=\per(B,x^{-1},\one).
+\]
+The claim and strictness are exactly \eqref{eq:reciprocal}.
+\end{proof}
+
+For a tagged item $i$, its rank marginal is
+\[
+ q_r=\Pp_a(R_i=r)=\frac{e^{a_ir}Z_r}{\sum_s e^{a_is}Z_s},
+\]
+where the $b_j$ are the competing parameters. Multiplication by a
+geometric sequence preserves log-concavity. Thus every tagged marginal
+is log-concave; for $C\ge3$ it is strictly log-concave at every interior
+rank unless all competing parameters are tied. In that exceptional
+case the marginal is geometric.
+
+\begin{remark}[A broader permanent statement]
+The deleted-column permanents of any positive $n\times(n+1)$ matrix
+whose rows are log-convex form a log-concave sequence. For three
+consecutive columns $u,v,w$, divide row $j$ by $\sqrt{u_jw_j}$.
+The columns become $x^{-1},z,x$ with $z\le\one$. Apply
+\eqref{eq:reciprocal}, then monotonicity of the permanent in its
+nonnegative entries.
+\end{remark}
+
+\section{Where the half-unit constant enters, and what is missing}
+\label{sec:entropy}
+
+Let $H_r$ be the Shannon entropy, in natural logarithms, of the
+remaining assignment conditional on $R_i=r$. Since
+$\log\Pp_a(R)=L_a(R)-\log Z_C(a)$, conditioning gives
+\[
+ \E[L_a\mid R_i=r]=\log Z_C(a)+\log q_r-H_r.
+\]
+Consequently the exact decomposition is
+\begin{equation}
+ \boxed{D_i=m+\Cov(R_i,\log q_{R_i})-\Cov(R_i,H_{R_i}),
+ \qquad m=\E R_i.}
+ \label{eq:entropy}
+\end{equation}
+The minus sign on the conditional-entropy covariance is essential.
+
+\begin{lemma}[Variance of a positive-integer log-concave law]
+If $R$ has a positive log-concave pmf on $\{1,\ldots,C\}$ and mean $m$,
+then $\Var(R)\le m(m-1)$.
+\end{lemma}
+
+\begin{proof}
+Put $X=R-1$, $p_k=\Pp(X=k)$, and $T_k=\Pp(X\ge k)$, with $T_0=1$.
+Log-concavity implies that $p_{k+j}/p_k$ decreases with $k$ for each
+$j$. Hence $T_k/p_k$ decreases, the hazard $p_k/T_k$ increases, and
+$T_{k+1}/T_k$ decreases. Thus $T_{i+j}\le T_iT_j$.
+It follows that
+\[
+ \E[X(X-1)]=2\sum_{i,j\ge1}T_{i+j}
+ \le2\left(\sum_{i\ge1}T_i\right)^2=2(\E X)^2.
+\]
+Adding $\E X-(\E X)^2$ proves the variance bound.
+\end{proof}
+
+\begin{theorem}[The monotone marginal half-unit bound]
+For a monotone log-concave pmf $q$ on $\{1,\ldots,C\}$,
+\begin{equation}
+ \boxed{\E R+\Cov(R,\log q_R)>\tfrac12.}
+ \label{eq:marginal-half}
+\end{equation}
+If $q$ is decreasing, the left side is at least
+$m-\sqrt{m(m-1)}>1/2$.
+\end{theorem}
+
+\begin{proof}
+The monotone varentropy theorem of Melbourne and Palafox-Castillo
+\cite[Theorem 2.5]{mpc} gives
+\[
+ \Var(\log q_R)<1.
+\]
+For decreasing $q$, Cauchy--Schwarz and the variance lemma give
+\[
+ m+\Cov(R,\log q_R)
+ \ge m-\sqrt{\Var(R)\Var(\log q_R)}
+ \ge m-\sqrt{m(m-1)}>\tfrac12.
+\]
+The last inequality follows by squaring against $m-1/2$.
+If $q$ is increasing, $\Cov(R,\log q_R)\ge0$ by the elementary
+two-copy covariance identity, and $m\ge1$.
+\end{proof}
+
+This is a sharp universal half-unit result for the marginal expression.
+Geometric laws and the truncation limit in Section 1 show sharpness.
+The monotonicity hypothesis must be retained: general unimodal
+log-concave laws can have varentropy greater than one.
+
+If the tagged parameter is minimal, $a_i\le a_j$ for all $j$, then its
+rank marginal is decreasing. To see this, pair a permutation with
+$R_i=r$ to the permutation obtained by swapping the tag with the item
+$j$ at rank $r+1$. The weight ratio is $e^{a_i-a_j}\le1$, and the
+pairing is a bijection. Combined with Section~\ref{sec:permanent},
+this proves all hypotheses of \eqref{eq:marginal-half} for minimum tags.
+
+\subsection{The precise unresolved inequality}
+
+The cleanest missing sign on this route is
+\begin{equation}
+ \boxed{\Cov_a(R_i,H_{R_i})\le0
+ \quad\text{when }a_i=\min_j a_j.}
+ \tag{E$_{\min}$}\label{eq:entropy-sign}
+\end{equation}
+If proved, it would yield $D_i>1/2$ for every minimum tag, in every
+capacity. A further argument would still be required for arbitrary
+tags. Gradient ordering
+$a_i\le a_j\Rightarrow D_i\le D_j$ would suffice, but is not proved
+here. Neither missing step is being assumed.
+
+There is an exact endpoint identity $H_1=H_C$: the remaining rank sets
+$\{2,\ldots,C\}$ and $\{1,\ldots,C-1\}$ differ by translation, which
+multiplies all assignment weights by the same factor. However, the
+entropy sequence need not be convex or have a single valley. For
+example, competing parameters $(0,0,3,3,6,6)$ give, numerically,
+\[
+ (H_1,\ldots,H_7)\approx
+ (2.525827,2.509880,2.323462,2.495804,2.323462,2.509880,2.525827).
+\]
+Thus a proof of \eqref{eq:entropy-sign} must use more than a presumed
+simple shape of the entropy sequence.
+
+\section{An elementary all-profile proof at capacity three}
+\label{sec:three}
+
+\begin{theorem}
+For every $a\in\R^3$ and every tag,
+\[
+ \boxed{D_i(a)\ge1-\frac3{e^2}-\frac{\log2}{8}
+ =0.5073507527\ldots>\tfrac12.}
+\]
+The displayed constant is an elementary bound, not the optimal
+constant for three ranks.
+\end{theorem}
+
+\begin{proof}
+It suffices to treat tag one. Write
+$a_2=a_1+m+h$, $a_3=a_1+m-h$. Summing the six permutations gives
+\[
+ g_3(a)=2(a_1+a_2+a_3)+Q(m,h),
+\]
+where
+\[
+ Q(m,h)=
+ \frac{2m\sinh m\cosh h+2h\cosh m\sinh h+2h\sinh2h}
+ {2\cosh m\cosh h+\cosh2h}.
+\]
+Since varying $a_1$ with the other coordinates fixed gives
+$\partial_{a_1}m=-1$ and $\partial_{a_1}h=0$, one has
+$D_1=2-\partial_m Q$.
+
+Let $U(m,\ell)$ be the mean of the three logits $(m,-m,\ell)$ under
+their softmax probabilities. For logits $b_j$ and probabilities $p_j$,
+put $H=-\sum p_j\log p_j$. The softmax derivative coefficients are
+\[
+ c_j=p_j(1+b_j-U)=p_j(1+\log p_j+H),\qquad \sum_jc_j=1.
+\]
+Since $p(1+\log p)\ge-e^{-2}$ and $H\ge0$, $c_j\ge-e^{-2}$.
+Thus
+\[
+ U_m=c_+-c_-=1-c_0-2c_-,\qquad |U_m|\le1+3e^{-2}.
+\]
+
+Now define
+\[
+ k=\frac{\cosh2h}{2\cosh h},\qquad
+ \ell=\log(2k),\qquad
+ f(z)=z\tanh z-\log\cosh z,\qquad
+ \varepsilon=f(2h)-f(h).
+\]
+An exact rearrangement yields
+\[
+ Q(m,h)=h\tanh h+U(m,\ell)+\frac{k\varepsilon}{\cosh m+k}.
+\]
+Hence
+\[
+ Q_m=U_m-\frac{k\varepsilon\sinh m}{(\cosh m+k)^2}.
+\]
+The function $f$ is even and $f'(z)=z\sech^2z$ for $z\ge0$.
+Since $\cosh z\ge1+z^2/2\ge\sqrt2z$,
+\[
+ 0\le\varepsilon=\int_{|h|}^{2|h|}z\sech^2z\,dz
+ \le\tfrac12\log2.
+\]
+The case $h=0$ is immediate. Also
+$k|\sinh m|/(\cosh m+k)^2\le1/4$. Consequently
+\[
+ |Q_m|\le1+3/e^2+(\log2)/8<3/2,
+\]
+which proves the claim. A rational verification of the last comparison
+is $e^2>22/3$, $\log2<7/10$, and
+$9/22+7/80=437/880<1/2$.
+\end{proof}
+
+\section{An exact half-unit certificate through capacity five}
+\label{sec:certificate}
+
+This section gives a finite, reproducible integer proof. It has no
+parameter grid, floating-point rounding, or assumption that extrema
+occur at tied coordinates.
+
+Sort $a_1\le\cdots\le a_C$ and put $d_k=a_{k+1}-a_k\ge0$. Define
+\[
+ t_k(R)=\sum_{j>k}R_j-\frac{(C-k)(C-k+1)}2,
+ \quad 0\le t_k(R)\le k(C-k),
+\]
+and
+\[
+ E_{\min}=\sum_{j=1}^C a_j(C+1-j),\qquad
+ L_a(R)=E_{\min}+\sum_{k=1}^{C-1}d_kt_k(R),\qquad
+ \zh=e^{-E_{\min}}Z_C(a).
+\]
+For an ordered pair of permutations $R,S$, abbreviate
+\[
+ A=t(R)+t(S),\quad B=R_i+S_i-1,\quad
+ c_k=(R_i-S_i)(t_k(R)-t_k(S)).
+\]
+The two-copy covariance identity gives exactly
+\begin{equation}
+ 2\zh^2(D_i-\tfrac12)
+ =\sum_{R,S}e^{d\cdot A}\left(B+\sum_k c_kd_k\right).
+ \label{eq:numerator}
+\end{equation}
+Set $y_k=e^{d_k/2}\ge1$. The elementary bound
+$0\le d_k\le y_k-y_k^{-1}$ yields
+\begin{align}
+ 2\zh^2(D_i-\tfrac12)&\ge Q_i(y),\label{eq:Qbound}\\
+ Q_i(y)&=
+ \sum_{R,S}B y^{2A}
+ +\sum_{R,S}\sum_{k:c_k<0}c_k
+       \bigl(y^{2A+e_k}-y^{2A-e_k}\bigr).
+ \label{eq:Q}
+\end{align}
+Indeed, positive covariance terms are discarded, while the negative
+terms use the upper bound on $d_k$ with the correct sign reversal.
+
+This is a polynomial, not merely a Laurent polynomial. A nonzero $c_k$
+forces $A_k\ge1$. Its degree in $y_k$ is at most $4k(C-k)$: if
+$A_k=2k(C-k)$, both heights are maximal and their difference vanishes.
+
+Expand $Q_i(1+u)$ in monomials, with $u_k\ge0$. The accompanying
+standard-library verifier computes every coefficient using Python
+integers. It independently reproduces the original NumPy/object-integer
+implementation. Every coefficient is strictly positive for every tag
+when $1\le C\le5$.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Capacity & Coefficients checked over all tags & Smallest coefficient\\
+\midrule
+1&1&1\\
+2&10&1\\
+3&243&1\\
+4&11,492&1\\
+5&903,125&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+More precisely, the smallest coefficient for sorted tag $i$ is $2i-1$.
+The constant coefficient is $C(C!)^2$. Thus the exact computation and
+\eqref{eq:Qbound} prove the following theorem.
+
+\begin{theorem}[All-profile finite-capacity half-unit theorem]
+For $1\le C\le5$, every $a\in\R^C$, and every tag $i$,
+\begin{equation}
+ \boxed{D_i(a)\ge\frac12+
+ \frac{C(C!)^2e^{2E_{\min}}}{2Z_C(a)^2}>\frac12.}
+ \label{eq:finite-theorem}
+\end{equation}
+For unsorted $a$, sort and relabel before forming $E_{\min}$.
+\end{theorem}
+
+For example, at $C=2$ and the minimum tag the entire certificate is
+\[
+ Q_1(y)=y^4-2y^3+4y^2+2y+3,
+ \qquad
+ Q_1(1+u)=u^4+2u^3+4u^2+8u+8.
+\]
+At $C=5$ each tag has coefficient-array shape $(17,25,25,17)$.
+The independent verifier constructs the polynomial from explicit
+permutation pairs and performs the substitution $y\mapsto1+u$ by an
+addition-only Horner shift along each coordinate. The largest reported
+coefficient is $47547634221742447399624$, well beyond fixed-width
+64-bit arithmetic; arbitrary-precision integers are essential.
+
+\section{Consequence for finite-cache CLIMB}
+\label{sec:climb}
+
+For a cache of capacity $C$ and catalogue of size $N>C$, the CLIMB
+stationary weight of an ordered cache is
+$x_{i_1}^C x_{i_2}^{C-1}\cdots x_{i_C}$. All ranks here are internal
+cache ranks. Summing over orders gives a probability law on size-$C$
+selected sets with generating polynomial proportional to
+\[
+ W_x(z)=\operatorname{MA}
+ \prod_{r=1}^C\left(\sum_{j=1}^N x_j^r z_j\right),
+\]
+where $\operatorname{MA}$ discards monomials that use any variable more
+than once. The product is real stable, and multiaffine truncation
+preserves stability. Hence the selected-set law is homogeneous
+strongly Rayleigh; see the stability framework in \cite{bbl}.
+
+Recall why this supplies the needed association. A size-$C$ set
+$S=\{s_1<\cdots<s_C\}$ precedes $T=\{t_1<\cdots<t_C\}$ in Gale order
+when $s_j\le t_j$ for every $j$. Every homogeneous strongly Rayleigh
+law is positively associated for this order. Induct on $N$, condition
+on whether the largest label $N$ is selected, and use stochastic
+covering \cite[Proposition 2.2]{pp}. It couples the conditioned
+remainders as $T_1\subset T_0$, with sizes $C-1$ and $C$.
+Consequently $T_1\cup\{N\}$ is Gale-above $T_0$. The conditional laws
+inherit strong Rayleigh, so both conditional covariances are nonnegative
+by induction, and the two conditional means of each increasing
+function are ordered. The law of total covariance completes the proof.
+
+Take $b_1\le\cdots\le b_N$ and a log-ray
+\[
+ p_j(\beta)=\frac{e^{\beta b_j}}{\sum_k e^{\beta b_k}},\qquad\beta\ge0.
+\]
+Let $S$ be the stationary cache set,
+$F_\beta(S)=\sum_{j\in S}p_j(\beta)$, and let $L=\sum_{j\in S}b_jR_j$
+be the unscaled internal energy. The hit probability satisfies
+\[
+ H_C'(\beta)=\E F_\beta'(S)+\Cov(F_\beta(S),L).
+\]
+Writing $q_j=\Pp(j\in S)$, direct differentiation gives
+\[
+ \E F_\beta'
+ =\sum_{j<k}p_jp_k(q_k-q_j)(b_k-b_j)\ge0.
+\]
+The inclusion probabilities are ordered by the $b_j$: swap labels
+$j,k$ between the events that exactly one is cached. At $\beta>0$,
+strictly different parameters give strictly ordered inclusion
+probabilities, since every internal rank is positive.
+
+Conditional on $S$,
+\[
+ \E[L\mid S]=\frac1\beta g_C(\beta b_S)\quad(\beta>0).
+\]
+If the thermal derivatives are nonnegative, this is Gale-increasing
+in $S$. So is $F_\beta(S)$. The association argument therefore gives
+$\Cov(F_\beta,L)=\Cov(F_\beta,\E[L\mid S])\ge0$.
+
+\begin{corollary}
+For every catalogue size $N>C$, every nonconstant log-direction $b$,
+and every capacity $1\le C\le5$, finite-cache CLIMB's stationary hit
+probability is strictly increasing along $p(\beta)$ for $\beta>0$.
+At $\beta=0$ its derivative is zero by symmetry, and monotonicity
+extends continuously to the uniform endpoint.
+\end{corollary}
+
+\section{Obstructions and a cancellation that survives them}
+\label{sec:obstructions}
+
+\subsection{The polynomial lower bound is not universal}
+
+The finite-capacity theorem does not justify conjecturing $Q_i\ge0$
+in all capacities. It fails at $C=7$. Take the minimum tag and
+\[
+ a_j=2\log v_j,\qquad v=(5,8,8,8,9,12,20).
+\]
+All original weights $e^{a_j}=v_j^2$ are integers, and the gap factors
+$2\sinh(d_k/2)=v_{k+1}/v_k-v_k/v_{k+1}$ are rational.
+An exact rational computation, independently reproduced using a
+different histogram summation, gives
+\[
+ -0.00422469865067
+ <\frac{Q_1(e^{d/2})}{\zh^2}
+ <-0.00422469865066.
+\]
+The full numerator and denominator are supplied in the result JSON.
+The actual thermal derivative is approximately $0.835275160517$.
+Thus the counterexample refutes the stronger lower bound, not
+\eqref{eq:target}.
+
+\subsection{Averaging competitors also fails as a local argument}
+
+Even a minimum tag need not have its derivative minimized by averaging
+two competitors at fixed mean. For $a=(0,m+h,m-h)$, put
+$c=\cosh m$, $s=\sinh m$. Differentiating the exact formula of
+Section~\ref{sec:three} gives
+\[
+ \left.\partial_h^2D_1(0,m+h,m-h)\right|_{h=0}
+ =\frac{3}{2(c+1/2)^3}
+ \left[3s(c+1/2)+m(2-c^2+c/2)\right].
+\]
+At $m=4$ the bracket is smaller than $-c^2+(7/2)c+8<0$, since
+$s<c$ and $c>9$. The first derivative vanishes by symmetry. Therefore
+\[
+ D_1(0,4+h,4-h)<D_1(0,4,4)
+\]
+for sufficiently small nonzero $h$. This rules out a direct convexity
+or Jensen argument in the competing parameters. It does not refute
+the weaker conjecture that a global minimizer, after also varying the
+mean, could have tied competitors.
+
+\subsection{Exact cancellation on alternating cycles}
+
+There is a useful all-capacity identity. Regard two independent
+permutations $R,S$ as perfect matchings between items and ranks.
+Their union splits into alternating cycles. Let $\mathcal C_i$ be the
+cycle containing the tag. Then
+\begin{equation}
+ \Cov(R_i,L_a)=\frac12\E\left[
+ (R_i-S_i)\sum_{j\in\mathcal C_i}a_j(R_j-S_j)\right].
+ \label{eq:cycle}
+\end{equation}
+Conditional on the union, the two orientations of each cycle are
+independent and equally weighted, because the product Gibbs weight
+does not change. Reversing any other cycle keeps $R_i-S_i$ fixed and
+negates that cycle's energy difference. Its contribution cancels.
+
+Taking negative parts only after this cancellation improves the
+polynomial lower bound coefficientwise after $y=1+u$. At the $C=7$
+example the improved normalized bound is approximately $0.270855$.
+Nevertheless it is not a proved universal bound. At the $C=10$ profile
+\[
+ (0,.9,.90390625,.93125,1.00546875,1.15,
+ 1.38828125,1.74375,2.23984375,2.9),
+\]
+five million independent replica samples estimate the improved bound
+as $-0.03580$ with standard error $0.00194$. This is numerical
+evidence against the strengthened inequality, not an exact proof of
+failure. The actual derivative, computed by a full finite-sum subset
+dynamic program, is approximately $0.790117463449$.
+
+The exact identity \eqref{eq:cycle} survives these obstructions, but a
+universal argument appears to need the favorable signed contributions
+as well. The source package records a further signed cycle-collapse
+identity; no half-unit estimate from it is claimed.
+
+\section{Reproducibility and the next mathematical step}
+
+The main reproducible theorem is run with
+\begin{verbatim}
+python3 verify_half_unit.py --max-c 5
+\end{verbatim}
+This requires only the Python standard library. The archive contains
+both independent certificate implementations and their matching
+integer results, the full proofs in TeX, an independent rational
+obstruction checker, and the numerical diagnostic sources.
+
+The numerical subset dynamic program evaluates all permutations via
+$O(C2^C)$ subset recursions using long-double log-domain arithmetic.
+It provides the gradient, a tagged Hessian row, rank probabilities,
+and conditional rank entropies. It was compared with direct factorial
+enumeration for $C=2,\ldots,7$, including the reflection and sum
+identities; maximum observed discrepancies were below $4\times10^{-14}$.
+Those checks validate the diagnostic implementation, not an inequality
+for untested profiles. The exact integer certificates do not depend on it.
+
+The preferred analytic route now has a precise boundary. The permanent
+argument proves rank log-concavity; the varentropy argument supplies
+the half-unit constant for every decreasing marginal. What remains is
+the joint relationship between those permanental marginals and the
+conditional assignment entropies. Proving \eqref{eq:entropy-sign}
+would settle every minimum tag. Extending that result to all tags, or
+controlling the signed cycle expression directly, would then complete
+the universal thermal statement. Neither completion is supplied here.
+
+\begin{thebibliography}{9}
+\bibitem{mpc}
+J. Melbourne and G. Palafox-Castillo,
+\emph{A discrete complement of Lyapunov's inequality and its information
+theoretic consequences}, arXiv:2111.06997 (2021), Theorem 2.5.
+\url{https://arxiv.org/abs/2111.06997}.
+
+\bibitem{bbl}
+J. Borcea, P. Br\"and\'en and T. M. Liggett,
+\emph{Negative dependence and the geometry of polynomials},
+arXiv:0707.2340.
+\url{https://arxiv.org/abs/0707.2340}.
+
+\bibitem{pp}
+R. Pemantle and Y. Peres,
+\emph{Concentration of Lipschitz functionals of determinantal and other
+strong Rayleigh measures}, arXiv:1108.0687, Proposition 2.2.
+\url{https://arxiv.org/abs/1108.0687}.
+\end{thebibliography}
+\end{document}

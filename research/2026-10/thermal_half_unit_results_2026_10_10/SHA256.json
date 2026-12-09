@@ -1,0 +1,23 @@
+{
+  "README.txt": "34cbd55b71dca95c814a001b9d1c063d65d618effc4ad91b728084eeceab88a1",
+  "thermal_half_unit_note.pdf": "15ad56d32e9ec5d08ec26722c6089d0a2a6e78e413696e5dbca9ed62546e7b2f",
+  "thermal_half_unit_note.tex": "cd1ed8f209ea62232d948840e2c3caccd2a9ccddeb5875a9ef390e7d96191ba2",
+  "verify_half_unit.py": "f75b73646e66af369b83d87e8b9ff6fca352d1f4a0051aa721cad23ed635296c",
+  "independent_certificate_results.json": "63bc464932246245ffe958004186d5aa9f4b19fa46645258e7fc32a1077ad2c1",
+  "verify_obstruction.py": "f5b87f8564c0bcb8ebee7ba041b2e2d60a3f9fbf33dbc5f2b520e09626fd6df5",
+  "independent_obstruction_results.json": "768d1bc8f985f6b63bbf6f48c376c4850e4aa322b033a61ffc246c746af96ebc",
+  "deleted_rank_logconcavity.tex": "186ecd550294fcf2a24d05c4a7fbba7f38afc6872c25b6c28291961ebeb39277",
+  "c3_softmax_proof.tex": "77d45fa89cce8b2d4d9523e1aff68b0e17a5a3fdc7acfb950c17469dbd127e49",
+  "competitor_collision_obstruction.tex": "4fe630b13e6b3d80492277c3c74498fcd568d0e9fb635f76ac26cf528341b4e1",
+  "thermal_dp.cpp": "37503da1520edddf5dbe574a9635d1ddcb218d6cdc18e6d14cda645666cf771e",
+  "thermal_dp.py": "a1350540e859d01ae2dee7c559d94ccb0e3492b85cf51072cd6e79479750a21f",
+  "search_profiles.py": "dc9084db5ed16a5a184242dea21a815b3b2a1ff5085471d6ecc47baa13771910",
+  "optimization_results.json": "f755a71643dd2dd60ade6587490bc053fea7a22d3dc7810f5296a237a2a933af",
+  "structural_diagnostics.json": "8d42eb2230d07f74993c1cc0ba2a934937b846539bde63e01aff47b7ecc4de1c",
+  "last_attack_notes.txt": "329faa9234be6edaaa658433166cc543c9020845a5c84c51a8f0c265e56faa27",
+  "thermal_finite_certificate.py": "b4da8d8404d2bfda7c24696fa9fc64806d321807effe71bb2f77886e8adda164",
+  "thermal_finite_certificate_results.json": "a6f18a706d43489667b8cd3c15f66189b0ccd09aaaa5d54c694485f0a91ec694",
+  "climb_core_cycle_Q.cpp": "9c407fa8ce5c97791c475a6ad195e2fa60732b0158acafe4bc69e60101e7dc8e",
+  "climb_core_cycle_Q_mc10.cpp": "972725a1ed47f73717fb3952c8b852863cd1b124a2c9377222babcdbcf64b96e",
+  "climb_core_thermal_entropy_lemmas.txt": "c0ca5cb06ed676c8eb01fb013798434c0c8afaefbe50d799351a097878192478"
+}

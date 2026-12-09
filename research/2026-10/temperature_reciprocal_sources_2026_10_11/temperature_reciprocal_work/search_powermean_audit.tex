@@ -1,0 +1,71 @@
+\section{Audit of the power-mean temperature formulation}
+
+For a fixed nonnegative competitor vector $b$, define
+\[
+ \nu_{p,r}=\frac{Z_{b,r}(p)^{1/p}}
+ {\sum_s Z_{b,s}(p)^{1/p}},\qquad p>0.
+\]
+Direct differentiation gives
+\[
+ \frac{d}{dp}\mathbb E_{\nu_p}f(R)
+ =-p^{-2}\operatorname{Cov}_{\nu_p}(f(R),H_{b,R}(p)).
+\]
+Thus the proposed monotonicity for all nonnegative $b$ and $0<p\le1$
+is exactly equivalent to the full escort covariance cone with arbitrary
+$\beta>0$, $\gamma\ge1$.  In one direction take $\beta=p$ and
+$\gamma=1/p$.  In the other direction, given $(b,\beta,\gamma)$, set
+$\widehat b=\gamma\beta b$ and $p=1/\gamma$.  Then
+\[
+ Z_{\widehat b,r}(p)=Z_{b,r}(\beta),\qquad
+ H_{\widehat b,r}(p)=H_{b,r}(\beta),\qquad
+ \nu_p^{\widehat b}=q_b(\beta)^{[\gamma]}.
+\]
+
+Writing $n=C-1$, $\mu=n^{-1}\sum_jb_j$, and $T=C(C+1)/2$, one has
+\[
+ \log Z_{b,r}(p)=\log(n!)+p\mu(T-r)+O(p^2).
+\]
+The common divergent term $\log(n!)/p$ cancels on normalization, so
+\[
+ \nu_{p,r}\longrightarrow
+ \frac{e^{-\mu r}}{\sum_{s=1}^C e^{-\mu s}}
+ \qquad(p\downarrow0).
+\]
+
+The proposed range $p\le1$ is sharp uniformly in capacity.  Every
+fixed $p>1$ corresponds to an escort exponent $\gamma=1/p<1$, for
+which the previously established high-temperature examples give a
+negative power-mean derivative in sufficiently large capacity.
+In particular, at $C=5$, for fixed base competitors
+$b=\varepsilon(0,1,1,1)$,
+\[
+ \left.\frac{d}{dp}\mathbb E_{\nu_p}R\right|_{p=2}
+ =-\frac{3}{64}\varepsilon^3+O(\varepsilon^5)<0
+\]
+for sufficiently small $\varepsilon>0$.
+
+\subsection{A failed Schur-convexity shortcut}
+
+The tag mean is not Schur-convex in the competitor parameters, already
+at capacity four.  For full parameters
+\[
+ a=(0,0,\log(11/10),\log8)
+\]
+and the first coordinate tagged, exact permutation enumeration gives
+\[
+ K_{01}=-\frac{5574786600665}{15151914362116},\qquad
+ K_{02}=-\frac{1406054363835}{3787978590529}.
+\]
+Consequently
+\[
+ K_{02}-K_{01}
+ =-\frac{49430854675}{15151914362116}<0,
+\]
+despite $a_1<a_2$.  Multiplying every Gibbs weight by $10^4$ makes
+it an integer, namely $11^{R_2}10^{4-R_2}8^{R_3}$, so this sign needs
+no floating-point or logarithmic evaluation.
+
+The weaker proposed bound that the actual tag mean dominates the
+truncated-geometric mean with parameter $\mu$ survived a quick check
+of 240 direct-enumeration profiles at $C=3,\ldots,7$.  That check is
+evidence only; the lower bound has not been proved independently here.

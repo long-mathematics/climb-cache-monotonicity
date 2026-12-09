@@ -1,0 +1,29 @@
+{
+  "schur_counterexample": {
+    "full_parameters": "(0,0,log(11/10),log8)",
+    "tag": 0,
+    "integer_partition": 342544048,
+    "tag_mean": "7831519/3892546",
+    "K01": "-5574786600665/15151914362116",
+    "K02": "-1406054363835/3787978590529",
+    "difference": "-49430854675/15151914362116"
+  },
+  "geometric_check": {
+    "trials": 240,
+    "capacity_range": [
+      3,
+      7
+    ],
+    "smallest_difference": {
+      "C": 3,
+      "b": [
+        0.0,
+        0.0015696520126686764
+      ],
+      "tag_mean": 1.9994767828772948,
+      "geometric_mean": 1.9994767827161566,
+      "gap": 1.6113821388330507e-10
+    },
+    "note": "Floating-point diagnostic, not a proof of the geometric-mean lower bound."
+  }
+}
