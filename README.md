@@ -88,3 +88,5 @@ The archive contains recovered earlier research drafts and code. Those files are
 No private chat exports, local environment, browser downloads, or credentials are included in this repository.
 
 [Conditional entropy proofs and exact checks](research/conditional-entropy/) · [Distance and relative entropy for nested clock laws](research/nested-clock-laws.md)
+
+[November research source archives and their verification commands](archive/2026-11-originals/).
