@@ -1,0 +1,837 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\hypersetup{hypertexnames=false,pdftitle={Conditional Entropy in the CLIMB Permutation-Energy Problem},pdfauthor={Research analysis prepared for long-mathematics}}
+\usepackage{microtype}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\dd}{\,\mathrm d}
+\allowdisplaybreaks
+\emergencystretch=1em
+\title{Conditional Entropy in the CLIMB\texorpdfstring{\\}{ }Permutation-Energy Problem\\[4pt]
+\large Rank log-concavity, a sharp universal half-margin,\texorpdfstring{\\}{ }and exact obstructions to stronger estimates}
+\author{Research analysis prepared for long-mathematics}
+\date{Research note --- December 8, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the conditional-entropy formulation of a sufficient inequality for
+all-capacity CLIMB power-path and Zipf monotonicity. For a permutation of
+$1,\ldots,C$ with weight $\exp(\sum_i x_iB_i)$, we prove that every tagged
+exponent marginal is log-concave, using a reciprocal-vector consequence of
+the quadratic permanent Alexandrov--Fenchel inequality. Separately, for
+every positive log-concave probability mass function $q$ on
+$\{1,\ldots,C\}$ with mean $\mu$, we prove
+$\mu+\Cov(R,\log q_R)\ge\mu-\sqrt{\mu(\mu-1)}>1/2$.
+The universal constant $1/2$ is sharp. The proof uses the published
+varentropy theorem of Melbourne and Palafox-Castillo and an elementary
+decomposition at a mode. These results isolate a strictly positive scalar
+contribution in the exact permutation-energy derivative. We also give
+integer and rational-logarithm certificates showing that its conditional
+entropy correction can exceed both $1/2$ and the mean-dependent scalar
+lower bound. Conditional entropy convexity and conditional energy
+concavity fail already at capacity four; a single-trough entropy profile
+fails at capacity ten. We prove the strict
+minimum-tag entropy sign at every capacity for fields
+$(t,0,\ldots,0,d)$ with $t\le0<d$. The unrestricted energy
+inequality, and consequently the full CLIMB conjecture, remain open in
+this note.
+\end{abstract}
+
+\paragraph{Status and provenance.}
+This is a research derivation with independent internal checking, prepared
+with AI assistance. No external peer review or novelty claim is made.
+The analytic theorems below have proofs; numerical searches are kept
+separate from exact finite certificates. The background CLIMB reduction
+is taken from the December 7 research supplement at repository revision
+\texttt{dc2efc75acc6d360ccea99a03b51998e7da208cf} \cite{CLIMB}.
+No new unrestricted CLIMB monotonicity theorem is asserted.
+
+\section{The precise target}
+
+Let $C\ge1$ and $x=(x_1,\ldots,x_C)\in\mathbb R^C$. On permutations
+$B=(B_1,\ldots,B_C)$ of $(1,\ldots,C)$ put
+\[
+ \Pr_x(B)=\frac{e^{L_x(B)}}{\calZ_C(x)},\qquad
+ L_x(B)=\sum_{i=1}^C x_iB_i,\qquad
+ \calZ_C(x)=\sum_B e^{L_x(B)}.
+\]
+Define the mean energy $\calE_C(x)=\E_x L_x(B)$. The sufficient
+permutation-energy inequality from \cite{CLIMB} is
+\begin{equation}
+ D_j(x):=\partial_{x_j}\calE_C(x)
+ =\E_xB_j+\Cov_x(B_j,L_x(B))\ge0
+ \quad\text{for every }C,x,j.
+ \tag{U}\label{eq:U}
+\end{equation}
+The consecutive exponents will be used explicitly in the
+log-concavity proof below.
+
+In the caching application, this permutation law describes the
+assignment to positions \emph{conditional on a fixed occupied set of
+$C$ objects}. It is not the law of an arbitrary catalogue item's
+exponent including the uncached value zero. In particular, the
+log-concavity theorem below does not assert log-concavity of a marginal
+with a large atom at zero.
+
+For context, let unnormalized catalogue strengths be
+$w_i(\alpha)=e^{\alpha a_i}$ and requests be
+$p_i(\alpha)=w_i(\alpha)/\sum_k w_k(\alpha)$. If $S$ is the occupied set,
+$\mu_\alpha$ its law, $u_i=\Pr(i\in S)$, and
+\[
+ h_\alpha(S)=\sum_{i\in S}p_i(\alpha),\qquad
+ c_\alpha(S)=\alpha^{-1}\calE_C(\alpha a_S),
+\]
+then the hit probability obeys
+\begin{equation}
+ H_C'(\alpha)=\Cov_{i\sim p(\alpha)}(u_i,a_i)
+ +\Cov_{S\sim\mu_\alpha}(h_\alpha(S),c_\alpha(S)).
+ \label{eq:hit-response}
+\end{equation}
+The first covariance is strictly positive for a nonconstant profile and
+a proper cache. The strong-Rayleigh occupied-set law and Gale-association
+argument in \cite{CLIMB} make the second nonnegative if \eqref{eq:U}
+holds. Thus \eqref{eq:U} would imply all-capacity power-path and Zipf
+monotonicity. It is a sufficient condition; it is not claimed equivalent
+to those caching statements or to every log-gap inequality.
+
+\section{The exact entropy decomposition}
+
+Fix a tagged coordinate $j$. Write
+\[
+ R=B_j,\qquad q_r=\Pr_x(R=r),\qquad \mu=\E_xR,
+ \qquad \calH_r=\Ent_x(B_{-j}\mid R=r).
+\]
+All entropies and logarithms in this note use natural logarithms. The
+conditional entropy $\calH_r$ is independent of $x_j$, since the factor
+$e^{rx_j}$ cancels on conditioning. Moreover,
+\begin{equation}
+ \partial_{x_j}q_r=q_r(r-\mu).
+ \label{eq:rank-tilt}
+\end{equation}
+
+\begin{proposition}[Entropy identity]\label{prop:identity}
+With
+\[
+ A(q)=\mu+\Cov_q(R,\log q_R),
+\]
+the exact derivative is
+\begin{equation}
+ \boxed{D_j(x)=A(q)-\Cov_q(R,\calH_R).}
+ \label{eq:entropy-identity}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The full Gibbs entropy is
+$\mathcal S_C=\log\calZ_C-\calE_C$. Its chain rule reads
+\[
+ \mathcal S_C=-\sum_rq_r\log q_r+\sum_rq_r\calH_r.
+\]
+Differentiate using \eqref{eq:rank-tilt}. The entropy derivative is
+$-\Cov(R,\log q_R)+\Cov(R,\calH_R)$, whereas
+$\partial_{x_j}\log\calZ_C=\mu$. Rearranging proves the identity.
+\end{proof}
+
+\section{Tagged-rank log-concavity in every capacity}
+
+The following lemma is the useful permanent inequality.
+
+\begin{lemma}[Reciprocal vectors]\label{lem:reciprocal}
+Let $n\ge2$, and let
+\[
+ F(v,w)=\per(v,w,c_3,\ldots,c_n)
+\]
+for positive fixed columns $c_3,\ldots,c_n$. Then, for $y>0$,
+\begin{equation}
+ F(y,y^{-1})^2\ge F(y,\one)F(y^{-1},\one).
+ \label{eq:reciprocal}
+\end{equation}
+Here reciprocals are coordinatewise. Equality holds if and only if all
+coordinates of $y$ coincide.
+\end{lemma}
+\begin{proof}
+First recall the quadratic permanent inequality
+\begin{equation}
+ F(v,\one)^2\ge F(v,v)F(\one,\one)
+ \quad(v\in\mathbb R^n).
+ \label{eq:quadratic-af}
+\end{equation}
+One direct proof starts with the real-stable product $\prod_i z_i$ and
+applies the positive directional derivatives
+$D_{c_3}\cdots D_{c_n}$. The resulting real-stable quadratic is
+$Q(z)=F(z,z)/2$. Positive directional differentiation preserves stability:
+on an upper-half-plane tuple, roots in the directional variable lie
+strictly below the real axis, and Gauss--Lucas gives the same property
+to the derivative. For real $v$, the polynomial $Q(v+t\one)$ is
+real-rooted, by stability and conjugation. Its nonnegative
+discriminant is precisely \eqref{eq:quadratic-af}. This is the
+quadratic Alexandrov--Fenchel inequality for diagonal mixed
+discriminants in permanent notation.
+
+Choose $t>0$ so that $a=ty$, $b=t^{-1}y^{-1}$ satisfy
+\[
+ F(a,\one)=F(b,\one)=s
+ :=\sqrt{F(y,\one)F(y^{-1},\one)}.
+\]
+Set $u=(a+b)/2$, $v=(a-b)/2$. Since $a_ib_i=1$, AM--GM gives
+$u\ge\one$ coordinatewise. Also $F(v,\one)=0$, so
+\eqref{eq:quadratic-af} gives $F(v,v)\le0$. Nonnegativity of the
+coefficients yields
+\[
+ F(y,y^{-1})=F(a,b)=F(u,u)-F(v,v)
+ \ge F(u,u)\ge F(u,\one)=s.
+\]
+Squaring proves \eqref{eq:reciprocal}. If $y$ is not constant, some
+coordinate of $u$ is strictly greater than one. The off-diagonal
+coefficients of $F$ are positive, so $F(u,u)>F(u,\one)$. Conversely,
+constant $y$ gives equality.
+\end{proof}
+
+\begin{theorem}[Every tagged marginal is log-concave]\label{thm:rank-lc}
+For every $C$, every $x\in\mathbb R^C$, and every tag $j$,
+\[
+ q_r^2\ge q_{r-1}q_{r+1},\qquad 2\le r\le C-1.
+\]
+For $C\ge3$, all these inequalities are strict unless all untagged
+fields are equal. A minimum-field tag has a nonincreasing marginal;
+a maximum-field tag has a nondecreasing marginal.
+\end{theorem}
+\begin{proof}
+Put $y_i=e^{x_i}$ for the $C-1$ untagged coordinates, and define
+\[
+ W_r=\per\bigl(y_i^s: s\in\{1,\ldots,C\}\setminus\{r\}\bigr).
+\]
+Then $q_r\propto e^{rx_j}W_r$. Fix an internal $r$. Divide each row
+by $y_i^r$, obtaining the same positive factor
+$K=\prod_i y_i^r$ in each of the three relevant permanents. Keep all
+columns outside exponents $r-1,r,r+1$ fixed, and denote the remaining
+bilinear permanent by $F$. Then
+\[
+ W_{r-1}=KF(\one,y),\qquad
+ W_r=KF(y^{-1},y),\qquad
+ W_{r+1}=KF(y^{-1},\one).
+\]
+Lemma~\ref{lem:reciprocal} gives the desired inequality for $W_r$.
+The geometric factor $e^{rx_j}$ cancels. Strictness follows from the
+same lemma; there are no internal inequalities to check for $C\le2$.
+
+For a minimum tag, map an assignment with tag rank $r+1$ to one with
+tag rank $r$ by swapping the tag with the object $i$ at rank $r$.
+This is a bijection whose weight ratio is $e^{x_i-x_j}\ge1$.
+Summing gives $q_r\ge q_{r+1}$. Reverse the comparison for a maximum
+tag. If some untagged field differs from the extremal tag, each adjacent
+comparison is strict.
+\end{proof}
+
+\section{A scalar covariance margin}
+
+The published input in this section is Melbourne--Palafox-Castillo's
+theorem \cite[Theorems 1.1 and 2.5]{MPC}: for a monotone log-concave
+probability sequence $p$,
+\begin{equation}
+ \Var(\log p_T)<1,
+ \qquad t\longmapsto\log\left(t\sum_k p_k^t\right)
+ \text{ is concave on }(0,\infty).
+ \label{eq:mpc}
+\end{equation}
+Monotonicity is required for this input; it is not silently discarded.
+The argument below removes that restriction for the particular scalar
+quantity $A(q)$.
+
+\begin{lemma}[Survival and entropy estimates]\label{lem:scalar-input}
+If $T$ has a positive log-concave pmf on $\{1,\ldots,n\}$ with mean
+$\nu$, then
+\begin{equation}
+ \nu\le\frac1{p_1},\qquad \Var T\le\nu(\nu-1).
+ \label{eq:survival}
+\end{equation}
+If the pmf is nonincreasing, then also
+\begin{equation}
+ \log p_1-\E\log p_T\le1.
+ \label{eq:entropy-mode}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $S_k=\Pr(T>k)$, so $S_0=1$. Since adjacent ratios of a
+log-concave sequence decrease, the ratios
+\[
+ \frac{S_k}{p_{k+1}}=
+ \sum_{\ell\ge0}\frac{p_{k+1+\ell}}{p_{k+1}}
+\]
+decrease with $k$. Thus hazards increase and $S_{k+1}/S_k$ decreases.
+It follows that $S_{i+j}\le S_iS_j$ and
+$S_k\le(1-p_1)^k$. Summation gives the first assertion and
+\[
+ \frac{\E[T(T+1)]}{2}
+ =\sum_{k\ge0}(k+1)S_k
+ \le\left(\sum_{k\ge0}S_k\right)^2=\nu^2,
+\]
+which gives the variance bound.
+
+For \eqref{eq:entropy-mode}, let
+$\Psi(t)=\log(t\sum_kp_k^t)$. The tangent inequality at $1$ from
+\eqref{eq:mpc}, divided by $t$ and followed by $t\to\infty$, gives
+$\log p_1\le\Psi'(1)=1+\E\log p_T$.
+\end{proof}
+
+\begin{theorem}[Universal half-margin]\label{thm:margin}
+Let $q$ be a positive log-concave pmf on $\{1,\ldots,C\}$, and let
+$R\sim q$, $\mu=\E R$. Define
+\[
+ b(u)=u-\sqrt{u(u-1)},\qquad u\ge1.
+\]
+Then
+\begin{equation}
+ \boxed{A(q):=\mu+\Cov(R,\log q_R)\ge b(\mu)>\frac12.}
+ \label{eq:margin}
+\end{equation}
+The first inequality is strict for $C\ge2$. The universal constant
+$1/2$ is sharp as the finite support size varies. No optimality of the
+mean-dependent function $b$ is claimed.
+\end{theorem}
+\begin{proof}
+For a nonincreasing pmf, Cauchy--Schwarz, \eqref{eq:mpc}, and
+\eqref{eq:survival} give
+\[
+ A(q)\ge\mu-
+ \sqrt{\Var R\Var(\log q_R)}\ge b(\mu),
+\]
+strictly in the nondegenerate case.
+
+For the general case, choose a mode $m$, set $a=m-1$, and write
+\[
+ \alpha=\Pr(R<m),\qquad \beta=\Pr(R\ge m)=1-\alpha.
+\]
+If $\alpha=0$, the preceding case applies. Otherwise put
+\[
+ \mu_L=\E[R\mid R<m],\qquad
+ \nu=\E[R-a\mid R\ge m],
+\]
+and let $\ell_L,\ell_R$ be the conditional expectations of
+$\log q_R$ on these two events. The left conditional sequence is
+nondecreasing, giving a nonnegative covariance with its logarithm.
+The right conditional sequence is nonincreasing and log-concave, so
+its scalar margin is at least $b(\nu)$. Moreover,
+\[
+ \ell_L\le\log q_m,\qquad
+ \ell_R\ge\log q_m-1,
+\]
+where the second bound follows from \eqref{eq:entropy-mode} applied
+to the normalized right conditional law. Total covariance therefore
+gives
+\begin{align}
+ A(q)&\ge \alpha\mu_L+\beta\{a+b(\nu)\}
+       -\alpha\beta(a+\nu-\mu_L)\notag\\
+ &=\alpha(1+\beta)\mu_L+\beta b(\nu)
+       +a\beta^2-\alpha\beta\nu.
+ \label{eq:mode-step}
+\end{align}
+There are $a$ atoms on the left, each at most $q_m$, so
+$\alpha\le aq_m$. The first atom of the right conditional law is
+$q_m/\beta$, hence $\nu\le\beta/q_m$ by \eqref{eq:survival}.
+Consequently $\alpha\nu\le a\beta$, and the last two terms of
+\eqref{eq:mode-step} have nonnegative sum. Also
+\[
+ \mu-\nu=\alpha\mu_L+a\beta-\alpha\nu\ge\alpha\mu_L\ge0.
+\]
+The function $b$ decreases from $1$ toward $1/2$, and
+$\mu_L\ge1$. Thus
+\begin{equation}
+ A(q)\ge\alpha(1+\beta)\mu_L+\beta b(\nu)
+ \ge(1+\alpha\beta)b(\mu)\ge b(\mu).
+ \label{eq:mode-bound}
+\end{equation}
+When $\alpha>0$, both $\alpha$ and $\beta$ are positive, so the final
+comparison to $b(\mu)$ is strict. The singleton case is immediate.
+
+To prove sharpness of $1/2$, use a positive geometric law of ratio
+$e^{-t}$:
+\[
+ A(q)=\frac1{1-e^{-t}}-
+ \frac{t e^{-t}}{(1-e^{-t})^2}\longrightarrow\frac12
+ \quad(t\downarrow0).
+\]
+For finite examples take $t=1/n$ and truncate at $C=n^2$.
+The first- and second-moment truncation errors, with the latter
+multiplied by $t$, tend to zero exponentially.
+\end{proof}
+
+\begin{remark}[A larger allowance when a mode is known]
+The first bound in \eqref{eq:mode-bound} is often much larger than
+$1/2$. For a nondecreasing pmf one has directly $A(q)\ge\mu$.
+These improvements are relevant: Section~\ref{sec:obstructions}
+shows that replacing the actual $A(q)$ by $b(\mu)$ can lose too
+much information for the entropy comparison.
+\end{remark}
+
+\begin{corollary}[Scalar power reweighting]
+For a fixed positive log-concave $q$, let
+$q_t(r)=q_r^t/\sum_kq_k^t$ and $\mu_t=\E_{q_t}R$. Then
+\[
+ \frac{\mathrm d}{\mathrm dt}(t\mu_t)=A(q_t)>\frac12.
+\]
+Thus $t(\mu_t-1/2)$ is strictly increasing.
+\end{corollary}
+\begin{proof}
+The law $q_t$ remains log-concave, and
+$\mu_t'=\Cov_{q_t}(R,\log q_R)$. The normalization constant in
+$\log q_t=t\log q-\log\sum q^t$ disappears from covariance.
+\end{proof}
+
+Power reweighting all permutations does not simply power their
+tagged-rank marginal. Combining Theorem~\ref{thm:rank-lc} with
+Theorem~\ref{thm:margin} and Proposition~\ref{prop:identity} proves,
+for every capacity and field vector,
+\begin{equation}
+ \boxed{D_j(x)\ge b(\E R)-\Cov(R,\calH_R).}
+ \label{eq:unconditional-margin}
+\end{equation}
+The conditional-entropy correction is the remaining quantity to control.
+
+\section{Positive covariance weights and a quantitative criterion}
+
+For an arbitrary positive law $q$ on $\{1,\ldots,C\}$ define
+\[
+ K_r=\sum_{k\le r}(\mu-k)q_k
+     =\Cov(R,\one_{\{R>r\}})>0\quad(1\le r<C).
+\]
+For every function $v$ on the ranks, expansion in threshold indicators
+gives
+\begin{equation}
+ \Cov(R,v_R)=\sum_{r=1}^{C-1}K_r\Delta v_r,
+ \qquad \sum_{r=1}^{C-1}K_r=\Var R.
+ \label{eq:stein}
+\end{equation}
+Consequently the exact signed expression is
+\begin{equation}
+ D_j(x)=\mu+\sum_rK_r\bigl(\Delta\log q_r-\Delta\calH_r\bigr).
+ \label{eq:signed}
+\end{equation}
+Keeping only positive entropy slopes and applying Cauchy--Schwarz yields
+\begin{equation}
+ \boxed{D_j(x)\ge A(q)-
+ \sqrt{\Var R\sum_rK_r(\Delta\calH_r)_+^2}.}
+ \label{eq:quadratic}
+\end{equation}
+These identities and the inequality require no log-concavity hypothesis.
+The statement that the right-hand side of \eqref{eq:quadratic} is
+nonnegative for every staircase Gibbs law is an \emph{unproved sufficient
+condition} for \eqref{eq:U}. A lower bound of $1/2$ for that right-hand
+side is stronger still and also unproved.
+
+There is a related weighted Poincare inequality
+\[
+ \Var_q(v_R)\le\sum_rK_r(\Delta v_r)^2.
+\]
+Indeed, if $F(r)=\Pr(R\le r)$, the threshold covariance kernel is
+$M_{rs}=F(\min(r,s))(1-F(\max(r,s)))\ge0$, its row sums are $K_r$,
+and $\Var(v_R)=\sum_{r,s}M_{rs}\Delta v_r\Delta v_s$.
+Apply $2ab\le a^2+b^2$. This is the discrete variance mechanism
+suggested by the conditional-score estimates in the Quicksort work
+\cite{QS}. An actual entropy-slope estimate is still needed.
+
+\section{Exact obstructions to stronger shortcuts}\label{sec:obstructions}
+
+\subsection{The correction can exceed the scalar lower bound}
+
+Take $C=15$, five fields equal to $0$, ten equal to $\log2$, and
+tag a high-field object. If $S\subseteq\{1,\ldots,15\}$ is the set
+of ten high-label positions, its weight is $2^{\sum S}$. Define
+\[
+ Z=\sum_{|S|=10}2^{\sum S},\quad
+ Z_r=\sum_{\substack{|S|=10\\r\in S}}2^{\sum S},\quad
+ T_r=\sum_{\substack{|S|=10\\r\in S}}(\sum S)2^{\sum S}.
+\]
+Then, exactly,
+\[
+ q_r=\frac{Z_r}{10Z},\qquad
+ \calH_r=\log Z_r-\frac{T_r}{Z_r}\log2+\log(5!\,9!).
+\]
+The factorial term cancels from the covariance. Enumerating the
+$\binom{15}{10}=3003$ subsets with integer arithmetic and bounding
+logarithms by rational intervals gives
+\begin{align*}
+ 0.55195871772803785398
+ &<\Cov(R,\calH_R)\\
+ &<0.55195871772803785400.
+\end{align*}
+The exact rational mean satisfies
+$\mu=10.24880084658686929\ldots$ and $b(\mu)<0.513$.
+Thus both proposed universal bounds
+\[
+ \Cov(R,\calH_R)\le\frac12,
+ \qquad \Cov(R,\calH_R)\le b(\mu)
+\]
+are false. This is not a counterexample to \eqref{eq:U}:
+\[
+ D_j(x)=10.73980067344585987978\ldots>10,
+ \qquad A(q)=11.2917593911738977\ldots.
+\]
+The tagged marginal is also checked to be positive and log-concave
+using exact rational inequalities. The verifier is
+\texttt{verify\_entropy\_covariance\_obstruction.py}.
+
+\subsection{Conditional entropy need not be convex}
+
+Take $C=4$, strengths $(1,1,1,2)$, and tag a strength-one object.
+Given its rank $r$, the strength-two object has conditional rank
+$s\ne r$ with probability proportional to $2^s$. Direct evaluation
+gives
+\[
+ \calH_3-2\calH_2+\calH_1
+ =\log\frac{154}{169}+\frac{131}{1001}\log2<0.
+\]
+The certified value lies between
+$-0.002234543425175747$ and $-0.002234543425175746$.
+Thus a universal convexity assertion fails even for a minimum tag.
+
+\subsection{Conditional energy need not be concave}
+
+Replace the strength-two object above by strength four. If
+$e_r=\E[L_x(B)\mid R=r]$, then
+\[
+ e_3-2e_2+e_1=\frac{313}{13041}\log4>0.
+\]
+Both capacity-four examples are certified by
+\texttt{verify\_entropy\_shape\_obstructions.py}.
+
+\subsection{A general entropy profile can have multiple troughs}
+
+Take $C=10$ and logarithmic fields
+\[
+ x=\log(3/2)\,(0,0,0,1,2,2,2,2,3,4),
+\]
+and tag any minimum-field label. Exact enumeration of the
+$10!/(3!4!)=25200$ assignments of field classes gives
+\begin{align*}
+ 0.05700526361524382800
+ &<\calH_6-\calH_5<0.05700526361524382801,\\
+ -0.00148150391412181280
+ &<\calH_7-\calH_6<-0.00148150391412181279.
+\end{align*}
+An increase followed by a decrease rules out a single trough.
+The certificate uses the integer weight
+$3^E2^{123-E}$, where $E=\sum_i b_iB_i$ and
+$b=(0,0,0,1,2,2,2,2,3,4)$. For $Z_r$ the sum of these weights
+over class assignments with class zero at rank $r$, and $T_r$
+the corresponding weighted sum of $E$, the exact entropy is
+\[
+ \calH_r=\log Z_r-\frac{T_r}{Z_r}\log(3/2)
+          +\log(2!4!)-123\log2.
+\]
+The verifier \texttt{verify\_entropy\_trough\_obstruction.py}
+and its result JSON give the integer sums and rational enclosures.
+Thus the shape argument used in Theorem~\ref{thm:one-exception}
+requires its special geometric structure.
+
+\subsection{How the logarithms are certified}
+
+For a positive rational $a$, write $a=2^k y$ with $1\le y<2$.
+Set $z=(y-1)/(y+1)$, so $0\le z<1/3$. For every integer $M\ge1$,
+\[
+ 2\sum_{m=0}^{M-1}\frac{z^{2m+1}}{2m+1}
+ \le\log y\le
+ 2\sum_{m=0}^{M-1}\frac{z^{2m+1}}{2m+1}
+ +\frac{2z^{2M+1}}{(2M+1)(1-z^2)}.
+\]
+The same formula with $z=1/3$ bounds $\log2$. Rational interval
+addition, respecting the signs of coefficients, then encloses every
+log-linear expression above. Printed decimals are for readability;
+the asserted signs use exact rational endpoints.
+
+\section{Cases completed by the entropy formulation}
+
+\subsection{Every capacity with tied untagged fields}
+
+If all untagged fields coincide, the conditional assignment is uniform
+for every $r$, so $\calH_r=\log((C-1)!)$. Hence
+$D_j=A(q)>1/2$ for $C\ge2$. The tagged rank law is a truncated
+geometric law. This supplies a direct entropy proof for this coordinate
+of the one-exceptional-field family; the broader two-level theorem is
+already part of \cite{CLIMB}.
+
+\subsection{Capacity three at every field vector}
+
+Let $d\ge0$ be the gap between the untagged fields. With binary entropy
+$h$ put
+\[
+ a=h\left(\frac{e^d}{1+e^d}\right),\qquad
+ b=h\left(\frac{e^{2d}}{1+e^{2d}}\right).
+\]
+Then $a\ge b$ and $(\calH_1,\calH_2,\calH_3)=(a,b,a)$. Therefore
+\[
+ \Cov(R,\calH_R)=(a-b)q_2(\mu-2)
+                   =(a-b)q_2(q_3-q_1).
+\]
+For a minimum tag this is nonpositive. For any tag it is at most
+$\log2/4$, since $q_2(q_3-q_1)\le q_2(1-q_2)\le1/4$.
+Thus the current method proves
+\[
+ D_j>\frac12-\frac{\log2}{4}>0.3267
+\]
+for every capacity-three field vector. The point is the completed
+entropy argument, not a new caching range or an optimal constant.
+
+\subsection{A tag at the center of a symmetric field profile}
+
+Suppose the multiset of untagged fields is symmetric about $x_j$.
+Subtract $x_j$ from every field, pair each remaining field $y$ with
+$-y$, and combine that label exchange with the rank reversal
+$B\mapsto C+1-B$. This bijection preserves Gibbs weights and takes
+the event $R=r$ to $R=C+1-r$. It follows that
+\[
+ q_r=q_{C+1-r},\qquad \calH_r=\calH_{C+1-r}.
+\]
+Both covariances in \eqref{eq:entropy-identity} vanish, and therefore
+\[
+ D_j(x)=\frac{C+1}{2}.
+\]
+This includes arbitrary symmetric untagged profiles, with no restriction
+on the number of distinct fields.
+
+\subsection{A minimum tag with one exceptional untagged field}
+
+The next result controls the conditional-entropy term itself in an
+all-capacity family with up to three distinct fields.
+
+\begin{lemma}[Conditioning on an interval]\label{lem:interval}
+Let $q$ be a positive nonincreasing pmf on $\{1,\ldots,C\}$. If
+$I=[a,b]$ is a nonempty interval of integer ranks and $a+b\ge C+1$,
+then $\E[R\mid R\in I]\ge\E R$. The inequality is strict if $q$
+is strictly decreasing and $I$ is proper.
+\end{lemma}
+\begin{proof}
+Pair ranks about $c=(a+b)/2\ge(C+1)/2$. For each available
+distance $s$, the mean of the pair $c-s,c+s$ is
+\[
+ m(s)=c-s\frac{q_{c-s}-q_{c+s}}{q_{c-s}+q_{c+s}}.
+\]
+The fraction is nonnegative and nondecreasing with $s$, since
+$q_{c-s}/q_{c+s}$ is nondecreasing. Thus $m(s)$ is nonincreasing.
+All paired portions outside $I$ have mean at most every paired
+portion inside $I$. Any unpaired outside ranks are on the left,
+below all ranks of $I$. The mean on the complement is therefore
+at most the mean on $I$. If $q$ strictly decreases, every outside
+pair has strictly smaller mean; any unpaired left rank also gives
+a strict comparison. A proper interval has a nonempty complement.
+\end{proof}
+
+\begin{theorem}[Strict minimum-tag entropy sign]\label{thm:one-exception}
+Let $C\ge3$ and consider fields $(t,0,\ldots,0,d)$ with $t\le0<d$.
+Tag the coordinate with field $t$. Then
+\begin{equation}
+ \boxed{\Cov_q(R,\calH_R)<0,\qquad
+ \partial_t\calE_C>A(q)\ge b(\E R)>\frac12.}
+ \label{eq:one-exception}
+\end{equation}
+For $d=0$ or $C=2$ the conditional entropy is constant, so its
+covariance is zero and the energy derivative still exceeds $1/2$.
+\end{theorem}
+\begin{proof}
+Put
+\[
+ p_r=\frac{e^{dr}}{\sum_{s=1}^C e^{ds}},\qquad
+ h=-\sum_rp_r\log p_r.
+\]
+The tagged law and conditional entropy are
+\[\begin{aligned}
+ q_r&\propto e^{tr}(1-p_r),\\
+ \calH_r&=\log((C-2)!)+G(p_r),\\
+ G(p)&=\log(1-p)+\frac{h+p\log p}{1-p},\\
+ G'(p)&=\frac{h+\log p}{(1-p)^2}.
+\end{aligned}\]
+In particular, $q$ is strictly decreasing. The derivative of $G$
+changes sign exactly once, from negative to positive, between
+$p_1$ and $p_C$. Deleting either endpoint of a geometric sequence
+leaves the same normalized geometric law, so $\calH_1=\calH_C$.
+Consequently $\calH_r$ has a single trough, and
+\[
+ V_r:=\calH_1-\calH_r\ge0,\quad V_1=V_C=0,
+ \quad V_r>0\ (1<r<C).
+\]
+The sequence $V_r$ is single-peaked.
+
+We next prove the precise reflection comparison
+\begin{equation}
+ \calH_r\ge\calH_{C+1-r}\quad\text{for }r\le(C+1)/2.
+ \label{eq:entropy-reflection}
+\end{equation}
+The central reflected rank, when present, gives equality directly.
+For $a=p_r<b=p_{C+1-r}$, every such pair has
+$ab=p_1p_C$, and
+\[
+ G(b)-G(a)=\int_a^b\frac{h+\log u}{(1-u)^2}\dd u.
+\]
+In the variable $z=\log u$, the positive density is
+$w(z)=e^z/(1-e^z)^2$, strictly increasing on $z<0$.
+The intervals $[\log a,\log b]$ all have center
+$c=(\log p_1+\log p_C)/2$.
+
+For any increasing positive density $w$, its mean on
+$[c-T,c+T]$ is nondecreasing in $T$. To see this, pair points at
+distance $s$ from $c$: their mean is
+\[
+ c+s\frac{w(c+s)-w(c-s)}{w(c+s)+w(c-s)}.
+\]
+The fraction is nonnegative and nondecreasing in $s$, because the
+ratio $w(c+s)/w(c-s)$ is nondecreasing. Hence the pair means are
+nondecreasing. The full interval mean is their positive weighted
+average; enlarging the interval adds only larger pair means.
+The outermost interval has weighted mean $-h$, because
+$G(p_C)=G(p_1)$. Every inner interval has mean at most $-h$.
+Thus $G(b)-G(a)\le0$, proving \eqref{eq:entropy-reflection}.
+Equivalently $V_r\le V_{C+1-r}$ on the left half.
+
+Every nonempty superlevel set $\{r:V_r>u\}$ is an interval $[a,b]$.
+The reflection comparison forces $a+b\ge C+1$: if $a$ is on the
+left half, its reflected rank must also be in the set; if $a$ is
+on the right half, the claim is immediate. Lemma~\ref{lem:interval}
+and the layer-cake identity therefore give
+\[
+ \Cov(R,V_R)
+ =\int_0^\infty\Cov(R,\one_{\{V_R>u\}})\dd u>0.
+\]
+Strictness holds because $q$ strictly decreases, every positive
+nonempty superlevel set is proper, and interior $V_r$ are positive.
+Since $\calH_r=\calH_1-V_r$, the claimed entropy sign follows.
+The energy bound follows from \eqref{eq:entropy-identity} and
+Theorems~\ref{thm:rank-lc} and \ref{thm:margin}.
+\end{proof}
+
+\begin{corollary}[A geometric complement inequality]
+For $C\ge3$, $d>0$, $p_r=e^{dr}/\sum_se^{ds}$, and
+$q_r=(1-p_r)/(C-1)$, one has
+\begin{equation}
+ \boxed{\Var_p(\log p_R)
+ <-(C-1)\Cov_q\bigl(\log p_R,\log(1-p_R)\bigr).}
+ \label{eq:geometric-complement}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:one-exception} at $t=0$.
+The high-field energy derivative is $\E_pR+d\Var_pR$, because
+its untagged fields coincide. The sum of all $C$ coordinate
+derivatives is $C(C+1)/2$, and the other $C-1$ derivatives agree.
+Subtracting the resulting low-tag derivative from $A(q)$ gives
+\[
+ \Cov_q(R,\calH_R)
+ =\frac{d}{C-1}\Var_pR+\Cov_q(R,\log q_R)<0.
+\]
+Multiply by $d(C-1)$ and use
+$\log p_r=dr-\log\sum_se^{ds}$ to obtain the result.
+\end{proof}
+
+Theorem~\ref{thm:one-exception} proves the minimum coordinate
+inequality in this family. It does not infer every coordinate
+inequality, or an unrestricted three-strength caching theorem.
+
+\section{The remaining targets}
+
+The exact remaining inequality is
+\begin{equation}
+ \Cov_q(R,\calH_R)\le A(q).
+ \label{eq:remaining}
+\end{equation}
+The theorems above establish the shape of $q$ and the positivity of
+$A(q)$ at every capacity. They do not establish
+\eqref{eq:remaining}.
+
+Two narrower possible steps are
+\begin{align}
+ \Cov(R,\calH_R)&\le0
+ &&\text{when }x_j=\min_i x_i,\label{eq:min-tag}\\
+ x_i\le x_j&\implies D_i(x)\le D_j(x).
+ \label{eq:gradient-order}
+\end{align}
+Neither is proved in general here. Together, they would imply
+$D_j>1/2$ for every tag. The second assertion is the differential
+criterion for Schur-convexity of the symmetric mean-energy function.
+It concerns expected permutation energy.
+
+There are useful exact identities for the conditional entropies.
+Shifting every remaining rank by one gives
+$\calH_1=\calH_C$. Reversing ranks gives
+$\calH_r(y)=\calH_{C+1-r}(-y)$ for logarithmic untagged fields $y$.
+Fixing those fields and setting
+\[
+ q_r(t)\propto e^{rt}W_r(y),\qquad
+ \Psi_y(t)=\sum_rq_r(t)\calH_r(y)
+\]
+makes \eqref{eq:min-tag} exactly
+$\Psi_y'(t)\le0$ for $t\le\min_i y_i$. Since both limits of
+$\Psi_y(t)$ as $t\to\pm\infty$ equal $\calH_1$, global decreasing
+behavior would be the wrong target.
+
+\subsection{A different allowance for maximum tags}
+
+For a maximum tag, Theorem~\ref{thm:rank-lc} gives a nondecreasing
+pmf and hence
+\[
+ A(q)\ge\mu\ge\frac{C+1}{2}.
+\]
+For example, an entropy-oscillation estimate
+$\max_r\calH_r-\min_r\calH_r\le2$ would suffice for these tags:
+the bounded-variable covariance inequality would give
+$\Cov(R,\calH_R)\le(C-1)/2$ and therefore $D_j\ge1$.
+The entropy-oscillation estimate is not proved here. This observation
+only illustrates why positive corrections larger than $1/2$ can be
+compatible with a comfortable positive energy derivative.
+
+\section{Verification and reproducibility}
+
+The accompanying bundle separates three kinds of evidence.
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+ \item \textbf{Analytic proofs:} the reciprocal permanent lemma,
+ tagged-rank log-concavity, the scalar half-margin, and the exact entropy
+ and threshold identities. Numerical sampling is not a premise.
+ \item \textbf{Exact finite certificates:} the four obstructions in
+ Section~\ref{sec:obstructions}, plus selected independent checks of
+ the algebraic identities. These use integer enumeration, rational
+ probabilities, and rational logarithm intervals.
+ \item \textbf{Exploratory computations:} subset and grouped permanent
+ dynamic programming. These guide conjectures but establish no
+ unrestricted sign or universal constant.
+\end{enumerate}
+The exact obstruction scripts use only the Python standard library.
+The exploratory code and its input conventions are documented
+separately in the bundle. The accompanying README gives the replay
+commands. All proved/open distinctions in this note are retained there.
+
+\begin{thebibliography}{9}
+\bibitem{MPC}
+J. Melbourne and G. Palafox-Castillo,
+\emph{A discrete complement of Lyapunov's inequality and its information
+theoretic consequences}, Ann. Appl. Probab. \textbf{33} (2023),
+4322--4340. DOI: \href{https://doi.org/10.1214/22-AAP1919}{10.1214/22-AAP1919}.
+\href{https://arxiv.org/abs/2111.06997}{arXiv:2111.06997};
+Theorems 1.1 and 2.5 of the preprint.
+\bibitem{CLIMB}
+C. D. Long, \emph{CLIMB cache monotonicity}, December 7, 2026
+research supplement, Section 5.
+\href{https://github.com/long-mathematics/climb-cache-monotonicity/blob/dc2efc75acc6d360ccea99a03b51998e7da208cf/research/capacity6/RESEARCH_NOTE.tex}{Pinned source};
+\href{https://github.com/long-mathematics/climb-cache-monotonicity/blob/dc2efc75acc6d360ccea99a03b51998e7da208cf/AUDIT.md}{claim ledger}.
+\bibitem{QS}
+C. D. Long, \emph{Quicksort conjectures}, December 8, 2026
+research notes on Gaussian criteria, conditional mixtures, and split
+response.
+\href{https://github.com/long-mathematics/quicksort-conjectures/tree/2353e8a6e41417c44eef77fc1f7422348e9d5c78}{Pinned repository revision}.
+\end{thebibliography}
+\end{document}

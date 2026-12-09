@@ -1,0 +1,21 @@
+{
+  "README.md": "9be7fa19d9d7dbdd3b54a6287a21841e919e362b926b4378293ab083efd57df5",
+  "entropy_exact/README.md": "34a31c3e3b1d3c4ec648898b5734955ff9ecd35083fa1af40fec545eb90abd44",
+  "entropy_exact/build_certified_results.py": "f02a57435ae98063b213024a308675cfd4967de51dc6fc0933579fda1285fc21",
+  "entropy_exact/certified_obstruction_results.json": "323c9adb718bf7d8c309a9e4824a07bf138832242ed7cd65e618b6dba87d0afc",
+  "entropy_exact/certified_obstruction_results.txt": "f66babad7a5b96be15c2d9c4e6083e822f39a63d20a5807701a2fe6fc636b31c",
+  "entropy_exact/certified_obstructions.py": "9f7fd418d2ad203c7cda133a777076a57cc5baeb407d800a3eec253d9c9cb2ac",
+  "entropy_exact/entropy_trough_obstruction_result.json": "38cd4e61188566dedff11af4a1ffd27bab54670a5392e4114c5c713c6f5843d4",
+  "entropy_exact/exact_log.py": "66444fc76a3f11fd1a90433c777aae026b204c0c1c272f8c65450e426e8e56c8",
+  "entropy_exact/staircase_identity_results.json": "0a47e1f26b6ba222b245c859cede5e0314975f0cbd21cfe30f965f5470d36935",
+  "entropy_exact/verify_entropy_covariance_obstruction.py": "8eee8c2679b18a415c0c9062eda2b3daccce610e8d278310729df1a8dacdd930",
+  "entropy_exact/verify_entropy_shape_obstructions.py": "dcb818122f1a2477b2000f290a54ec9ceb37a3b4f0a2ea4d59efd20e8dceaac5",
+  "entropy_exact/verify_entropy_trough_obstruction.py": "c55e573915f69f53dc4a1c9f6f4f0f8de33264cc847482cd20a22c8ad695cb63",
+  "entropy_exact/verify_staircase_identities.py": "603b614218f080ccae3b2a6fae90d47f2692b64f2de0dcd4a4539caa01fafd05",
+  "exploratory/DP_AUDIT.md": "fe8db11075fb8a57ca708b55baf5cec01ebdc90cbada637df1a9d4a6859ed7ab",
+  "exploratory/README.md": "16e77d0fef5df3236332937db61a5801cd86691d6d7914d6e19051cffae9175c",
+  "exploratory/entropy_dp_probe.cpp": "3f1da7c9bbefb18ba43ca78d0d80a8228b29a64af0ed46f30e7668fdd6ef5b3b",
+  "exploratory/entropy_group_dp.cpp": "dca8a1acc63ffe393c71d2abbb277a49ecfacca14504010c4e051d7e658c3b0f",
+  "pdf/climb_conditional_entropy.pdf": "eeb1e028e09bc11fcd9ecf7428b01d1e760a1527c49678aed2776286d2b43ec8",
+  "pdf/climb_conditional_entropy.tex": "fbaa8892b6107d6ea463d3c24a7ea2a455190cb44089796fb9c998dfd012005e"
+}

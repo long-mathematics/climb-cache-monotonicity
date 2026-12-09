@@ -1,0 +1,2064 @@
+{
+  "arithmetic": "integers, exact rationals, rational artanh logarithm enclosures, integer square-root enclosures",
+  "scope": "Selected finite instances only; no unrestricted U theorem is inferred.",
+  "case_count": 8,
+  "tag_count": 34,
+  "permutation_count": 5942,
+  "cases": [
+    {
+      "C": 3,
+      "input_strengths": [
+        "1",
+        "1",
+        "1"
+      ],
+      "common_scale_to_integers": 1,
+      "integer_strengths": [
+        1,
+        1,
+        1
+      ],
+      "permutations_enumerated": 6,
+      "partition_function_integer": "6",
+      "tags": [
+        {
+          "tag_zero_based": 0,
+          "q_exact": [
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "mu_exact": "2",
+          "variance_exact": "2/3",
+          "threshold_weights_K_exact": [
+            "1/3",
+            "1/3"
+          ],
+          "D_exact_log_form": {
+            "constant": "2",
+            "log_coefficients": {}
+          },
+          "A_interval": {
+            "lower": "2.000000000000000000000000000000",
+            "upper": "2.000000000000000000000000000000"
+          },
+          "D_interval": {
+            "lower": "2.000000000000000000000000000000",
+            "upper": "2.000000000000000000000000000000"
+          },
+          "entropy_covariance_interval": {
+            "lower": "0.000000000000000000000000000000",
+            "upper": "0.000000000000000000000000000000"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.585786437626904951198311275790",
+            "upper": "0.585786437626904951198311275791"
+          },
+          "quadratic_margin_certified_lower": "2.000000000000000000000000000000",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 1,
+          "q_exact": [
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "mu_exact": "2",
+          "variance_exact": "2/3",
+          "threshold_weights_K_exact": [
+            "1/3",
+            "1/3"
+          ],
+          "D_exact_log_form": {
+            "constant": "2",
+            "log_coefficients": {}
+          },
+          "A_interval": {
+            "lower": "2.000000000000000000000000000000",
+            "upper": "2.000000000000000000000000000000"
+          },
+          "D_interval": {
+            "lower": "2.000000000000000000000000000000",
+            "upper": "2.000000000000000000000000000000"
+          },
+          "entropy_covariance_interval": {
+            "lower": "0.000000000000000000000000000000",
+            "upper": "0.000000000000000000000000000000"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.585786437626904951198311275790",
+            "upper": "0.585786437626904951198311275791"
+          },
+          "quadratic_margin_certified_lower": "2.000000000000000000000000000000",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 2,
+          "q_exact": [
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "mu_exact": "2",
+          "variance_exact": "2/3",
+          "threshold_weights_K_exact": [
+            "1/3",
+            "1/3"
+          ],
+          "D_exact_log_form": {
+            "constant": "2",
+            "log_coefficients": {}
+          },
+          "A_interval": {
+            "lower": "2.000000000000000000000000000000",
+            "upper": "2.000000000000000000000000000000"
+          },
+          "D_interval": {
+            "lower": "2.000000000000000000000000000000",
+            "upper": "2.000000000000000000000000000000"
+          },
+          "entropy_covariance_interval": {
+            "lower": "0.000000000000000000000000000000",
+            "upper": "0.000000000000000000000000000000"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.585786437626904951198311275790",
+            "upper": "0.585786437626904951198311275791"
+          },
+          "quadratic_margin_certified_lower": "2.000000000000000000000000000000",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        }
+      ]
+    },
+    {
+      "C": 2,
+      "input_strengths": [
+        "1",
+        "7/3"
+      ],
+      "common_scale_to_integers": 3,
+      "integer_strengths": [
+        3,
+        7
+      ],
+      "permutations_enumerated": 2,
+      "partition_function_integer": "210",
+      "tags": [
+        {
+          "tag_zero_based": 0,
+          "q_exact": [
+            "7/10",
+            "3/10"
+          ],
+          "mu_exact": "13/10",
+          "variance_exact": "21/100",
+          "threshold_weights_K_exact": [
+            "21/100"
+          ],
+          "D_exact_log_form": {
+            "constant": "13/10",
+            "log_coefficients": {
+              "3": "21/100",
+              "7": "-21/100"
+            }
+          },
+          "A_interval": {
+            "lower": "1.122067449318687241120877423630",
+            "upper": "1.122067449318687241120877423631"
+          },
+          "D_interval": {
+            "lower": "1.122067449318687241120877423630",
+            "upper": "1.122067449318687241120877423631"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.000000000000000000000000000001",
+            "upper": "0.000000000000000000000000000001"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.675500200160160179415310687906",
+            "upper": "0.675500200160160179415310687907"
+          },
+          "quadratic_margin_certified_lower": "1.122067449318687241120877423630",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 1,
+          "q_exact": [
+            "3/10",
+            "7/10"
+          ],
+          "mu_exact": "17/10",
+          "variance_exact": "21/100",
+          "threshold_weights_K_exact": [
+            "21/100"
+          ],
+          "D_exact_log_form": {
+            "constant": "17/10",
+            "log_coefficients": {
+              "3": "-21/100",
+              "7": "21/100"
+            }
+          },
+          "A_interval": {
+            "lower": "1.877932550681312758879122576369",
+            "upper": "1.877932550681312758879122576370"
+          },
+          "D_interval": {
+            "lower": "1.877932550681312758879122576369",
+            "upper": "1.877932550681312758879122576370"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.000000000000000000000000000001",
+            "upper": "0.000000000000000000000000000001"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.609128788536428558849784551262",
+            "upper": "0.609128788536428558849784551263"
+          },
+          "quadratic_margin_certified_lower": "1.877932550681312758879122576369",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        }
+      ]
+    },
+    {
+      "C": 3,
+      "input_strengths": [
+        "1",
+        "2",
+        "5"
+      ],
+      "common_scale_to_integers": 1,
+      "integer_strengths": [
+        1,
+        2,
+        5
+      ],
+      "permutations_enumerated": 6,
+      "partition_function_integer": "1060",
+      "tags": [
+        {
+          "tag_zero_based": 0,
+          "q_exact": [
+            "35/53",
+            "29/106",
+            "7/106"
+          ],
+          "mu_exact": "149/106",
+          "variance_exact": "4193/11236",
+          "threshold_weights_K_exact": [
+            "1505/5618",
+            "1183/11236"
+          ],
+          "D_exact_log_form": {
+            "constant": "149/106",
+            "log_coefficients": {
+              "2": "-757/2809",
+              "5": "-1165/11236"
+            }
+          },
+          "A_interval": {
+            "lower": "1.019943975538372475110555737117",
+            "upper": "1.019943975538372475110555737118"
+          },
+          "D_interval": {
+            "lower": "1.051989602107401091729684630919",
+            "upper": "1.051989602107401091729684630920"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.032045626569028616619128893803",
+            "upper": "-0.032045626569028616619128893802"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.650530773173140452634209881635",
+            "upper": "0.650530773173140452634209881636"
+          },
+          "quadratic_margin_certified_lower": "0.980879227846714739440261431341",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 1,
+          "q_exact": [
+            "15/53",
+            "26/53",
+            "12/53"
+          ],
+          "mu_exact": "103/53",
+          "variance_exact": "1422/2809",
+          "threshold_weights_K_exact": [
+            "750/2809",
+            "672/2809"
+          ],
+          "D_exact_log_form": {
+            "constant": "103/53",
+            "log_coefficients": {
+              "2": "1422/2809",
+              "5": "-665/2809"
+            }
+          },
+          "A_interval": {
+            "lower": "1.905286987467623445540789415719",
+            "upper": "1.905286987467623445540789415720"
+          },
+          "D_interval": {
+            "lower": "1.913271299034377173685225745859",
+            "upper": "1.913271299034377173685225745860"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.007984311566753728144436330140",
+            "upper": "-0.007984311566753728144436330139"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.589367915621950589905254750804",
+            "upper": "0.589367915621950589905254750805"
+          },
+          "quadratic_margin_certified_lower": "1.805223114587057559787282700783",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 2,
+          "q_exact": [
+            "3/53",
+            "25/106",
+            "75/106"
+          ],
+          "mu_exact": "281/106",
+          "variance_exact": "3825/11236",
+          "threshold_weights_K_exact": [
+            "525/5618",
+            "2775/11236"
+          ],
+          "D_exact_log_form": {
+            "constant": "281/106",
+            "log_coefficients": {
+              "2": "-665/2809",
+              "5": "3825/11236"
+            }
+          },
+          "A_interval": {
+            "lower": "3.055635570886094466841429236911",
+            "upper": "3.055635570886094466841429236912"
+          },
+          "D_interval": {
+            "lower": "3.034739098858221734585089623221",
+            "upper": "3.034739098858221734585089623222"
+          },
+          "entropy_covariance_interval": {
+            "lower": "0.020896472027872732256339613690",
+            "upper": "0.020896472027872732256339613691"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.558921050798425905075693997240",
+            "upper": "0.558921050798425905075693997241"
+          },
+          "quadratic_margin_certified_lower": "3.016168846392777170145389540464",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "input_strengths": [
+        "1",
+        "1",
+        "1",
+        "2"
+      ],
+      "common_scale_to_integers": 1,
+      "integer_strengths": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "permutations_enumerated": 24,
+      "partition_function_integer": "180",
+      "tags": [
+        {
+          "tag_zero_based": 0,
+          "q_exact": [
+            "14/45",
+            "13/45",
+            "11/45",
+            "7/45"
+          ],
+          "mu_exact": "101/45",
+          "variance_exact": "2264/2025",
+          "threshold_weights_K_exact": [
+            "784/2025",
+            "103/225",
+            "553/2025"
+          ],
+          "D_exact_log_form": {
+            "constant": "101/45",
+            "log_coefficients": {
+              "2": "-194/675"
+            }
+          },
+          "A_interval": {
+            "lower": "2.015848118478427819338800852867",
+            "upper": "2.015848118478427819338800852868"
+          },
+          "D_interval": {
+            "lower": "2.045228810327956459219343656943",
+            "upper": "2.045228810327956459219343656944"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.029380691849528639880542804077",
+            "upper": "-0.029380691849528639880542804076"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.573191495381051940372618327899",
+            "upper": "0.573191495381051940372618327900"
+          },
+          "quadratic_margin_certified_lower": "1.907463015088812252342375435280",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 1,
+          "q_exact": [
+            "14/45",
+            "13/45",
+            "11/45",
+            "7/45"
+          ],
+          "mu_exact": "101/45",
+          "variance_exact": "2264/2025",
+          "threshold_weights_K_exact": [
+            "784/2025",
+            "103/225",
+            "553/2025"
+          ],
+          "D_exact_log_form": {
+            "constant": "101/45",
+            "log_coefficients": {
+              "2": "-194/675"
+            }
+          },
+          "A_interval": {
+            "lower": "2.015848118478427819338800852867",
+            "upper": "2.015848118478427819338800852868"
+          },
+          "D_interval": {
+            "lower": "2.045228810327956459219343656943",
+            "upper": "2.045228810327956459219343656944"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.029380691849528639880542804077",
+            "upper": "-0.029380691849528639880542804076"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.573191495381051940372618327899",
+            "upper": "0.573191495381051940372618327900"
+          },
+          "quadratic_margin_certified_lower": "1.907463015088812252342375435280",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 2,
+          "q_exact": [
+            "14/45",
+            "13/45",
+            "11/45",
+            "7/45"
+          ],
+          "mu_exact": "101/45",
+          "variance_exact": "2264/2025",
+          "threshold_weights_K_exact": [
+            "784/2025",
+            "103/225",
+            "553/2025"
+          ],
+          "D_exact_log_form": {
+            "constant": "101/45",
+            "log_coefficients": {
+              "2": "-194/675"
+            }
+          },
+          "A_interval": {
+            "lower": "2.015848118478427819338800852867",
+            "upper": "2.015848118478427819338800852868"
+          },
+          "D_interval": {
+            "lower": "2.045228810327956459219343656943",
+            "upper": "2.045228810327956459219343656944"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.029380691849528639880542804077",
+            "upper": "-0.029380691849528639880542804076"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.573191495381051940372618327899",
+            "upper": "0.573191495381051940372618327900"
+          },
+          "quadratic_margin_certified_lower": "1.907463015088812252342375435280",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 3,
+          "q_exact": [
+            "1/15",
+            "2/15",
+            "4/15",
+            "8/15"
+          ],
+          "mu_exact": "49/15",
+          "variance_exact": "194/225",
+          "threshold_weights_K_exact": [
+            "34/225",
+            "8/25",
+            "88/225"
+          ],
+          "D_exact_log_form": {
+            "constant": "49/15",
+            "log_coefficients": {
+              "2": "194/225"
+            }
+          },
+          "A_interval": {
+            "lower": "3.864313569016130622341969029168",
+            "upper": "3.864313569016130622341969029169"
+          },
+          "D_interval": {
+            "lower": "3.864313569016130622341969029168",
+            "upper": "3.864313569016130622341969029169"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.000000000000000000000000000001",
+            "upper": "0.000000000000000000000000000001"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.545555782405526446925395323812",
+            "upper": "0.545555782405526446925395323813"
+          },
+          "quadratic_margin_certified_lower": "3.864313569016130622341969029168",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        }
+      ]
+    },
+    {
+      "C": 4,
+      "input_strengths": [
+        "1",
+        "1",
+        "1",
+        "4"
+      ],
+      "common_scale_to_integers": 1,
+      "integer_strengths": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "permutations_enumerated": 24,
+      "partition_function_integer": "2040",
+      "tags": [
+        {
+          "tag_zero_based": 0,
+          "q_exact": [
+            "28/85",
+            "27/85",
+            "23/85",
+            "7/85"
+          ],
+          "mu_exact": "179/85",
+          "variance_exact": "6634/7225",
+          "threshold_weights_K_exact": [
+            "2632/7225",
+            "115/289",
+            "1127/7225"
+          ],
+          "D_exact_log_form": {
+            "constant": "179/85",
+            "log_coefficients": {
+              "4": "-2756/21675"
+            }
+          },
+          "A_interval": {
+            "lower": "1.843271141620664783605149398761",
+            "upper": "1.843271141620664783605149398762"
+          },
+          "D_interval": {
+            "lower": "1.929613505917120251649006530404",
+            "upper": "1.929613505917120251649006530405"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.086342364296455468043857131644",
+            "upper": "-0.086342364296455468043857131643"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.579822677997929281269383623863",
+            "upper": "0.579822677997929281269383623864"
+          },
+          "quadratic_margin_certified_lower": "1.702565778074233858657865581635",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 1,
+          "q_exact": [
+            "28/85",
+            "27/85",
+            "23/85",
+            "7/85"
+          ],
+          "mu_exact": "179/85",
+          "variance_exact": "6634/7225",
+          "threshold_weights_K_exact": [
+            "2632/7225",
+            "115/289",
+            "1127/7225"
+          ],
+          "D_exact_log_form": {
+            "constant": "179/85",
+            "log_coefficients": {
+              "4": "-2756/21675"
+            }
+          },
+          "A_interval": {
+            "lower": "1.843271141620664783605149398761",
+            "upper": "1.843271141620664783605149398762"
+          },
+          "D_interval": {
+            "lower": "1.929613505917120251649006530404",
+            "upper": "1.929613505917120251649006530405"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.086342364296455468043857131644",
+            "upper": "-0.086342364296455468043857131643"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.579822677997929281269383623863",
+            "upper": "0.579822677997929281269383623864"
+          },
+          "quadratic_margin_certified_lower": "1.702565778074233858657865581635",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 2,
+          "q_exact": [
+            "28/85",
+            "27/85",
+            "23/85",
+            "7/85"
+          ],
+          "mu_exact": "179/85",
+          "variance_exact": "6634/7225",
+          "threshold_weights_K_exact": [
+            "2632/7225",
+            "115/289",
+            "1127/7225"
+          ],
+          "D_exact_log_form": {
+            "constant": "179/85",
+            "log_coefficients": {
+              "4": "-2756/21675"
+            }
+          },
+          "A_interval": {
+            "lower": "1.843271141620664783605149398761",
+            "upper": "1.843271141620664783605149398762"
+          },
+          "D_interval": {
+            "lower": "1.929613505917120251649006530404",
+            "upper": "1.929613505917120251649006530405"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.086342364296455468043857131644",
+            "upper": "-0.086342364296455468043857131643"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.579822677997929281269383623863",
+            "upper": "0.579822677997929281269383623864"
+          },
+          "quadratic_margin_certified_lower": "1.702565778074233858657865581635",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 3,
+          "q_exact": [
+            "1/85",
+            "4/85",
+            "16/85",
+            "64/85"
+          ],
+          "mu_exact": "313/85",
+          "variance_exact": "2756/7225",
+          "threshold_weights_K_exact": [
+            "228/7225",
+            "32/289",
+            "1728/7225"
+          ],
+          "D_exact_log_form": {
+            "constant": "313/85",
+            "log_coefficients": {
+              "4": "2756/7225"
+            }
+          },
+          "A_interval": {
+            "lower": "4.211159482248639245052980408785",
+            "upper": "4.211159482248639245052980408786"
+          },
+          "D_interval": {
+            "lower": "4.211159482248639245052980408785",
+            "upper": "4.211159482248639245052980408786"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.000000000000000000000000000001",
+            "upper": "0.000000000000000000000000000001"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.539524558618089009437949472889",
+            "upper": "0.539524558618089009437949472890"
+          },
+          "quadratic_margin_certified_lower": "4.211159482248639245052980408785",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        }
+      ]
+    },
+    {
+      "C": 5,
+      "input_strengths": [
+        "1",
+        "2",
+        "2",
+        "5",
+        "9"
+      ],
+      "common_scale_to_integers": 1,
+      "integer_strengths": [
+        1,
+        2,
+        2,
+        5,
+        9
+      ],
+      "permutations_enumerated": 120,
+      "partition_function_integer": "9921342240",
+      "tags": [
+        {
+          "tag_zero_based": 0,
+          "q_exact": [
+            "1346940/2296607",
+            "630998/2296607",
+            "256613/2296607",
+            "54573/2296607",
+            "7483/2296607"
+          ],
+          "mu_exact": "3634482/2296607",
+          "variance_exact": "3419564523720/5274403712449",
+          "threshold_weights_K_exact": [
+            "1802037352500/5274403712449",
+            "1197079377964/5274403712449",
+            "361717071157/5274403712449",
+            "58730722099/5274403712449"
+          ],
+          "D_exact_log_form": {
+            "constant": "3634482/2296607",
+            "log_coefficients": {
+              "2": "-9524048478826/15823211137347",
+              "5": "-753791852435/15823211137347",
+              "9": "6382253367/5274403712449"
+            }
+          },
+          "A_interval": {
+            "lower": "0.990978348268927650710313490993",
+            "upper": "0.990978348268927650710313490994"
+          },
+          "D_interval": {
+            "lower": "1.091324096840703777575011594686",
+            "upper": "1.091324096840703777575011594687"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.100345748571776126864698103694",
+            "upper": "-0.100345748571776126864698103693"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.622386954740298786040012862778",
+            "upper": "0.622386954740298786040012862779"
+          },
+          "quadratic_margin_certified_lower": "0.948837187314953537493128738949",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 1,
+          "q_exact": [
+            "906915/4593214",
+            "4449203/13779642",
+            "2170889/6889821",
+            "892114/6889821",
+            "241844/6889821"
+          ],
+          "mu_exact": "34199837/13779642",
+          "variance_exact": "211551614073725/189878533648164",
+          "threshold_weights_K_exact": [
+            "6173127049475/21097614849796",
+            "42551655887267/94939266824082",
+            "1502971450397/5274403712449",
+            "4195796659906/47469633412041"
+          ],
+          "D_exact_log_form": {
+            "constant": "34199837/13779642",
+            "log_coefficients": {
+              "2": "30880700283373/47469633412041",
+              "5": "-12381239097775/47469633412041",
+              "9": "-468154274151/5274403712449"
+            }
+          },
+          "A_interval": {
+            "lower": "2.246076549712900094717651332653",
+            "upper": "2.246076549712900094717651332654"
+          },
+          "D_interval": {
+            "lower": "2.318021937485560118857158988223",
+            "upper": "2.318021937485560118857158988224"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.071945387772660024139507655571",
+            "upper": "-0.071945387772660024139507655570"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.564107272564853669828030849320",
+            "upper": "0.564107272564853669828030849321"
+          },
+          "quadratic_margin_certified_lower": "2.119704759081893255116265001530",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 2,
+          "q_exact": [
+            "906915/4593214",
+            "4449203/13779642",
+            "2170889/6889821",
+            "892114/6889821",
+            "241844/6889821"
+          ],
+          "mu_exact": "34199837/13779642",
+          "variance_exact": "211551614073725/189878533648164",
+          "threshold_weights_K_exact": [
+            "6173127049475/21097614849796",
+            "42551655887267/94939266824082",
+            "1502971450397/5274403712449",
+            "4195796659906/47469633412041"
+          ],
+          "D_exact_log_form": {
+            "constant": "34199837/13779642",
+            "log_coefficients": {
+              "2": "30880700283373/47469633412041",
+              "5": "-12381239097775/47469633412041",
+              "9": "-468154274151/5274403712449"
+            }
+          },
+          "A_interval": {
+            "lower": "2.246076549712900094717651332653",
+            "upper": "2.246076549712900094717651332654"
+          },
+          "D_interval": {
+            "lower": "2.318021937485560118857158988223",
+            "upper": "2.318021937485560118857158988224"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.071945387772660024139507655571",
+            "upper": "-0.071945387772660024139507655570"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.564107272564853669828030849320",
+            "upper": "0.564107272564853669828030849321"
+          },
+          "quadratic_margin_certified_lower": "2.119704759081893255116265001530",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 3,
+          "q_exact": [
+            "38292/2296607",
+            "453070/6889821",
+            "1303625/6889821",
+            "3023875/6889821",
+            "1994375/6889821"
+          ],
+          "mu_exact": "26999266/6889821",
+          "variance_exact": "42018569994320/47469633412041",
+          "threshold_weights_K_exact": [
+            "256676955980/5274403712449",
+            "8299507649500/47469633412041",
+            "1839021898375/5274403712449",
+            "14857772655625/47469633412041"
+          ],
+          "D_exact_log_form": {
+            "constant": "26999266/6889821",
+            "log_coefficients": {
+              "2": "-24762478195550/47469633412041",
+              "5": "42018569994320/47469633412041",
+              "9": "-1666079582385/5274403712449"
+            }
+          },
+          "A_interval": {
+            "lower": "4.333370031238649201907584158683",
+            "upper": "4.333370031238649201907584158684"
+          },
+          "D_interval": {
+            "lower": "4.287700869289422828746239775702",
+            "upper": "4.287700869289422828746239775703"
+          },
+          "entropy_covariance_interval": {
+            "lower": "0.045669161949226373161344382980",
+            "upper": "0.045669161949226373161344382981"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.536761056436384447348842243633",
+            "upper": "0.536761056436384447348842243634"
+          },
+          "quadratic_margin_certified_lower": "4.139684317249445329298945327242",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 4,
+          "q_exact": [
+            "4460/2296607",
+            "31518/2296607",
+            "158193/2296607",
+            "639333/2296607",
+            "1463103/2296607"
+          ],
+          "mu_exact": "10414922/2296607",
+          "variance_exact": "2596005877320/5274403712449",
+          "threshold_weights_K_exact": [
+            "36207684900/5274403712449",
+            "219696277644/5274403712449",
+            "777342580137/5274403712449",
+            "1562759334639/5274403712449"
+          ],
+          "D_exact_log_form": {
+            "constant": "10414922/2296607",
+            "log_coefficients": {
+              "2": "-936308548302/5274403712449",
+              "5": "-1666079582385/5274403712449",
+              "9": "2596005877320/5274403712449"
+            }
+          },
+          "A_interval": {
+            "lower": "5.066666795718324227590348600991",
+            "upper": "5.066666795718324227590348600992"
+          },
+          "D_interval": {
+            "lower": "4.984931158898753155964430653162",
+            "upper": "4.984931158898753155964430653163"
+          },
+          "entropy_covariance_interval": {
+            "lower": "0.081735636819571071625917947828",
+            "upper": "0.081735636819571071625917947829"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.531099422554720517136670894505",
+            "upper": "0.531099422554720517136670894506"
+          },
+          "quadratic_margin_certified_lower": "4.944151384210406408789672590913",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        }
+      ]
+    },
+    {
+      "C": 6,
+      "input_strengths": [
+        "1/3",
+        "1/2",
+        "1",
+        "2",
+        "4",
+        "7"
+      ],
+      "common_scale_to_integers": 6,
+      "integer_strengths": [
+        2,
+        3,
+        6,
+        12,
+        24,
+        42
+      ],
+      "permutations_enumerated": 720,
+      "partition_function_integer": "34824954685372503577067520",
+      "tags": [
+        {
+          "tag_zero_based": 0,
+          "q_exact": [
+            "9009631296/15745428755",
+            "34078262328/110218001285",
+            "11073237246/110218001285",
+            "37382301/2249346965",
+            "158080722/110218001285",
+            "9269168/110218001285"
+          ],
+          "mu_exact": "34523321016/22043600257",
+          "variance_exact": "274626240186680361696/485920312290410466049",
+          "threshold_weights_K_exact": [
+            "112437682715627273664/347085937350293190035",
+            "461143384603165964304/2429601561452052330245",
+            "111146262527909009574/2429601561452052330245",
+            "12871822250709296586/2429601561452052330245",
+            "905952542226622368/2429601561452052330245"
+          ],
+          "D_exact_log_form": {
+            "constant": "34523321016/22043600257",
+            "log_coefficients": {
+              "2": "274626240186680361696/485920312290410466049",
+              "3": "-115624167194989992594/347085937350293190035",
+              "6": "-489471796140815134833/2429601561452052330245",
+              "12": "-17729056843185794118/485920312290410466049",
+              "24": "1289900198967399588/347085937350293190035",
+              "42": "3105392650437579/1416677295307319143"
+            }
+          },
+          "A_interval": {
+            "lower": "1.057024202941119991498029492939",
+            "upper": "1.057024202941119991498029492940"
+          },
+          "D_interval": {
+            "lower": "1.160272984935975177355822906093",
+            "upper": "1.160272984935975177355822906094"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.103248781994855185857793413155",
+            "upper": "-0.103248781994855185857793413154"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.624516926370018720964718389591",
+            "upper": "0.624516926370018720964718389592"
+          },
+          "quadratic_margin_certified_lower": "1.048170719195022776700325185256",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 1,
+          "q_exact": [
+            "745633536/2249346965",
+            "6505395808/15745428755",
+            "629208024/3149085751",
+            "153312980/3149085751",
+            "14179326/2249346965",
+            "8737893/15745428755"
+          ],
+          "mu_exact": "31283310096/15745428755",
+          "variance_exact": "196221147434696371594/247918526678780850025",
+          "threshold_weights_K_exact": [
+            "11585565406238251776/35416932382682978575",
+            "15949755953334184384/49583705335756170005",
+            "5912015341118604328/49583705335756170005",
+            "1052238420973490808/49583705335756170005",
+            "552141013897211562/247918526678780850025"
+          ],
+          "D_exact_log_form": {
+            "constant": "31283310096/15745428755",
+            "log_coefficients": {
+              "2": "-115624167194989992594/347085937350293190035",
+              "3": "196221147434696371594/247918526678780850025",
+              "6": "-1735504845083778445142/5206289060254397850525",
+              "12": "-42004566174198379504/347085937350293190035",
+              "24": "-6029872252880728736/743755580036342550075",
+              "42": "12536941844399606/3035737061372826735"
+            }
+          },
+          "A_interval": {
+            "lower": "1.608024591274443682839002786601",
+            "upper": "1.608024591274443682839002786602"
+          },
+          "D_interval": {
+            "lower": "1.717101192124463347466506469529",
+            "upper": "1.717101192124463347466506469530"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.109076600850019664627503682929",
+            "upper": "-0.109076600850019664627503682928"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.586593781446586117674828611400",
+            "upper": "0.586593781446586117674828611401"
+          },
+          "quadratic_margin_certified_lower": "1.587668446707862672654372834337",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 2,
+          "q_exact": [
+            "801474904/9447257253",
+            "4784425018/22043600257",
+            "20479149329/47236286265",
+            "3209884637/15745428755",
+            "487681525/9447257253",
+            "200368726/22043600257"
+          ],
+          "mu_exact": "324884756604/110218001285",
+          "variance_exact": "38113349010353528300342/36444023421780784953675",
+          "threshold_weights_K_exact": [
+            "172050017111287014376/1041257812050879570105",
+            "2703531815476603168468/7288804684356156990735",
+            "12690614145598953630287/36444023421780784953675",
+            "974438943032640732043/7288804684356156990735",
+            "67408698220887310956/2429601561452052330245"
+          ],
+          "D_exact_log_form": {
+            "constant": "324884756604/110218001285",
+            "log_coefficients": {
+              "2": "-489471796140815134833/2429601561452052330245",
+              "3": "-1735504845083778445142/5206289060254397850525",
+              "6": "38113349010353528300342/36444023421780784953675",
+              "12": "-2658644739170433597634/7288804684356156990735",
+              "24": "-649018150851943062884/5206289060254397850525",
+              "42": "-458534927602963693/21250159429609787145"
+            }
+          },
+          "A_interval": {
+            "lower": "2.864943009274413668760167660391",
+            "upper": "2.864943009274413668760167660392"
+          },
+          "D_interval": {
+            "lower": "2.932408179551557255609839324823",
+            "upper": "2.932408179551557255609839324824"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.067465170277143586849671664432",
+            "upper": "-0.067465170277143586849671664431"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.551613450731998176379871988032",
+            "upper": "0.551613450731998176379871988033"
+          },
+          "quadratic_margin_certified_lower": "2.796468906697038522971083574119",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 3,
+          "q_exact": [
+            "169170606/15745428755",
+            "5852070013/110218001285",
+            "22566555066/110218001285",
+            "6961077292/15745428755",
+            "23767451832/110218001285",
+            "8120189088/110218001285"
+          ],
+          "mu_exact": "88611311466/22043600257",
+          "variance_exact": "497468918084944930228/485920312290410466049",
+          "threshold_weights_K_exact": [
+            "11261300045259522654/347085937350293190035",
+            "339387314874500740954/2429601561452052330245",
+            "846694997385020171824/2429601561452052330245",
+            "867984568685217189096/2429601561452052330245",
+            "354448609163169890688/2429601561452052330245"
+          ],
+          "D_exact_log_form": {
+            "constant": "88611311466/22043600257",
+            "log_coefficients": {
+              "2": "-17729056843185794118/485920312290410466049",
+              "3": "-42004566174198379504/347085937350293190035",
+              "6": "-2658644739170433597634/7288804684356156990735",
+              "12": "497468918084944930228/485920312290410466049",
+              "24": "-351246334456637783866/1041257812050879570105",
+              "42": "-697745159534299118/4250031885921957429"
+            }
+          },
+          "A_interval": {
+            "lower": "4.115292803125312566862182822640",
+            "upper": "4.115292803125312566862182822641"
+          },
+          "D_interval": {
+            "lower": "4.066304512450440215435376825837",
+            "upper": "4.066304512450440215435376825838"
+          },
+          "entropy_covariance_interval": {
+            "lower": "0.048988290674872351426805996803",
+            "upper": "0.048988290674872351426805996804"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.535694162326976083456544678239",
+            "upper": "0.535694162326976083456544678240"
+          },
+          "quadratic_margin_certified_lower": "3.976376339797188203035072508819",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 4,
+          "q_exact": [
+            "910765/1349608179",
+            "20970598/3149085751",
+            "338749832/6748040895",
+            "3287543072/15745428755",
+            "4133324416/9447257253",
+            "932623360/3149085751"
+          ],
+          "mu_exact": "78164823617/15745428755",
+          "variance_exact": "576562760001496242818/743755580036342550075",
+          "threshold_weights_K_exact": [
+            "3789960010765962/1416677295307319143",
+            "1111429580672330656/49583705335756170005",
+            "90010701534055033888/743755580036342550075",
+            "47951214394505600768/148751116007268510015",
+            "3041797517055681536/9916741067151234001"
+          ],
+          "D_exact_log_form": {
+            "constant": "78164823617/15745428755",
+            "log_coefficients": {
+              "2": "1289900198967399588/347085937350293190035",
+              "3": "-6029872252880728736/743755580036342550075",
+              "6": "-649018150851943062884/5206289060254397850525",
+              "12": "-351246334456637783866/1041257812050879570105",
+              "24": "576562760001496242818/743755580036342550075",
+              "42": "-937509559235969452/3035737061372826735"
+            }
+          },
+          "A_interval": {
+            "lower": "5.306962484939213272527011667371",
+            "upper": "5.306962484939213272527011667372"
+          },
+          "D_interval": {
+            "lower": "5.205722256596123607176068350714",
+            "upper": "5.205722256596123607176068350715"
+          },
+          "entropy_covariance_interval": {
+            "lower": "0.101240228343089665350943316656",
+            "upper": "0.101240228343089665350943316657"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.528088356419248620302546511439",
+            "upper": "0.528088356419248620302546511440"
+          },
+          "quadratic_margin_certified_lower": "5.155168230829462762694426088483",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 5,
+          "q_exact": [
+            "332144/6748040895",
+            "1914332/2249346965",
+            "75816272/6748040895",
+            "179811821/2249346965",
+            "1939955864/6748040895",
+            "1395586052/2249346965"
+          ],
+          "mu_exact": "2481155804/449869393",
+          "variance_exact": "296442518778825272/607147412274565347",
+          "threshold_weights_K_exact": [
+            "674679593695184/3035737061372826735",
+            "9756751202401112/3035737061372826735",
+            "31848824573451704/1011912353790942245",
+            "154422628805432176/1011912353790942245",
+            "304322267653792808/1011912353790942245"
+          ],
+          "D_exact_log_form": {
+            "constant": "2481155804/449869393",
+            "log_coefficients": {
+              "2": "3105392650437579/1416677295307319143",
+              "3": "12536941844399606/3035737061372826735",
+              "6": "-458534927602963693/21250159429609787145",
+              "12": "-697745159534299118/4250031885921957429",
+              "24": "-937509559235969452/3035737061372826735",
+              "42": "296442518778825272/607147412274565347"
+            }
+          },
+          "A_interval": {
+            "lower": "6.012631163320321009215918002156",
+            "upper": "6.012631163320321009215918002157"
+          },
+          "D_interval": {
+            "lower": "5.918190874341440396956386123001",
+            "upper": "5.918190874341440396956386123002"
+          },
+          "entropy_covariance_interval": {
+            "lower": "0.094440288978880612259531879154",
+            "upper": "0.094440288978880612259531879155"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.524986071407349016065999853242",
+            "upper": "0.524986071407349016065999853243"
+          },
+          "quadratic_margin_certified_lower": "5.910253396996136041537812471598",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        }
+      ]
+    },
+    {
+      "C": 7,
+      "input_strengths": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "5",
+        "8",
+        "13"
+      ],
+      "common_scale_to_integers": 1,
+      "integer_strengths": [
+        1,
+        1,
+        2,
+        3,
+        5,
+        8,
+        13
+      ],
+      "permutations_enumerated": 5040,
+      "partition_function_integer": "1073370039773029390080",
+      "tags": [
+        {
+          "tag_zero_based": 0,
+          "q_exact": [
+            "1021133296783600/2389089297927861",
+            "2440094206759210/7167267893783583",
+            "1187879113832570/7167267893783583",
+            "773758917845543/14334535787567166",
+            "77782362979889/7167267893783583",
+            "20502003998255/14334535787567166",
+            "981858939215/7167267893783583"
+          ],
+          "mu_exact": "4504011440175577/2389089297927861",
+          "variance_exact": "5250431448568717957758871110239/5707747673473439778268360035321",
+          "threshold_weights_K_exact": [
+            "2159617419554044078217246257600/5707747673473439778268360035321",
+            "5809858570403359984647945887350/17123243020420319334805080105963",
+            "882077284794202914029616777310/5707747673473439778268360035321",
+            "1383166127475298363810770073079/34246486040840638669610160211926",
+            "75180441085995490370590713565/11415495346946879556536720070642",
+            "11997936891410494426807231750/17123243020420319334805080105963"
+          ],
+          "D_exact_log_form": {
+            "constant": "4504011440175577/2389089297927861",
+            "log_coefficients": {
+              "2": "-1879956445905297712184562636466/5707747673473439778268360035321",
+              "3": "-664477248462961604390676211613/3805165115648959852178906690214",
+              "5": "-341267321509223059625020887665/11415495346946879556536720070642",
+              "8": "23068042103313129031547392568/5707747673473439778268360035321",
+              "13": "39198059201891027044973354911/11415495346946879556536720070642"
+            }
+          },
+          "A_interval": {
+            "lower": "1.301773071408896230151605115138",
+            "upper": "1.301773071408896230151605115139"
+          },
+          "D_interval": {
+            "lower": "1.434192620683928864255422056867",
+            "upper": "1.434192620683928864255422056868"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.132419549275032634103816941729",
+            "upper": "-0.132419549275032634103816941728"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.593384656882860219031495953930",
+            "upper": "0.593384656882860219031495953931"
+          },
+          "quadratic_margin_certified_lower": "1.287698746683708477236908565225",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 1,
+          "q_exact": [
+            "1021133296783600/2389089297927861",
+            "2440094206759210/7167267893783583",
+            "1187879113832570/7167267893783583",
+            "773758917845543/14334535787567166",
+            "77782362979889/7167267893783583",
+            "20502003998255/14334535787567166",
+            "981858939215/7167267893783583"
+          ],
+          "mu_exact": "4504011440175577/2389089297927861",
+          "variance_exact": "5250431448568717957758871110239/5707747673473439778268360035321",
+          "threshold_weights_K_exact": [
+            "2159617419554044078217246257600/5707747673473439778268360035321",
+            "5809858570403359984647945887350/17123243020420319334805080105963",
+            "882077284794202914029616777310/5707747673473439778268360035321",
+            "1383166127475298363810770073079/34246486040840638669610160211926",
+            "75180441085995490370590713565/11415495346946879556536720070642",
+            "11997936891410494426807231750/17123243020420319334805080105963"
+          ],
+          "D_exact_log_form": {
+            "constant": "4504011440175577/2389089297927861",
+            "log_coefficients": {
+              "2": "-1879956445905297712184562636466/5707747673473439778268360035321",
+              "3": "-664477248462961604390676211613/3805165115648959852178906690214",
+              "5": "-341267321509223059625020887665/11415495346946879556536720070642",
+              "8": "23068042103313129031547392568/5707747673473439778268360035321",
+              "13": "39198059201891027044973354911/11415495346946879556536720070642"
+            }
+          },
+          "A_interval": {
+            "lower": "1.301773071408896230151605115138",
+            "upper": "1.301773071408896230151605115139"
+          },
+          "D_interval": {
+            "lower": "1.434192620683928864255422056867",
+            "upper": "1.434192620683928864255422056868"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.132419549275032634103816941729",
+            "upper": "-0.132419549275032634103816941728"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.593384656882860219031495953930",
+            "upper": "0.593384656882860219031495953931"
+          },
+          "quadratic_margin_certified_lower": "1.287698746683708477236908565225",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 2,
+          "q_exact": [
+            "258765710776300/2389089297927861",
+            "1479060104493785/7167267893783583",
+            "2453825859964630/7167267893783583",
+            "1626154165460132/7167267893783583",
+            "634073031709336/7167267893783583",
+            "166009512346640/7167267893783583",
+            "31848087480160/7167267893783583"
+          ],
+          "mu_exact": "7329956809346176/2389089297927861",
+          "variance_exact": "8534714311169460828819047980298/5707747673473439778268360035321",
+          "threshold_weights_K_exact": [
+            "1278527093443688837092687934500/5707747673473439778268360035321",
+            "7609814631421221412673663631890/17123243020420319334805080105963",
+            "2669674966519438085928398239160/5707747673473439778268360035321",
+            "4388554643793003087505479222104/17123243020420319334805080105963",
+            "487332369795461608713691089920/5707747673473439778268360035321",
+            "299170369018392391073669296160/17123243020420319334805080105963"
+          ],
+          "D_exact_log_form": {
+            "constant": "7329956809346176/2389089297927861",
+            "log_coefficients": {
+              "2": "8534714311169460828819047980298/5707747673473439778268360035321",
+              "3": "-935539656549725433546998581114/1902582557824479926089453345107",
+              "5": "-1487584869664117050433755222610/5707747673473439778268360035321",
+              "8": "-446713626500081166920254622452/5707747673473439778268360035321",
+              "13": "-33883953545490886454917118962/5707747673473439778268360035321"
+            }
+          },
+          "A_interval": {
+            "lower": "2.860389725869450599048614107116",
+            "upper": "2.860389725869450599048614107117"
+          },
+          "D_interval": {
+            "lower": "2.966905410681704864369940655646",
+            "upper": "2.966905410681704864369940655647"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.106515684812254265321326548531",
+            "upper": "-0.106515684812254265321326548530"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.549144407264300384109187983941",
+            "upper": "0.549144407264300384109187983942"
+          },
+          "quadratic_margin_certified_lower": "2.769858024262409159708910553629",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 3,
+          "q_exact": [
+            "25613496949040/796363099309287",
+            "71487463831834/796363099309287",
+            "59323397837723/265454366436429",
+            "30808720244801/88484788812143",
+            "18146135939763/88484788812143",
+            "6971573680821/88484788812143",
+            "1994897358531/88484788812143"
+          ],
+          "mu_exact": "3130332563606173/796363099309287",
+          "variance_exact": "1008597842664024063155656956188/634194185941493308696484448369",
+          "threshold_weights_K_exact": [
+            "59781119752920812769772689440/634194185941493308696484448369",
+            "56566899719189848251401372002/211398061980497769565494816123",
+            "33513322954519119190365978526/70466020660165923188498272041",
+            "10605050473414145565223222517/23488673553388641062832757347",
+            "1818225152080037777728914405/7829557851129547020944252449",
+            "541771815582674600757003324/7829557851129547020944252449"
+          ],
+          "D_exact_log_form": {
+            "constant": "3130332563606173/796363099309287",
+            "log_coefficients": {
+              "2": "-935539656549725433546998581114/1902582557824479926089453345107",
+              "3": "1008597842664024063155656956188/634194185941493308696484448369",
+              "5": "-1710447991227614720096971628405/3805165115648959852178906690214",
+              "8": "-435954941803711192425752763256/1902582557824479926089453345107",
+              "13": "-269195371123733198110114996757/3805165115648959852178906690214"
+            }
+          },
+          "A_interval": {
+            "lower": "3.934754734441075883315993930633",
+            "upper": "3.934754734441075883315993930634"
+          },
+          "D_interval": {
+            "lower": "3.955750717755061599784634335742",
+            "upper": "3.955750717755061599784634335743"
+          },
+          "entropy_covariance_interval": {
+            "lower": "-0.020995983313985716468640405110",
+            "upper": "-0.020995983313985716468640405109"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.536630354650898411098509429279",
+            "upper": "0.536630354650898411098509429280"
+          },
+          "quadratic_margin_certified_lower": "3.788614748371432997873968400460",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 4,
+          "q_exact": [
+            "10129989843376/2389089297927861",
+            "139693743147530/7167267893783583",
+            "565181738120800/7167267893783583",
+            "2998668456969625/14334535787567166",
+            "2531174028739375/7167267893783583",
+            "3281054801303125/14334535787567166",
+            "760966785109375/7167267893783583"
+          ],
+          "mu_exact": "11942820542499571/2389089297927861",
+          "variance_exact": "8113291720589617262442418144535/5707747673473439778268360035321",
+          "threshold_weights_K_exact": [
+            "96779200473855374133100492960/5707747673473439778268360035321",
+            "1291193253260051303524475521850/17123243020420319334805080105963",
+            "1330082799916247876572170290750/5707747673473439778268360035321",
+            "15136709173219880960162871386875/34246486040840638669610160211926",
+            "5041138571606002221857628578125/11415495346946879556536720070642",
+            "3638033463319546918819088000000/17123243020420319334805080105963"
+          ],
+          "D_exact_log_form": {
+            "constant": "11942820542499571/2389089297927861",
+            "log_coefficients": {
+              "2": "-1487584869664117050433755222610/5707747673473439778268360035321",
+              "3": "-1710447991227614720096971628405/3805165115648959852178906690214",
+              "5": "8113291720589617262442418144535/5707747673473439778268360035321",
+              "8": "-2373812230243812049185571382920/5707747673473439778268360035321",
+              "13": "-2689910624662086046105226417465/11415495346946879556536720070642"
+            }
+          },
+          "A_interval": {
+            "lower": "5.234247175894258820013465666635",
+            "upper": "5.234247175894258820013465666636"
+          },
+          "D_interval": {
+            "lower": "5.142933019228622132181782821781",
+            "upper": "5.142933019228622132181782821782"
+          },
+          "entropy_covariance_interval": {
+            "lower": "0.091314156665636687831682844853",
+            "upper": "0.091314156665636687831682844854"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.527870894988984099523638373807",
+            "upper": "0.527870894988984099523638373808"
+          },
+          "quadratic_margin_certified_lower": "5.022651234731310753484966291794",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 5,
+          "q_exact": [
+            "1017581946745/2389089297927861",
+            "22463395120916/7167267893783583",
+            "144806642209696/7167267893783583",
+            "599236395758336/7167267893783583",
+            "1630523150338048/7167267893783583",
+            "2715239396458496/7167267893783583",
+            "2051946168057856/7167267893783583"
+          ],
+          "mu_exact": "13895673450863569/2389089297927861",
+          "variance_exact": "6033691196648834315131787319932/5707747673473439778268360035321",
+          "threshold_weights_K_exact": [
+            "11708892302729484553464870460/5707747673473439778268360035321",
+            "239936566349148456809088439232/17123243020420319334805080105963",
+            "404751460831653428857848394496/5707747673473439778268360035321",
+            "3814530617684825162863306047488/17123243020420319334805080105963",
+            "2331473608791470093454282014720/5707747673473439778268360035321",
+            "5802804520134970305126181634048/17123243020420319334805080105963"
+          ],
+          "D_exact_log_form": {
+            "constant": "13895673450863569/2389089297927861",
+            "log_coefficients": {
+              "2": "-446713626500081166920254622452/5707747673473439778268360035321",
+              "3": "-435954941803711192425752763256/1902582557824479926089453345107",
+              "5": "-2373812230243812049185571382920/5707747673473439778268360035321",
+              "8": "6033691196648834315131787319932/5707747673473439778268360035321",
+              "13": "-1951436598700433779811797809928/5707747673473439778268360035321"
+            }
+          },
+          "A_interval": {
+            "lower": "6.283613326087711162433443436548",
+            "upper": "6.283613326087711162433443436549"
+          },
+          "D_interval": {
+            "lower": "6.162220328386808723589966260633",
+            "upper": "6.162220328386808723589966260634"
+          },
+          "entropy_covariance_interval": {
+            "lower": "0.121392997700902438843477175915",
+            "upper": "0.121392997700902438843477175916"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.523564794673988825065164411105",
+            "upper": "0.523564794673988825065164411106"
+          },
+          "quadratic_margin_certified_lower": "6.093405136117034703109049140201",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        },
+        {
+          "tag_zero_based": 6,
+          "q_exact": [
+            "68930947120/2389089297927861",
+            "2475063016426/7167267893783583",
+            "25963684204796/7167267893783583",
+            "346555692811757/14334535787567166",
+            "746095945916243/7167267893783583",
+            "4120584224364257/14334535787567166",
+            "4158956449216751/7167267893783583"
+          ],
+          "mu_exact": "15327028968101119/2389089297927861",
+          "variance_exact": "3694870862060676459439527277847/5707747673473439778268360035321",
+          "threshold_weights_K_exact": [
+            "891824435246463088436116960/5707747673473439778268360035321",
+            "28784542727895614514822242002/17123243020420319334805080105963",
+            "80214000816021021284460114886/5707747673473439778268360035321",
+            "2481143160352102418173614098291/34246486040840638669610160211926",
+            "2509037705425207831096216595965/11415495346946879556536720070642",
+            "5808382429386468354953938952908/17123243020420319334805080105963"
+          ],
+          "D_exact_log_form": {
+            "constant": "15327028968101119/2389089297927861",
+            "log_coefficients": {
+              "2": "-33883953545490886454917118962/5707747673473439778268360035321",
+              "3": "-269195371123733198110114996757/3805165115648959852178906690214",
+              "5": "-2689910624662086046105226417465/11415495346946879556536720070642",
+              "8": "-1951436598700433779811797809928/5707747673473439778268360035321",
+              "13": "3694870862060676459439527277847/5707747673473439778268360035321"
+            }
+          },
+          "A_interval": {
+            "lower": "7.013736804322541891375185936944",
+            "upper": "7.013736804322541891375185936945"
+          },
+          "D_interval": {
+            "lower": "6.903805282579944951562831812460",
+            "upper": "6.903805282579944951562831812461"
+          },
+          "entropy_covariance_interval": {
+            "lower": "0.109931521742596939812354124483",
+            "upper": "0.109931521742596939812354124484"
+          },
+          "scalar_bound_b_interval": {
+            "lower": "0.521169064542004157590235440325",
+            "upper": "0.521169064542004157590235440326"
+          },
+          "quadratic_margin_certified_lower": "6.895015364812290532792394780490",
+          "checks": {
+            "positive_normalized_q": true,
+            "tagged_log_concavity": true,
+            "extreme_field_tag_rank_monotonicity_if_applicable": true,
+            "direct_equals_entropy_D_exactly": true,
+            "Stein_threshold_identity_exactly": true,
+            "K_nonnegative_and_sum_equals_variance": true,
+            "A_ge_scalar_bound_certified": true,
+            "D_gt_half_certified_in_this_instance": true,
+            "quadratic_margin_gt_half_certified_in_this_instance": true
+          }
+        }
+      ]
+    }
+  ],
+  "truncated_geometric_sharpness": [
+    {
+      "rho": "9/10",
+      "support": [
+        1,
+        200
+      ],
+      "pmf": "q_r=(1-rho)*rho**(r-1)/(1-rho**N)",
+      "mu_interval": {
+        "lower": "9.999999858898417727345066046069",
+        "upper": "9.999999858898417727345066046070"
+      },
+      "A_interval": {
+        "lower": "0.517556423001146390986899760918",
+        "upper": "0.517556423001146390986899760919"
+      },
+      "b_interval": {
+        "lower": "0.513167019690700522085177504843",
+        "upper": "0.513167019690700522085177504844"
+      },
+      "certified_half_lt_A_lt": "259/500",
+      "log_concavity": "exact: every interior q_r**2=q_(r-1)*q_(r+1)"
+    },
+    {
+      "rho": "99/100",
+      "support": [
+        1,
+        3000
+      ],
+      "pmf": "q_r=(1-rho)*rho**(r-1)/(1-rho**N)",
+      "mu_interval": {
+        "lower": "99.999999999758617907736899238013",
+        "upper": "99.999999999758617907736899238014"
+      },
+      "A_interval": {
+        "lower": "0.501675057372263479398898251895",
+        "upper": "0.501675057372263479398898251896"
+      },
+      "b_interval": {
+        "lower": "0.501256289338007574286467471619",
+        "upper": "0.501256289338007574286467471620"
+      },
+      "certified_half_lt_A_lt": "251/500",
+      "log_concavity": "exact: every interior q_r**2=q_(r-1)*q_(r+1)"
+    },
+    {
+      "rho": "199/200",
+      "support": [
+        1,
+        6000
+      ],
+      "pmf": "q_r=(1-rho)*rho**(r-1)/(1-rho**N)",
+      "mu_interval": {
+        "lower": "199.999999999479242270589920541819",
+        "upper": "199.999999999479242270589920541820"
+      },
+      "A_interval": {
+        "lower": "0.500835438078736347072346239867",
+        "upper": "0.500835438078736347072346239868"
+      },
+      "b_interval": {
+        "lower": "0.500626567399968319004241858334",
+        "upper": "0.500626567399968319004241858335"
+      },
+      "certified_half_lt_A_lt": "501/1000",
+      "log_concavity": "exact: every interior q_r**2=q_(r-1)*q_(r+1)"
+    }
+  ]
+}

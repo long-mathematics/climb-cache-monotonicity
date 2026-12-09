@@ -86,3 +86,5 @@ CLIMB's stationary law and its failure of ordinary majorization monotonicity are
 The archive contains recovered earlier research drafts and code. Those files are preserved unchanged and may contain superseded terminology or broader historical claims. The consolidated manuscript, December 7 supplement and [claim ledger](AUDIT.md) describe the current results. Mathematical audit and exact replay do not constitute an exhaustive priority search or external peer review.
 
 No private chat exports, local environment, browser downloads, or credentials are included in this repository.
+
+[Conditional entropy proofs and exact checks](research/conditional-entropy/) · [Distance and relative entropy for nested clock laws](research/nested-clock-laws.md)
