@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\title{Log-concavity of deleted-rank permanents}
+\author{Working proof for independent audit}
+\date{}
+\maketitle
+
+For $n\ge2$, write $\per(B,u,v)$ for the permanent of the square matrix
+whose first $n-2$ columns form $B\in\mathbb R_{\ge0}^{n\times(n-2)}$
+and whose last two columns are $u,v\in\mathbb R^n$.
+Permanents are multilinear in the columns, including when $u,v$ have
+signed entries.
+
+\begin{lemma}[The quadratic signature fact]
+Let $B$ be entrywise positive, and define the symmetric matrix $K$ by
+\[
+ K_{ii}=0,\qquad
+ K_{ij}=\per(B_{[n]\setminus\{i,j\},[n-2]})\quad(i\ne j).
+\]
+The permanent of the empty matrix is $1$, as needed when $n=2$.
+Then $K_{ij}>0$ for $i\ne j$,
+\[
+ \per(B,u,v)=u^T K v,
+\]
+and
+\[
+ \one^T K s=0\quad\Longrightarrow\quad s^T K s\le0.
+ \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+The permanent expansion in the last two columns gives the bilinear
+identity. Here is a self-contained stability proof of (1), equivalently
+the relevant instance of the Alexandrov--Fenchel inequality for permanents.
+
+Call a real polynomial stable if it has no zero when every variable
+has strictly positive imaginary part. The product
+$p(z)=z_1\cdots z_n$ is stable. A directional derivative
+$D_b=\sum_i b_i\partial_{z_i}$ in a strictly positive direction $b$
+preserves stability for a nonzero homogeneous stable polynomial having
+nonnegative coefficients and positive degree. Indeed, for a fixed $z$
+in the product upper half-plane, let $F(t)=p(z+t b)$. Its degree is the
+degree of $p$, since its leading coefficient is $p(b)>0$. All roots
+$\rho$ of $F$ lie in the strict lower half-plane. Therefore
+\[
+ \frac{F'(0)}{F(0)}=\sum_\rho\frac{1}{-\rho}
+\]
+has strictly negative imaginary part and cannot vanish. Thus
+$D_b p(z)\ne0$.
+
+Applying this observation successively to the columns $b_1,\ldots,b_{n-2}$
+of $B$ shows that the quadratic polynomial
+\[
+ f(z)=D_{b_1}\cdots D_{b_{n-2}}(z_1\cdots z_n)
+     =\sum_{i<j}K_{ij}z_i z_j=\tfrac12 z^T K z
+\]
+is stable. For every real $s$, the polynomial $t\mapsto f(s+t\one)$
+has only real roots: stability excludes roots in the upper half-plane,
+and its real coefficients exclude roots in the lower half-plane.
+If $\one^T K s=0$, this polynomial is
+\[
+ \tfrac12\bigl(s^T K s+t^2\one^T K\one\bigr).
+\]
+Since $\one^T K\one>0$, real-rootedness forces $s^T K s\le0$.
+\end{proof}
+
+\begin{theorem}[A reciprocal-column permanent inequality]
+For every $B\in\mathbb R_{\ge0}^{n\times(n-2)}$ and every entrywise
+positive $x\in\mathbb R^n$, with $x^{-1}$ denoting coordinatewise
+reciprocals,
+\[
+ \boxed{\per(B,x,x^{-1})^2
+ \ge\per(B,x,\one)\,\per(B,\one,x^{-1}).}
+ \tag{2}
+\]
+\end{theorem}
+\begin{proof}
+First suppose that $B$ is positive, and use the matrix $K$ in the lemma.
+Put
+\[
+ A=x^T Kx^{-1},\quad P=x^T K\one,\quad Q=\one^T Kx^{-1}.
+\]
+Replace $x$ by $t x$ and its reciprocal by $t^{-1}x^{-1}$, where
+$t=\sqrt{Q/P}$. This keeps $A$ unchanged and makes both $P$ and $Q$
+equal to $M=\sqrt{PQ}$. For these rescaled vectors define
+\[
+ c=\frac{x+x^{-1}}2,\qquad s=\frac{x-x^{-1}}2.
+\]
+The balancing condition says $\one^T K s=0$. Moreover $c\ge\one$
+coordinatewise by the arithmetic--geometric mean inequality. Hence
+\[
+ A=(c+s)^T K(c-s)=c^T Kc-s^T Ks
+ \ge c^T Kc\ge\one^T Kc=M.
+\]
+The first inequality is (1); the second uses the nonnegative entries
+of $K$ and $c\ge\one$. Squaring proves (2). An arbitrary nonnegative
+$B$ follows by approximation with positive matrices.
+\end{proof}
+
+\begin{corollary}[Three columns with a geometric midpoint]
+If $u,v,w$ are positive vectors satisfying $v_j^2\le u_jw_j$ for every
+row $j$, then
+\[
+ \per(B,u,w)^2\ge\per(B,u,v)\,\per(B,v,w).
+ \tag{3}
+\]
+\end{corollary}
+\begin{proof}
+Divide row $j$ by $\sqrt{u_jw_j}$. The three distinguished columns
+become $x^{-1},z,x$, where $0<z\le\one$. The same row factor multiplies
+each of the three permanents. Applying (2), and then monotonicity of
+the permanent in each nonnegative entry, proves (3).
+\end{proof}
+
+\begin{theorem}[Deleted-rank log-concavity, in every dimension]
+Let $C\ge2$ and $a_1,\ldots,a_{C-1}\in\mathbb R$. Define
+\[
+ Z_r=\per\left(e^{a_j s}\right)_{
+   j\in\{1,\ldots,C-1\},\ s\in\{1,\ldots,C\}\setminus\{r\}}
+ \qquad (1\le r\le C).
+\]
+Then
+\[
+ \boxed{Z_r^2\ge Z_{r-1}Z_{r+1}\qquad(2\le r\le C-1).}
+ \tag{4}
+\]
+For $C\ge3$, every interior inequality is strict unless all the
+$a_j$ are equal. Consequently the rank marginal of any tagged item in
+the Gibbs permutation model with consecutive ranks is log-concave,
+and is strictly log-concave unless its competitors all have equal
+parameters.
+\end{theorem}
+\begin{proof}
+Fix an interior $r$. The three permanents in (4) share all columns
+except those at ranks $r-1,r,r+1$. Divide row $j$ by $e^{r a_j}$.
+Those three columns become $x_j^{-1},1,x_j$, where $x_j=e^{a_j}$;
+let $B$ contain the other, common, columns after this scaling.
+Up to the same positive factor, the three deleted-column permanents are
+\[
+ Z_r=\per(B,x^{-1},x),\quad
+ Z_{r-1}=\per(B,\one,x),\quad
+ Z_{r+1}=\per(B,x^{-1},\one).
+\]
+Thus (4) is exactly (2). To see strictness, return to the proof of (2).
+With $B$ positive, $Kc$ is strictly positive. If the original vector
+$x$ is not constant, the balanced vector cannot be identically one,
+so $c\ge\one$ has at least one strict coordinate. It follows that
+$(c-\one)^TKc>0$, making (2) strict. If all the $a_j$ are equal,
+$Z_r$ is a constant multiple of a geometric sequence, and equality
+holds throughout.
+
+For a tagged item with parameter $a_i$, the marginal is
+$p_r=e^{r a_i}Z_r/\sum_s e^{s a_i}Z_s$. Multiplication by the geometric
+sequence $e^{r a_i}$ and normalization preserve log-concavity.
+\end{proof}
+
+\paragraph{Generality.}
+The same argument proves that the $n\times n$ deleted-column permanents
+of any positive $n\times(n+1)$ matrix with coordinatewise log-convex
+rows form a log-concave sequence. Indeed the middle of any three
+consecutive columns satisfies the hypothesis of (3).
+
+\paragraph{Scope.}
+This proves a rank-marginal structural lemma in every dimension. It
+does not by itself bound the thermal derivative: the conditional-rank
+entropy covariance remains in that derivative.
+\end{document}

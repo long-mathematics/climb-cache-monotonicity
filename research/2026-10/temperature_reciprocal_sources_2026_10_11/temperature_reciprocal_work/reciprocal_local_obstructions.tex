@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\newcommand{\per}{\operatorname{per}}
+\begin{document}
+\title{Two exact obstructions to local thermal reciprocal comparisons}
+\author{Working derivation for independent audit}
+\date{}
+\maketitle
+
+For a positive background matrix $B$ with $n-2$ columns, write
+$\per(B,u,v)=u^TKv$, where $K$ is the symmetric permanent-minor
+matrix.  Its diagonal is zero and it has at most one positive
+eigenvalue.  For $x(\beta)=\exp(\beta b)$ define the reciprocal defect
+\[
+ \delta_K(\beta)=
+ 2\log\bigl(x(\beta)^TKx(\beta)^{-1}\bigr)
+ -\log\bigl(x(\beta)^TK\mathbf1\bigr)
+ -\log\bigl(\mathbf1^TKx(\beta)^{-1}\bigr).
+\]
+The static reciprocal-column theorem gives $\delta_K\ge0$.
+The natural temperature strengthening $\beta\delta_K'\ge\delta_K$
+would assert monotonicity of $\delta_K/\beta$.
+
+\begin{proposition}[Frozen positive background]
+That temperature strengthening is false even for a fixed $3\times1$
+positive background column.
+\end{proposition}
+\begin{proof}
+Take $B=(100,1,100)^T$.  Then
+\[
+ K=\begin{pmatrix}0&100&1\\100&0&100\\1&100&0\end{pmatrix}.
+\]
+Put $x(\beta)=(1,10^{\beta},10^{2\beta})^T$, so all its exponents
+are nonnegative.  The reciprocal defect is unchanged when $x$ is
+multiplied by a common scalar; for the calculation divide $x$ by
+$10^\beta$.  With $t=\beta\log10$ and $c=\cosh t$, direct calculation gives
+\[
+ \delta_K(\beta)=
+ 2\log\frac{200c+2c^2-1}{100+101c}.
+\]
+At $\beta=1$, therefore,
+\[
+ \delta_K(1)=2\log\frac{70667}{40670},\qquad
+ \delta_K'(1)=\frac{119999022}{287402689}\log10.
+\]
+The elementary bounds $\log10<5/2$ and
+$\log R\ge2(R-1)/(R+1)$ for $R\ge1$ give
+\[
+ \delta_K'(1)<\frac{299997555}{287402689}
+ <\frac{119988}{111337}\le\delta_K(1).
+\]
+The middle inequality is an exact rational comparison.  For the first
+logarithmic bound, the first five terms of the exponential series
+already give $e^{5/2}>10$; the second follows by differentiating both
+sides and using equality at $R=1$.
+\end{proof}
+
+Now let $C=n+1$, let $b_1,\dots,b_n\ge0$, and define deleted-rank
+permanents
+\[
+ Z_r(\beta)=\per(e^{\beta b_js})_{j\in[n],\ s\in[C]\setminus\{r\}},
+ \qquad
+ \delta_r(\beta)=2\log Z_r-\log Z_{r-1}-\log Z_{r+1}.
+\]
+Writing $H_r=(1-\beta\partial_\beta)\log Z_r$, one has
+\[
+ H_{r-1}+H_{r+1}-2H_r=\beta\delta_r'-\delta_r.
+\]
+
+\begin{proposition}[Smallest-capacity CLIMB example]
+The inequality $\beta\delta_r'\ge\delta_r$ fails already at $C=4$,
+with minimum tag $0$ and competitors $(0,0,\log4)$.
+\end{proposition}
+\begin{proof}
+Set $x=4^\beta$.  Apart from a common factor $2$, the cofactors are
+\[
+ Z_1=x^2(1+x+x^2),\quad Z_2=x(1+x^2+x^3),\quad
+ Z_3=x(1+x+x^3),\quad Z_4=x(1+x+x^2).
+\]
+Consequently
+\[
+ \delta_2(\beta)=\log
+ \frac{(1+x^2+x^3)^2}{x(1+x+x^2)(1+x+x^3)}.
+\]
+At $\beta=1$,
+\[
+ \delta_2(1)=\log\frac{729}{644}>0,\qquad
+ \delta_2'(1)=-\frac{313}{13041}\log4<0.
+\]
+This is a strict failure certified by the signs alone.  For $C=3$,
+the two competitor difference $d$ gives $H_1=H_3=h(\beta d)$ and
+$H_2=h(2\beta d)$, with
+$h(t)=\log(1+e^{-t})+t/(1+e^t)$ decreasing on $t\ge0$.
+Thus every interior entropy curvature is nonnegative at $C=3$;
+$C=4$ is the smallest capacity for failure.
+\end{proof}
+
+\paragraph{General tied-gap mechanism.}
+Let $b_{(1)}\le\cdots\le b_{(n)}$.  The maximum assignment score
+$M_r$ satisfies $M_{r+1}-M_r=-b_{(r)}$.  Since
+$\log Z_r(\beta)=\beta M_r+O(1)$,
+\[
+ \lim_{\beta\to\infty}\frac{\delta_r(\beta)}{\beta}
+ =b_{(r)}-b_{(r-1)}.
+\]
+For a nonconstant competitor vector, static strict log-concavity gives
+$\delta_r(\beta)>0$ at every finite $\beta>0$ and every interior rank.
+If the displayed sorted gap vanishes, $\delta_r/\beta$ is positive
+but tends to zero, so its derivative must be negative somewhere.
+Any viable universal thermal comparison must therefore be aggregate,
+or otherwise permit compensating local curvatures.
+\end{document}

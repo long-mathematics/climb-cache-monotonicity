@@ -90,3 +90,5 @@ No private chat exports, local environment, browser downloads, or credentials ar
 [Conditional entropy proofs and exact checks](research/conditional-entropy/) · [Distance and relative entropy for nested clock laws](research/nested-clock-laws.md)
 
 [November research source archives and their verification commands](archive/2026-11-originals/).
+
+[October 2026 research sources and verification code](research/2026-10/README.md).

@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,fullpage}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\begin{document}
+\title{Three exact obstructions to stronger versions of the core gap target}
+\author{Independent audit}
+\date{11 October 2026}
+\maketitle
+
+Write
+\[
+ I_b=\sum_{\phi:[C]\hookrightarrow[N]}\prod_rp_{\phi(r)}^{b_r},
+ \quad
+ N_m=\sum_{\phi:[C]\hookrightarrow[N]}
+ |\operatorname{im}\phi\cap[m]|\prod_rp_{\phi(r)}^{b_r},
+ \quad D=\sum_i\partial_{p_i},
+ \quad A_m=N_mDI_b-I_bDN_m.
+\]
+None of the following examples contradicts the core conjecture.
+They rule out three stronger intermediate assertions.
+
+\section*{1. The exact weighted rectangle identity, and a negative rectangle covariance}
+
+Complete each injection to a permutation of $N$ slots, and append
+$N-C$ zero exponents. Assume $b_1\ge\cdots\ge b_C>0$,
+$b_{C+1}=\cdots=b_N=0$, and $p_1\ge\cdots\ge p_N>0$.
+Under the permutation law with weight
+$\prod_{r=1}^Np_{\sigma(r)}^{b_r}$, put
+\[
+ H_{k,\ell}=\#\{r\le k:\sigma(r)\le\ell\},\quad
+ B=\sum_r b_r,\quad
+ d_k=b_k-b_{k+1},\quad
+ a_\ell=\frac1{p_{\ell+1}}-\frac1{p_\ell}.
+\]
+The translation score has the exact decomposition
+\[
+ L(\sigma)=\sum_r\frac{b_r}{p_{\sigma(r)}}
+ =\frac{B}{p_N}-\sum_{k=1}^C\sum_{\ell=1}^{N-1}
+     d_k a_\ell H_{k,\ell}.
+\]
+Indeed, substitute
+$b_r=\sum_{k\ge r}d_k$ and
+$p_i^{-1}=p_N^{-1}-\sum_{\ell\ge i}a_\ell$ and interchange the sums.
+Differentiation of normalized weights consequently gives
+\begin{equation}\label{eq:weighted}
+ \boxed{\displaystyle
+ \frac{A_m}{I_b^2}
+  =-\Cov(H_{C,m},L)
+  =\sum_{k=1}^C\sum_{\ell=1}^{N-1}
+          d_k a_\ell\Cov(H_{C,m},H_{k,\ell}).}
+\end{equation}
+All coefficients $d_ka_\ell$ are nonnegative, but the individual
+covariances need not be.
+
+For the minimal example $N=3$, $C=2$, $b=(2,1,0)$,
+$p=(100,10,1)$, the relative weights of
+$123,132,213,231,312,321$ are
+\[
+ 10000,\quad1000,\quad1000,\quad10,\quad10,\quad1.
+\]
+Here $H_{1,1}=\mathbf1_{\sigma(1)=1}$ and
+$H_{2,2}=1+\mathbf1_{\sigma(3)=3}$. Hence
+\[
+ \Cov(H_{1,1},H_{2,2})
+ =\frac{10000}{12021}-\left(\frac{11000}{12021}\right)^2
+ =-\frac{790000}{144504441}<0.
+\]
+This lies within the proposed restricted rectangle family:
+$H_{C,m}=H_{2,2}$ and $H_{k,\ell}=H_{1,1}$ with $k\le C$.
+Nevertheless the complete weighted sums in \eqref{eq:weighted} are
+\[
+ \frac{A_1}{I_b^2}=\frac{158211}{160560490}>0,
+ \qquad
+ \frac{A_2}{I_b^2}=\frac{1128510}{16056049}>0.
+\]
+Thus the constrained weighted sum is the meaningful remaining target;
+individual rectangle association cannot prove it.
+
+\section*{2. The conditional translation score is not monotone in the selected set}
+
+For $C=2$ with exponents $(a,b)$, let
+\[
+ W_{ij}=p_i^a p_j^b+p_i^b p_j^a,
+ \qquad S_{ij}=(\partial_{p_i}+\partial_{p_j})\log W_{ij}.
+\]
+Take $(a,b)=(20,1)$ and $p=(1,9/10,4/5)$. Exact rational arithmetic gives
+\[
+ W_{13}DW_{12}-W_{12}DW_{13}
+ =\frac{14190228546052126100803143632811}
+ {381469726562500000000000000000000}>0.
+\]
+Consequently
+\[
+ S_{12}-S_{13}=0.04486980616289832\ldots>0.
+\]
+The more popular selected pair $\{1,2\}$ therefore has a larger
+conditional translation score than $\{1,3\}$. A proof that requires
+this score to decrease as the selected set moves toward more popular
+labels cannot be used for arbitrary unequal exponents. In particular,
+an association theorem for selected sets does not supply the missing
+score monotonicity premise.
+
+The actual core inequalities still hold at this point:
+\[
+ A_1/I_b^2=0.12489474973616987\ldots,\qquad
+ A_2/I_b^2=0.05914674763665081\ldots.
+\]
+These displayed decimals come from exactly positive rational numbers,
+not numerical sign tests.
+
+\section*{3. Independent top gaps are stronger than ordered cumulative gaps}
+
+For $N=3$, $C=2$, $b=(4,1)$ and $m=2$, write
+\[
+ P=p_1^4p_2+p_1p_2^4,\quad
+ Q=p_1^4p_3+p_1p_3^4+p_2^4p_3+p_2p_3^4.
+\]
+Then $I_b=P+Q$, $N_2=2P+Q$, and the exact polynomial is
+$A_2=P\,DQ-Q\,DP$. Under the independent top-gap substitution
+\[
+ p_1=z+u,\qquad p_2=z+v,\qquad p_3=z,
+\]
+its coefficients satisfy
+\[
+ [u^2v^5z^2]A_2=[u^5v^2z^2]A_2=-6.
+\]
+Thus it is insufficient to seek a coefficient proof that uses only
+the fact that the two top popularities exceed the bottom popularity.
+The within-top ordering is relevant to the coefficient cone.
+
+After imposing $u=v+w$, one obtains the ordered cumulative gaps
+$p_1=z+v+w$, $p_2=z+v$, $p_3=z$. All $49$ nonzero coefficients in this
+example are positive; the smallest is $1$. The negative independent-gap
+coefficients therefore do not contradict the original gap conjecture.
+
+\paragraph{Reproducibility and status.}
+The accompanying script \texttt{stronger\_targets\_check.py} verifies
+every fraction and coefficient above with integer or rational arithmetic;
+its compact output is \texttt{stronger\_targets\_checks.json}.
+The independently proved all-$N$ families are equal cache exponents and
+arbitrary cache exponents with two popularity levels. The universal
+pointwise core inequality and its full ordered-gap coefficient
+strengthening remain open in this audit.
+
+\end{document}

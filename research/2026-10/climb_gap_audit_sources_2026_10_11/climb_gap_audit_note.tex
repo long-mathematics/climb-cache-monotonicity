@@ -1,0 +1,649 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,51,77}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\cL}{\mathcal L}
+\title{\vspace{-1em}\textcolor{ink}{CLIMB in additive gap coordinates}\\[.4em]
+\large An audit, two all-size theorems, and a sharper proof target}
+\author{Research note and independent mathematical audit}
+\date{11 October 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The universal CLIMB monotonicity problem remains open in this investigation.
+The supplied gap-polynomial reduction is correct, and a short homogeneous
+derivative limit makes its implication for log-radial monotonicity precise.
+We prove its prefix-count core for every catalogue and cache size in two
+families: equal cache exponents, and arbitrary exponents with two popularity
+levels. Both proofs reduce to an elementary-symmetric difference with Catalan
+coefficients. Independent exact computation checks 384 distinct core or miss
+polynomials, with no negative gap coefficient. A natural universal
+noise-token likelihood-ratio strengthening is false, even pointwise, and
+individual Bruhat rectangle covariances can be negative for staircase
+exponents. These obstructions leave the core intact and identify the global
+cancellation that a word injection must implement. The core route does not
+prove the minimum-tag entropy covariance sign or the thermal half-unit bound.
+\end{abstract}
+
+\section{Model, notation, and corrected status}
+
+Let $1\le C<N$, $b=(b_1,\ldots,b_C)$ with $b_r>0$, and $\rho>0$.
+For $p_1\ge\cdots\ge p_N>0$, put
+\begin{align*}
+ I_b(p)&=\sum_{\phi:[C]\hookrightarrow[N]}w_\phi,
+ &w_\phi&=\prod_{r=1}^C p_{\phi(r)}^{b_r},
+ &P_\eta&=\sum_i p_i^\eta,\\
+ G_\eta(p)&=\sum_\phi w_\phi
+       \sum_{j\notin\operatorname{im}\phi}p_j^\eta,
+ &F&=I_bP_\rho,
+ &M&=\frac{G_\rho}{F},\qquad H=1-M.
+\end{align*}
+Here $G_\eta=I_{(b,\eta)}$, with the final slot still required to be
+distinct even when $\eta=0$. Real $\eta<0$ is also allowed when needed
+for a derivative. Ordinary CLIMB has $b=(C,\ldots,1)$ and $\rho=1$.
+Write $I=I_b$, $B=\sum_r b_r$, and
+\[
+ D=\sum_i\partial_{p_i},\qquad Q=F\,DG_\rho-G_\rho\,DF.
+\]
+The exact sign convention is
+\begin{equation}\label{eq:sign}
+ DM=\frac{Q}{F^2},\qquad DH=-\frac{Q}{F^2}.
+\end{equation}
+Both $H$ and $M$ are homogeneous of degree zero. Therefore, on the
+ordinary ray $p_\theta=\one/N+\theta(q-\one/N)$,
+\[
+ \frac{d}{d\theta}H(p_\theta)
+ =\frac{Q(p_\theta)}{N\theta F(p_\theta)^2}\quad(\theta>0).
+\]
+For $\rho\ne1$, an additive translation concerns the base variables
+$p$, while the actual request probabilities are $p_i^\rho/P_\rho$.
+
+\paragraph{What the supplied computational ranges do and do not establish.}
+The original script and three claimed logs were not supplied. Consequently,
+the reported ranges through $N=7$ and selected cases through $N=10$ have
+not all been independently certified here. Our exact checks are specified
+in Section~\ref{sec:checks}.
+
+The description of these as the first cases with $C\ge4$ uses an obsolete
+baseline. The earlier audited package already proves ordinary radial
+monotonicity for every $N>C$ through $C=5$. Its independent verifier was
+rerun successfully for this audit. The earlier thermal package also proves
+the strict half-unit inequality for every tag through $C=5$, and hence
+all-$N$ log-radial CLIMB monotonicity through $C=5$; its exact verifier was
+also rerun successfully. These are finite-capacity, all-catalogue theorems,
+not finite grids of popularity vectors.
+
+\section{The exact core reduction}
+
+Define the prefix count and its numerator by
+\[
+ U_m(\phi)=|\operatorname{im}\phi\cap[m]|,
+ \qquad N_m=\sum_\phi U_m(\phi)w_\phi,
+ \qquad A_m=N_mDI-I\,DN_m.
+\]
+The common-shift score is
+\[
+ V_\phi=\sum_{r=1}^C\frac{b_r}{p_{\phi(r)}}.
+\]
+Under the cache law $w_\phi/I$,
+\begin{equation}\label{eq:corecov}
+ \boxed{\quad A_m=-I^2\Cov(U_m,V_\phi),\qquad
+ D\E U_m=-A_m/I^2.\quad}
+\end{equation}
+Thus $A_m\ge0$ says that common additive dilution decreases the expected
+number of cached labels in each popularity prefix. It is a statement
+about expectations, not stochastic domination of the entire count.
+
+For positive integer exponents, introduce the ordered gaps
+\[
+ p_i=x_i+\cdots+x_N,\qquad x_i\ge0\ (i<N),\quad x_N>0.
+\]
+The chain rule gives $D=\partial_{x_N}$. The proposed universal
+coefficient conjecture is
+\begin{equation}\label{eq:gapcore}
+ \boxed{[x^\alpha]A_m\ge0\quad\hbox{for every }\alpha,N,C,b,m.}
+\end{equation}
+It is stronger than the pointwise core sign needed below.
+
+\begin{proposition}[Positive request part and Abel decomposition]
+For positive real exponents,
+\begin{align}
+ Q&=P_\rho S+\rho I T_1,\label{eq:split}\\
+ S&=I\,DG_\rho-G_\rho DI-\rho I G_{\rho-1}
+   =\sum_{m=1}^{N-1}(p_m^\rho-p_{m+1}^\rho)A_m,\label{eq:Abel}\\
+ T_1&=P_\rho G_{\rho-1}-P_{\rho-1}G_\rho\ge0.\label{eq:T1}
+\end{align}
+For nonconstant positive $p$, $T_1>0$. For positive integer exponents,
+$T_1$ has nonnegative integer gap coefficients. Hence all pointwise
+core signs imply strict hit monotonicity along rays in the base variables
+$p$, away from uniform; these are ordinary request-probability rays when
+$\rho=1$.
+\end{proposition}
+\begin{proof}
+Differentiating $F=IP_\rho$ proves the split. If
+$h_\phi=\sum_{j\in\operatorname{im}\phi}p_j^\rho$, then
+$S=-I^2\Cov(h_\phi,V_\phi)$. The identity
+\[
+ h_\phi=Cp_N^\rho+
+       \sum_{m=1}^{N-1}(p_m^\rho-p_{m+1}^\rho)U_m(\phi)
+\]
+proves \eqref{eq:Abel}. For the remaining sign, put
+$J_i=\sum_{\phi:i\in\operatorname{im}\phi}w_\phi$. Direct pairing gives
+\[
+ T_1=\sum_{i<j}(p_ip_j)^{\rho-1}(p_i-p_j)(J_i-J_j),
+\]
+where label replacement in the occupied slot gives
+\[
+ J_i-J_j=
+ \sum_{r=1}^C\sum_{\psi:[C]\setminus\{r\}\hookrightarrow[N]\setminus\{i,j\}}
+ (p_i^{b_r}-p_j^{b_r})\prod_{s\ne r}p_{\psi(s)}^{b_s}.
+\]
+All summands have the required sign. If $p_i>p_j$, the inner sums are
+nonempty because $C<N$, so the corresponding contribution is positive.
+For integer exponents, factor
+\[
+ (p_i-p_j)(p_i^{b_r}-p_j^{b_r})
+ =(p_i-p_j)^2\sum_{a=0}^{b_r-1}p_i^{b_r-1-a}p_j^a.
+\]
+Every resulting factor is gap-positive.
+\end{proof}
+
+\section{A short passage from additive to log-radial monotonicity}
+
+\begin{lemma}[Homogeneous derivative limit]\label{lem:limit}
+Let $f$ be continuously differentiable and homogeneous of degree zero
+on the positive orthant. Put $f^{[k]}(x)=f(x_1^k,\ldots,x_N^k)$. Then
+\begin{equation}\label{eq:limit}
+ \boxed{\lim_{k\to\infty}Df^{[k]}(p^{1/k})
+ =-\sum_i p_i\log p_i\,\partial_{p_i}f(p).}
+\end{equation}
+An arbitrary unbounded sequence of positive integers suffices.
+\end{lemma}
+\begin{proof}
+The chain rule and Euler homogeneity give
+\begin{align*}
+ Df^{[k]}(p^{1/k})
+ &=k\sum_i p_i^{1-1/k}\partial_{p_i}f(p)\\
+ &=\sum_i p_i\,k(e^{-\log p_i/k}-1)\partial_{p_i}f(p),
+\end{align*}
+which converges to the right side of \eqref{eq:limit}.
+\end{proof}
+
+Exactly $H_{kb,k\rho}(x)=H_{b,\rho}(x^k)$. Thus additive monotonicity
+for dilations of both $b$ and $\rho$ implies log-radial monotonicity of
+$H_{b,\rho}$. This argument takes a finite-sum derivative limit and
+does not interchange differentiation with a limiting family of paths.
+The normalized finite-path version is
+\[
+ \frac{(p_i^{1/k}+t)^k}{\sum_j(p_j^{1/k}+t)^k}
+ \longrightarrow
+ \frac{p_i^{1/(1+t)}}{\sum_jp_j^{1/(1+t)}}.
+\]
+The unnormalized expression has a divergent common factor for $t>0$.
+
+\begin{corollary}[A weaker sufficient hypothesis]
+Fix $b$. Suppose the pointwise signs $A_m\ge0$ hold for slot vectors
+$kb$, every ordered positive $p$, and every prefix, along an unbounded
+integer sequence $k$. Then every expected prefix count is nondecreasing
+along $p_i(\beta)=e^{\beta a_i}$, $\beta\ge0$, and $H_{b,\rho}$ has
+strictly positive derivative for $\beta>0$ on every nonconstant such
+log-ray, for every $\rho>0$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:limit} to $f=N_m/I$. For
+$p_i=e^{\beta a_i}$, $a_1\ge\cdots\ge a_N$, let $q_i$ be cache inclusion
+probabilities and $r_i=p_i^\rho/P_\rho$ the request probabilities.
+The derivative of $H=\sum_i r_iq_i$ has two parts:
+\begin{align*}
+ \sum_i r_i'q_i
+ &=\rho\sum_{i<j}r_ir_j(a_i-a_j)(q_i-q_j)>0,\\
+ \sum_i r_iq_i'
+ &=\sum_{m=1}^{N-1}(r_m-r_{m+1})
+       \frac{d}{d\beta}\E U_m\ge0.
+\end{align*}
+The first sign is strict for $\beta>0$ and nonconstant $a$, by the
+label-replacement identity. Continuity includes the uniform endpoint.
+\end{proof}
+
+For CLIMB it is enough to prove the pointwise cores for dilated
+staircases $k(C,\ldots,1)$. A proof for all positive exponent systems
+or for every gap coefficient would be stronger than necessary.
+
+\section{The common positive identity}
+
+Let $e_k$ denote an elementary symmetric polynomial, with $e_0=1$
+and $e_k=0$ outside the available range.
+\begin{lemma}[Catalan coefficients]\label{lem:Catalan}
+For every $k$, the polynomial
+\[
+ e_k(z)^2-e_{k-1}(z)e_{k+1}(z)
+\]
+has nonnegative coefficients. It is positive at positive arguments
+when $0\le k\le\#z$.
+\end{lemma}
+\begin{proof}
+A monomial has the form $z_A^2z_B$, $A\cap B=\varnothing$, with
+$|B|=2h$ and $|A|+h=k$. Its coefficient is
+\[
+ \binom{2h}{h}-\binom{2h}{h-1}
+ =\frac{1}{h+1}\binom{2h}{h}>0.
+\]
+The convention $\binom{0}{-1}=0$ includes squared monomials.
+\end{proof}
+
+The corresponding fixed-cardinality subset law is
+$\Pr(X=S)=\prod_{i\in S}w_i/e_C(w)$, $|S|=C$.
+For $X_i=\mathbf1_{\{i\in X\}}$, $Z=e_C(w)$, and distinct $i,j$,
+expansion in $w_i,w_j$ gives
+\begin{equation}\label{eq:Rayleigh}
+ -Z^2\Cov(X_i,X_j)
+ =w_iw_j\left[(e_{C-1}^{ij})^2-e_{C-2}^{ij}e_C^{ij}\right],
+\end{equation}
+where $e_k^{ij}$ omits variables $i,j$.
+
+\section{All sizes with equal cache exponents}
+
+\begin{theorem}\label{thm:equal}
+Let $b=(d,\ldots,d)$, with positive integer $d$. For every $N>C$
+and $1\le m<N$, $A_m$ has nonnegative gap coefficients. More precisely,
+with $w_i=p_i^d$ and $e_k^{ij}=e_k(w_{[N]\setminus\{i,j\}})$,
+\begin{equation}\label{eq:equal}
+ \boxed{A_m=d(C!)^2\sum_{i\le m<j}
+ (p_i-p_j)p_i^{d-1}p_j^{d-1}
+ \left[(e_{C-1}^{ij})^2-e_{C-2}^{ij}e_C^{ij}\right].}
+\end{equation}
+For every real $d>0$, the same formula proves the pointwise sign,
+strictly for nonconstant positive $p$.
+\end{theorem}
+\begin{proof}
+Here $I=C!e_C(w)$, and the selected set has the subset law above.
+Its common-shift score is $d\sum_j X_j/p_j$. Since $\sum_jX_j=C$,
+\[
+ \Cov\left(\sum_{i\le m}X_i,d\sum_jX_j/p_j\right)
+ =d\sum_{i\le m<j}(1/p_j-1/p_i)\Cov(X_i,X_j).
+\]
+Combine \eqref{eq:corecov} and \eqref{eq:Rayleigh}. Lemma~\ref{lem:Catalan}
+proves coefficient positivity of the bracket. The remaining factor
+$p_i-p_j=x_i+\cdots+x_{j-1}$ is gap-positive. Positivity of at least
+one crossing term proves strictness. For real $d$, all pointwise
+factors still have their required sign.
+\end{proof}
+
+The result includes the all-$N$ capacity-one theorem. The construction
+is an actual coefficient certificate, not merely a numerical check.
+
+\section{Arbitrary exponents with two popularity levels}
+
+\begin{theorem}\label{thm:two}
+Let $b_1,\ldots,b_C$ be positive integers, $1\le h<N$, and
+\[
+ p_1=\cdots=p_h=u,\qquad p_{h+1}=\cdots=p_N=v,\qquad u\ge v>0.
+\]
+Then every prefix core $A_m$ has nonnegative coefficients after
+substituting $u=v+x$. In fact
+\begin{equation}\label{eq:twoform}
+ A_h=(u-v)\sum_{E=1}^{2B-1}a_Eu^{E-1}v^{2B-E-1},\qquad a_E\ge0.
+\end{equation}
+For arbitrary positive real $b_r$, the pointwise sign is valid and
+strict if $u>v$, $C<N$, and $0<m<N$.
+\end{theorem}
+\begin{proof}
+Complete the $C$ cache slots to $N$ slots by adjoining $N-C$ zero
+exponents. Put
+\[
+ z=u/v,\qquad
+ w=(z^{b_1},\ldots,z^{b_C},1,\ldots,1),\qquad
+ c=\frac{h!(N-h)!}{(N-C)!}.
+\]
+Each injection has $(N-C)!$ full-permutation completions, and each
+$h$-subset of slots receiving high-popularity labels has
+$h!(N-h)!$ labelings. Consequently
+\begin{equation}\label{eq:twoZ}
+ I=c\,v^B e_h(w).
+\end{equation}
+The positive constant $c$ can be rational; this identity remains exact.
+
+Choose an $h$-subset of slots with product weights $w$, and let $X_i$
+indicate its members. Define
+\[
+ K=\sum_{i\le C}X_i,\qquad T=\sum_{i\le C}b_iX_i.
+\]
+Then $\E U_h=\E K$ and $d\E K/d\log z=\Cov(K,T)$. Fixed cardinality
+gives
+\[
+ \Cov(K,T)=-\sum_{i\le C<j}b_i\Cov(X_i,X_j).
+\]
+Use \eqref{eq:Rayleigh}, now with subset size $h$, and
+$D\log z=1/u-1/v$. Writing
+$e_k^{ij}=e_k(w_{[N]\setminus\{i,j\}})$ yields the exact certificate
+\begin{equation}\label{eq:twocert}
+ \boxed{A_h=c^2\frac{u-v}{uv}v^{2B}
+ \sum_{i\le C<j}b_i z^{b_i}
+ \left[(e_{h-1}^{ij})^2-e_{h-2}^{ij}e_h^{ij}\right].}
+\end{equation}
+Every bracket is positive by Lemma~\ref{lem:Catalan}. For integer $b$,
+every occurring power $z^E$ satisfies
+\[
+ b_i\le E\le2B-b_i,\qquad 1\le E\le2B-1.
+\]
+After homogenization it contributes a nonnegative multiple of
+$(u-v)u^{E-1}v^{2B-E-1}$, proving \eqref{eq:twoform}.
+
+For other prefixes, exchangeability within each popularity group gives
+\[
+ \E U_m=
+ \begin{cases}
+  (m/h)\E K,&m\le h,\\[3pt]
+  (m-h)C/(N-h)+(N-m)\E K/(N-h),&m\ge h.
+ \end{cases}
+\]
+Thus $A_m$ is respectively $m/h$ or $(N-m)/(N-h)$ times $A_h$.
+These factors are positive for nontrivial prefixes. The cases $C=N$,
+$m\in\{0,N\}$, or $u=v$ give zero.
+\end{proof}
+
+This settles every specialization with only $x_h$ and $x_N$ nonzero,
+for every exponent system. It proves radial and log-radial monotonicity
+for two-level popularity profiles at every capacity. Mixed monomials
+involving two or more distinct nonconstant gaps remain uncontrolled.
+
+\section{Two stronger comparisons are false}
+
+\subsection{Noise-token likelihood ratios}
+
+For a fixed nonnegative signal vector $z$, write
+\[
+ F(z+t\one)=\sum_k f_k(z)t^k,\qquad
+ G_\rho(z+t\one)=\sum_k g_k(z)t^k.
+\]
+For integer exponents, tokens choosing $t$ are uniform-noise tokens,
+and $g_k/f_k$ is the conditional miss fraction whenever $f_k>0$.
+Direct multiplication proves
+\begin{equation}\label{eq:noise}
+ Q(z+t\one)=\sum_{j<k}(k-j)
+       (f_jg_k-g_jf_k)t^{j+k-1}.
+\end{equation}
+Increasing miss fractions in $k$ would suffice for the desired sign.
+Their universal monotonicity is, however, false.
+
+\begin{proposition}[An infinite obstruction family]\label{prop:noise}
+Take an integer $M\ge2$, $N=5$, $b=(1,M,M)$, $\rho=1$, and
+$z=(x+y,y,0,0,0)$. Then
+\begin{equation}\label{eq:noisecoeff}
+ [x^{2M+1}y^2](g_{M+1}f_M-g_Mf_{M+1})
+ =72(-M^2+5M+2).
+\end{equation}
+For every integer $M\ge6$, the adjacent ratio decreases for all
+sufficiently small positive $y/x$.
+\end{proposition}
+\begin{proof}
+Put $a=x+y+t$ and $c=y+t$, so the five weights are $(a,c,t,t,t)$.
+Selecting the two labels in the $M$-slots gives exactly
+\begin{align*}
+ I_b=6\bigl[&t a^M c^M+a^M t^M(c+2t)+c^M t^M(a+2t)
+                   +t^{2M}(a+c+t)\bigr],\\
+ F&=I_b(a+c+3t),\\
+ G=12\bigl[&t^2 a^M c^M+a^M t^{M+1}(2c+t)
+       +c^M t^{M+1}(2a+t)+t^{2M}(ac+(a+c)t)\bigr].
+\end{align*}
+Extracting the indicated $t$-coefficients and expanding at $y=0$ gives
+\begin{align*}
+ f_M&=6(M+1)x^{M+1}y+O(y^2),
+ &f_{M+1}&=24x^{M+1}+O(y),\\
+ g_M&=6M(M-1)x^M y^2+O(y^3),
+ &g_{M+1}&=12(M+2)x^M y+O(y^2).
+\end{align*}
+Here the expansions hold with $x>0$ fixed. The accompanying independent
+verifier instead expands every $(z_i+t)^d$ by the binomial theorem
+and sums directly over the labeled injections and distinct request
+extensions.
+
+Multiplication gives
+$72((M+1)(M+2)-2M(M-1))=72(-M^2+5M+2)$.
+There is no term of order lower than $y^2$, so its negative sign is
+also a pointwise sign for sufficiently small $y/x$.
+\end{proof}
+
+The smallest $M$ in this family is $6$, with coefficient $-288$.
+For the concrete signal $z=(101,1,0,0,0)$, independent integer
+enumeration gives
+\[
+ g_7f_6-g_6f_7=-4068423192814382367557285904<0.
+\]
+Continuity also gives examples with every signal coordinate positive.
+The actual popularity vector $z+t\one$ is positive whenever $t>0$.
+This refutes the natural universal noise refinement, not the core
+or $Q$ conjecture, and does not contradict a finite list of previously
+passing tests.
+
+\subsection{Individual Bruhat rectangle covariances}
+
+Order $b_1\ge\cdots\ge b_C>0$ and append zero exponents through $N$.
+For a full permutation $\sigma$, define the top-left rectangle count
+\[
+ R_{k,m}(\sigma)=\#\{r\le k:\sigma(r)\le m\}.
+\]
+The relevant cache count is $R_{C,m}$. Summation by parts gives
+\begin{equation}\label{eq:rectscore}
+ V_\sigma=\frac{B}{p_N}
+ -\sum_{k=1}^{N-1}\sum_{j=1}^{N-1}
+ (b_k-b_{k+1})(1/p_{j+1}-1/p_j)R_{k,j}(\sigma).
+\end{equation}
+Nonnegative covariances of all these rectangle counts would prove
+the core immediately. But already at
+\[
+ N=3,\quad b=(2,1,0),\quad p=(100,10,1),
+\]
+the law proportional to $\prod_rp_{\sigma(r)}^{b_r}$ satisfies
+\begin{equation}\label{eq:rectbad}
+ \Cov(R_{1,1},R_{2,2})=-\frac{790000}{144504441}<0.
+\end{equation}
+The six unnormalized weights are $100000,10000,10000,100,100,10$.
+Thus even the desired cache rectangle can have negative covariance
+with another constituent of its shift score. The special weighted
+combination in \eqref{eq:rectscore} must be retained.
+
+This is also why uniform Bruhat association cannot simply be carried
+over to the CLIMB Gibbs law. The association theorems of
+Johnson--Leader--Long apply to uniform, independently generated, and
+specified grid-FKG measures \cite{jll}; they do not establish that
+this Gibbs family belongs to those classes.
+
+\section{What a Coester-style injection must do}
+
+Coester's March 2026 proof uses additive probability gaps and a
+sign-eliminating injection on words to prove an additive-one bound
+for full-list Transposition \cite{coester}. Its objective is different
+from the present two-copy derivative, but the word alphabet transfers
+exactly:
+\[
+ p_j^{b_r}=\sum_{w\in\{j,j+1,\ldots,N\}^{b_r}}
+                 \prod_{\ell=1}^{b_r}x_{w_\ell}.
+\]
+A derivative $D=\partial_{x_N}$ deletes a distinguished occurrence
+of the universal letter $N$. Hence a coefficient of
+\[
+ A_m=N_mDI-I\,DN_m
+\]
+is the difference of two sets of objects: two cache injections and
+their words, a marked cached prefix label, and a deleted $N$-token.
+For the positive objects the prefix mark and deleted token belong
+to different copies; for negative objects they belong to the same
+copy.
+
+Common selected labels can be canceled. The union of the two
+injections consists of alternating cycles and paths. If both endpoints
+of the marked path belong to $[m]$, move the prefix mark from its
+second-copy endpoint to its first-copy endpoint, keeping the words
+and derivative hole fixed. This cancels those objects. A color swap
+along the marked path, carrying the entire slot words with their
+edges, preserves the total letter histogram. It gives the usual
+cancellation when the deleted token lies outside that path.
+The residual case has a cut-crossing marked path containing the
+deleted token: swapping the path also moves the token hole to the
+wrong copy. A successful injection must repair or reroute that hole.
+
+Positivity cannot be proved separately for each fixed path union.
+For $C=2$, $N=3$, $b=(2,1)$, $m=1$, take
+$\phi=(2,3)$ and $\psi=(3,1)$. Their unordered two-copy contribution
+to $A_1$ is
+\[
+ 2p_1p_2p_3^3-p_1p_2^2p_3^2-p_2^2p_3^3.
+\]
+At $p=(3,2,1)$ it equals $-4$. In gaps it is
+\[
+ x_1x_3^4-x_1x_2^2x_3^2-x_2^3x_3^2
+ -2x_2^2x_3^3-x_2x_3^4,
+\]
+which also has negative coefficients. The injection must therefore
+combine different unions, labels, or path topologies. This is a
+concrete requirement on the missing argument, not a proof of it.
+
+The two all-size theorems above offer a useful guide: when exponent
+or popularity symmetry collapses the assignment structure to one
+product-weight subset law, the residual count is the Catalan
+difference of Lemma~\ref{lem:Catalan}. Extending that cancellation
+while retaining the full ordered gaps is the next combinatorial target.
+
+\section{Exact computations and historical checks}\label{sec:checks}
+
+The independent sparse audit forms polynomials in the original $p$
+coordinates, then substitutes the cumulative gaps using exact
+binomial expansion. It also cross-checks derivatives in gap
+coordinates. Across the three primary result files there are
+384 distinct polynomials: 327 prefix cores and 57 miss polynomials
+$Q$. All 5,257,004 nonzero coefficients are positive.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Run & Recorded checks & Core & $Q$\\\midrule
+Small cases &139&130&9\\
+Large exponent gaps &54&54&0\\
+Selected stress cases &221&170&51\\\midrule
+Distinct union after overlaps &384&327&57\\
+\bottomrule
+\end{tabular}
+\end{center}
+The stress file includes one duplicate $Q$ case. There are twelve
+core overlaps between the first two files and seventeen overlaps
+between the small and stress files; the large-gap and stress files
+are disjoint. The coverage includes all small core systems selected
+in the scripts, separated exponents up to $64$ at $N=3$, selected
+systems through $N=6$, and staircase $Q$ through $(N,C)=(5,4)$.
+These counts describe exact selected systems, not every system in a
+rectangular parameter range.
+
+An independent direct-injection implementation also verified the
+two-level certificate in 427 parameter cases, covering 2,891 prefix
+polynomials and 44,422 gap coefficients. The cases include $C=N$
+boundaries and 42 cases in which the constant $c$ in
+\eqref{eq:twoZ} is nonintegral. The analytic proof, rather than these
+checks, establishes the all-size theorem.
+
+The prior all-$N$ radial certificate verifier reports respectively
+11, 49, 248, and 1,360 orbit terms for $C=2,3,4,5$; the certificates
+use 10, 60, 356, and 2,092 Muirhead differences, and one additional
+averaged square at $C=5$. The prior thermal verifier checks
+1, 10, 243, 11,492, and 903,125 strictly positive coefficients for
+$C=1,\ldots,5$. Both verifiers passed again in this audit.
+
+Uniform vanishing does not rule out these certificates. It rules
+out a nonnegative sum of Schur polynomials that are each positive
+at uniform, or nonnegative original-coordinate coefficients after
+a multiplier positive there. Muirhead differences, weighted squares,
+and gap monomials can themselves vanish at uniform.
+
+\section{Relation to the temperature-sensitive entropy target}
+
+The gap core acts on the full selected-cache law. The thermal route
+conditions on a selected set. With internal staircase ranks $R_i$,
+\[
+ L_a=\sum_i a_iR_i,\qquad
+ \partial_{a_i}\E_a L_a=\E_aR_i+\Cov_a(R_i,L_a).
+\]
+For a minimum tag, let $q_r$ be its rank marginal and $H_r$ the
+conditional assignment entropy. The established decomposition is
+\[
+ \partial_{a_i}\E_a L_a
+ =\E R_i+\Cov(R_i,\log q_{R_i})-\Cov(R_i,H_{R_i}).
+\]
+The reciprocal-column argument proves decreasing log-concavity of
+the minimum-tag marginal. The remaining target is
+\[
+ (E_{\min})\qquad\Cov_q(R,H_R)\le0.
+\]
+Combined with the established marginal bound, this gives the sharp
+half-unit thermal inequality for minimum tags. Extension to all tags
+is a separate requirement.
+
+The preceding temperature note takes nonnegative competitor parameters
+$a_1,\ldots,a_{C-1}$ relative to a minimum tag of parameter zero and defines
+\[
+ Z_r(t)=\per\bigl(e^{t a_j\ell}\bigr)_
+ {j\in[C-1],\,\ell\in[C]\setminus\{r\}},\qquad
+ \nu_{t,r}=\frac{Z_r(t)^{1/t}}{\sum_sZ_s(t)^{1/t}}.
+\]
+Its exact derivative is
+\[
+ \frac{d}{dt}\E_{\nu_t}f(R)
+ =-t^{-2}\Cov_{\nu_t}(f(R),H_R(t)).
+\]
+Increasing mean rank up to $t=1$ would give $E_{\min}$; the stronger
+increasing-concave comparison was proposed in that note. It remains
+unproved in general. The static reciprocal inequality alone cannot
+be differentiated into this sign.
+
+Neither the present gap identities nor the dilation limit prove
+$E_{\min}$ or the half-unit bound. Conversely, the staircase thermal
+statement does not automatically prove arbitrary-exponent additive
+core signs. These are distinct sufficient routes to global
+log-radial monotonicity. For the global theorem, the pointwise core
+on dilated staircases is the economical target. For the sharp local
+thermal theorem, the temperature-sensitive cofactor comparison
+remains the relevant target.
+
+\paragraph{Source scope.}
+The generalized-permanent comparisons of Skandera--Soskin provide
+Bruhat criteria for certain monomial differences and bounds for
+ratios of products of permanents \cite{ss}. They do not supply the
+derivative or entropy sign above. The OpenAI manuscript collection
+and the user's nonuniform-permutations repository remain useful
+sources of proof patterns and related LRU identities; no theorem
+from either has been substituted for the missing CLIMB step here.
+
+\begin{thebibliography}{9}
+\bibitem{coester}
+Christian Coester, \emph{Transposition is Nearly Optimal for IID List
+Update}, arXiv:2603.10244 (10 March 2026).
+\url{https://arxiv.org/abs/2603.10244}.
+\bibitem{ss}
+Mark Skandera and Daniel Soskin, \emph{Permanental inequalities for
+totally positive matrices}, arXiv:2406.00963 (2024),
+Electronic Journal of Combinatorics 32(1), P1.14 (2025).
+\url{https://arxiv.org/abs/2406.00963}.
+\bibitem{jll}
+J. Robert Johnson, Imre Leader and Eoin Long, \emph{Correlation for
+permutations}, arXiv:1909.03770, Journal of Combinatorial Theory,
+Series A 175 (2020), 105260.
+\url{https://arxiv.org/abs/1909.03770}.
+\bibitem{repo}
+Christopher D. Long, \emph{Nonuniform random permutations}, repository.
+\url{https://github.com/long-mathematics/nonuniform-random-permutations}.
+\bibitem{index}
+\emph{OpenAI math manuscript index}.
+\url{https://kisonecat.github.io/openai-math/index.html}.
+\end{thebibliography}
+\end{document}

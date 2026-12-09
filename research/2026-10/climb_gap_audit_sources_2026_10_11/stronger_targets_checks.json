@@ -1,0 +1,21 @@
+{
+  "rectangle": {
+    "negative_rectangle_covariance": "-790000/144504441",
+    "A_1_over_I_squared": "158211/160560490",
+    "A_2_over_I_squared": "1128510/16056049"
+  },
+  "pair_score": {
+    "cross_numerator": "14190228546052126100803143632811/381469726562500000000000000000000",
+    "S_12_minus_S_13": 0.04486980616289832,
+    "A_1_over_I_squared": 0.12489474973616987,
+    "A_2_over_I_squared": 0.05914674763665081
+  },
+  "independent_top_gaps": {
+    "independent_gap_coefficients_u2v5z2_u5v2z2": [
+      -6,
+      -6
+    ],
+    "ordered_gap_nonzero_coefficients": 49,
+    "ordered_gap_minimum_nonzero_coefficient": 1
+  }
+}

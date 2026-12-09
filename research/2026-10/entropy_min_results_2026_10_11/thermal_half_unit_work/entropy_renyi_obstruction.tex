@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\Cov}{Cov}
+\begin{document}
+\title{A dimension-dependent obstruction for conditional R\'enyi entropy}
+\author{Working derivation}
+\date{}
+\maketitle
+
+Use $C\ge3$ consecutive ranks and a tagged parameter zero. The $n=C-1$
+competitor parameters are $b_j$, and the Gibbs weights at inverse
+temperature $\beta$ are $\exp(\beta\sum_jb_jR_j)$. Let $q_r(\beta)$
+be the actual tagged-rank marginal. For the conditional law $P_r$
+of the remaining assignment, define
+\[
+ H_r^{(\alpha)}(\beta)
+    =\frac{1}{1-\alpha}\log\sum_\sigma P_r(\sigma)^\alpha,
+ \qquad \alpha>0,
+\]
+with Shannon entropy as the continuous extension at $\alpha=1$.
+The marginal weighting below is always the original Gibbs marginal
+$q(\beta)$, not an escort marginal.
+
+Write
+\[
+ \mu=\frac1n\sum_jb_j,\qquad B_k=\sum_j(b_j-\mu)^k.
+\]
+\begin{theorem}
+For fixed $\alpha>0$ and any fixed competitor profile, as $\beta\to0$,
+\[
+ \Cov_{q(\beta)}\bigl(R,H_R^{(\alpha)}(\beta)\bigr)
+ =-\frac{\alpha C(C+1)}{360}
+ \left[(C+2)\mu B_2+
+       \frac{\alpha+1}{2}(C+1)B_3\right]\beta^3
+ +O(\beta^5).
+ \tag{1}
+\]
+\end{theorem}
+\begin{proof}
+Let $L_r(\beta)$ be the conditional log partition function. Then
+\[
+ H_r^{(\alpha)}(\beta)
+ =\frac{L_r(\alpha\beta)-\alpha L_r(\beta)}{1-\alpha}
+ =\log(n!)-\frac\alpha2\kappa_{2,r}\beta^2
+  -\frac{\alpha(\alpha+1)}6\kappa_{3,r}\beta^3+O(\beta^4),
+ \tag{2}
+\]
+where $\kappa_{k,r}$ are the energy cumulants under the uniform
+conditional assignment law. Put $z_r=r-(C+1)/2$, $V=(C^2-1)/12$,
+and $S=CV$. The needed formulas are
+\[
+ q_r(\beta)=\frac1C(1-\beta\mu z_r)+O(\beta^2),
+ \qquad
+ \kappa_{2,r}=\frac{B_2}{n-1}
+       \left(S-\frac Cn z_r^2\right),
+\]
+\[
+ \kappa_{3,r}=\frac{nB_3}{(n-1)(n-2)}
+       \left(\frac{3S}{n}z_r-\frac{C(C+1)}{n^2}z_r^3\right)
+       \quad(n\ge3).
+\]
+For $n=2$, $B_3$ and the third cumulant are both zero.
+They follow by expanding the moments of a uniform random permutation,
+using centered competitor parameters and centered remaining ranks.
+
+Uniform averaging over $r$ gives
+$\mathbb E_0z_R^2=(C^2-1)/12$ and
+$\mathbb E_0z_R^4=(C^2-1)(3C^2-7)/240$. Consequently the contribution
+of the first-order marginal tilt times the quadratic entropy term is
+\[
+ -\frac{\alpha C(C+1)(C+2)}{360}\mu B_2\,\beta^3,
+\]
+and the uniform covariance with the cubic entropy term is
+\[
+ -\frac{\alpha(\alpha+1)C(C+1)^2}{720}B_3\,\beta^3.
+\]
+These prove (1). The covariance is real analytic and odd in $\beta$:
+rank reflection identifies the $-\beta$ law with the reflected
+$\beta$ law, including its conditional R\'enyi entropies. Thus the
+next possible order is $\beta^5$.
+\end{proof}
+
+\begin{corollary}
+For every fixed $\alpha>1$, there is a capacity $C$ and a minimum-tag
+profile for which
+\[
+ \Cov_q(R,H_R^{(\alpha)})>0.
+\]
+Thus the proposed Shannon minimum-tag inequality cannot be strengthened
+to all R\'enyi orders greater than one under the same rank weighting.
+\end{corollary}
+\begin{proof}
+Take $n=C-1$ competitors with profile
+\[
+ (b_1,b_2,\ldots,b_n)=(0,1,\ldots,1).
+\]
+Together with the tag at zero, this is a valid minimum-tag profile.
+Here
+\[
+ \mu B_2=\frac{(n-1)^2}{n^2},\qquad
+ B_3=-\frac{(n-1)(n-2)}{n^2}.
+\]
+The bracket in (1) becomes
+\[
+ \frac{n-1}{n^2}
+ \left[\frac{1-\alpha}{2}n^2+2n+2\alpha-1\right].
+ \tag{3}
+\]
+It is negative for all sufficiently large $n$ whenever $\alpha>1$.
+For example, it is enough that
+\[
+ n>\frac{2+\sqrt{4\alpha^2-6\alpha+6}}{\alpha-1}.
+\]
+The leading coefficient in (1) is then strictly positive, so the
+claimed reversal holds for all sufficiently small $\beta>0$.
+\end{proof}
+
+\paragraph{Concrete order-two example.}
+At $C=7$ and actual parameter profile $(0,0,d,d,d,d,d)$,
+\[
+ \boxed{\Cov_q(R,H_R^{(2)})=\frac7{54}d^3+O(d^5)>0
+ \quad\hbox{for sufficiently small }d>0.}
+\]
+The Shannon covariance at the same profile is negative by (1) with
+$\alpha=1$.
+
+There is also an exact rational obstruction for collision purity
+$K_r=\sum_\sigma P_r(\sigma)^2$. For $d=\log(11/10)$, put
+$z_r=(10/11)^r$, $T=\sum_{r=1}^7z_r$, and $T_2=\sum_{r=1}^7z_r^2$.
+The two zero-parameter items are exchangeable, and the other five
+are identical. Direct conditioning gives
+\[
+ q_r=\frac{z_r(T-z_r)}{T^2-T_2},\qquad
+ K_r=\frac{T_2-z_r^2}{5!(T-z_r)^2}.
+\]
+Exact rational summation yields
+\[
+ \Cov_q(R,K_R)=
+ -\frac{3029773202033278791815724569957666213}
+ {21499712736814374311526698091542752023140088}<0.
+\]
+This independently rules out a general convex-order comparison of
+the conditional probability vectors under the original $q$.
+
+\paragraph{Scope.}
+These are obstructions to stronger entropy statements. They do not
+disprove the Shannon minimum-tag conjecture. They also do not disprove
+the global escort-mean comparison, which uses a different marginal
+weighting when $\alpha\ne1$.
+\end{document}

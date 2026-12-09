@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+\title{Local entropy-covariance results for a minimum tagged parameter}
+\date{October 11, 2026}
+\maketitle
+
+Let $C=n+1$ and let the tagged parameter be zero.  The other parameters are
+$t b_1,\dots,t b_n$, where $b_j\geq0$.  A permutation of $1,\dots,C$ has
+probability proportional to the exponential of its parameter-rank inner
+product. Write $R$ for the tagged rank and $H_r(t)$ for the conditional
+Shannon entropy of the other labeled ranks given $R=r$. Set
+\[
+ \mu=\frac1n\sum_jb_j,\qquad B_k=\sum_j(b_j-\mu)^k.
+\]
+
+\begin{theorem}
+For $C\geq3$,
+\[
+ \operatorname{Cov}_t(R,H_R(t))
+ =-\frac{C(C+1)}{360}
+ \bigl[(C+2)\mu B_2+(C+1)B_3\bigr]t^3+O(t^5).
+\]
+The bracket has the exact nonnegative representation
+\[
+ (C+2)\mu B_2+(C+1)B_3
+ =\mu B_2+(C+1)\sum_j b_j(b_j-\mu)^2.
+\]
+Consequently, along every fixed nonconstant ray with $b_j\geq0$, the
+entropy covariance is strictly negative for all sufficiently small $t>0$.
+If all competitors have the same parameter, the conditional entropies
+are equal for every $t$, so the covariance is identically zero.
+For $C=2$ the conditional entropy itself is zero.
+\end{theorem}
+
+\begin{proof}
+Put $x=r-(C+1)/2$ and let $V=\sum_{s=1}^C(s-(C+1)/2)^2
+=C(C^2-1)/12$. For the slot set with $r$ omitted, its second and third
+central power sums are
+\[
+ S_2(r)=V-\frac Cn x^2,\qquad
+ S_3(r)=\frac{C(C+1)}{n^2}x\left(\frac{n^2}{4}-x^2\right).
+\]
+For a uniform matching of the centered competitor values to these slots,
+the variance and third cumulant of the energy $E_r$ are
+\[
+ A_r=\operatorname{Var}(E_r)=\frac{B_2S_2(r)}{n-1},\qquad
+ K_r=\kappa_3(E_r)=\frac{nB_3S_3(r)}{(n-1)(n-2)}.
+\]
+The third-cumulant identity is for $n\geq3$. For $n=2$, both $B_3$ and
+the third conditional cumulant are zero, so that case is handled directly.
+These identities follow by expanding the powers of the inner product,
+using the zero sums of the two centered vectors, and distinguishing
+coincident indices from distinct indices.
+
+The cumulant expansion of conditional entropy gives
+\[
+ H_r(t)=\log(n!)-\frac12 A_r t^2-\frac13 K_r t^3+O(t^4).
+\]
+The conditional energy mean at $t=0$ is $\mu(\sum_s s-r)$, hence
+\[
+ q_r(t)=\frac1C(1-\mu x t)+O(t^2).
+\]
+For the uniform tagged-rank law, write $\mathbb E_0$ for expectation. Then
+\[
+ \mathbb E_0x^2=\frac{n(n+2)}{12},\quad
+ \operatorname{Var}_0(x^2)=\frac{n(n+2)(n-1)(n+3)}{180},
+\]
+\[
+ \mathbb E_0\!\left[x^2\left(\frac{n^2}{4}-x^2\right)\right]
+ =\frac{n(n+2)(n-1)(n-2)}{120}.
+\]
+The $t^2$ covariance vanishes by reflection symmetry. Its $t^3$
+coefficient is
+\[
+ -\frac{\mu}{2}\frac{B_2C}{n(n-1)}\operatorname{Var}_0(x^2)
+ -\frac13\mathbb E_0[xK_r]
+ =-\frac{C(C+1)}{360}
+ \bigl[(C+2)\mu B_2+(C+1)B_3\bigr].
+\]
+Rank reflection sends the law at $t$ to the law at $-t$, and changes the
+sign of this covariance. The covariance is analytic because all sums
+are finite and strictly positive on the real line. It is therefore an
+odd analytic function; the remainder improves from $O(t^4)$ to $O(t^5)$.
+Finally, $B_3+\mu B_2=\sum_jb_j(b_j-\mu)^2$. If the $b_j$ are
+nonconstant and nonnegative, then $\mu>0$ and $B_2>0$.
+\end{proof}
+
+\begin{proposition}[Individual mirrored pairs can have the wrong sign]
+Suppose the competitor multiset is invariant under $b\mapsto2\mu-b$.
+Then the entropy deficits $d_r=H_1-H_r$ obey $d_r=d_{C+1-r}$ exactly.
+For $r<s=C+1-r$, put $x=(s-r)/2$, $D=(r-1)(C-r)$, and
+$V_0=(C^2-1)/12$. Then
+\[
+ q_r(r-\mathbb ER)d_r+q_s(s-\mathbb ER)d_s
+ =\frac{\mu B_2D}{n(n-1)}(V_0-x^2)t^3+O(t^5).
+\]
+In particular, with $C=8$, competitors
+$(0,0,0,\tfrac12,1,1,1)$ and the pair $(r,s)=(2,7)$, this is
+$-\tfrac3{28}t^3+O(t^5)$. Thus a proof that requires every mirrored pair
+to contribute nonnegatively to the deficit covariance cannot work.
+\end{proposition}
+
+\begin{proof}
+The exact entropy symmetry follows by complementing competitor values
+and reversing the ranks. The leading deficit is
+$d_r=CB_2D\,t^2/[2n(n-1)]+O(t^4)$; the paired centered-rank mass is
+$2\mu(V_0-x^2)t/C+O(t^3)$. Multiply the two expansions.
+\end{proof}
+
+\begin{proposition}[Stability near equal competitors at any fixed gap]
+Fix $C=n+1\geq3$, a tagged parameter zero, a common competitor parameter
+$m>0$, and a nonzero vector $v$ with $\sum_jv_j=0$. Perturb the competitor
+parameters to $m+\epsilon v_j$. Let $B_2=\sum_jv_j^2$, put
+$x=r-(C+1)/2$, and let $q^{(m)}_r\propto e^{-mr}$ on $1,\ldots,C$.
+Then
+\[
+ \operatorname{Cov}(R,H_R)
+ =\epsilon^2\frac{CB_2}{2n(n-1)}
+   \operatorname{Cov}_{q^{(m)}}(R,x^2)+O(\epsilon^3),
+\]
+and the displayed coefficient is strictly negative. In particular, the
+entropy inequality holds strictly for all sufficiently small nonzero
+$\epsilon$, for which the tag remains the strict minimum.
+\end{proposition}
+
+\begin{proof}
+At $\epsilon=0$, every conditional competitor law is uniform and the
+tagged-rank law is $q^{(m)}$. Since $\sum_jv_j=0$, the first-order change
+in every conditional partition function vanishes. Hence the tagged-rank
+law changes by $O(\epsilon^2)$, while the conditional entropy is
+\[
+ \log(n!)-\frac{\epsilon^2B_2}{2(n-1)}
+ \left(V-\frac Cn x^2\right)+O(\epsilon^3).
+\]
+Taking covariance gives the formula. Moreover,
+$\operatorname{Cov}_{q^{(m)}}(R,x^2)=-\frac d{dm}\mathbb E_m x^2$.
+The absolute value $y=|x|$ under this symmetric-grid exponential tilt has
+weights proportional to $\cosh(my)$, with a fixed multiplicity factor.
+Its score is $y\tanh(my)$, which is strictly increasing in $y\geq0$ when
+$m>0$. Therefore
+\[
+ \frac d{dm}\mathbb E_mx^2
+ =\operatorname{Cov}_m\bigl(y^2,y\tanh(my)\bigr)>0.
+\]
+There are at least two distinct absolute grid values when $C\geq3$, so
+the strict inequality follows from the usual independent-copy identity
+for the covariance of two strictly increasing functions.
+\end{proof}
+
+\paragraph{Scope.}
+The first theorem is a local result along each fixed ray. It is not a
+proof of the entropy-covariance inequality at every temperature or in
+every dimension. It does not settle tags above the minimum parameter.
+The separate scripts verify the cubic coefficient using exact rational
+moments and exhibit interval-checked failures of proposed shape lemmas.
+\end{document}

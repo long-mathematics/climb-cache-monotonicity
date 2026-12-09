@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Cov}{\operatorname{Cov}}
+\begin{document}
+\title{An all-$N$ coefficient certificate for equal cache exponents}
+\author{Working proof for independent audit}
+\date{}
+\maketitle
+
+Fix $1\le C\le N$, and write
+\[
+ I_b(p)=\sum_{\phi:[C]\hookrightarrow[N]}\prod_{r=1}^C p_{\phi(r)}^{b_r},
+ \qquad D=\sum_{i=1}^N\partial_{p_i}.
+\]
+For $0\le m\le N$ set
+\[
+ N_m(p)=\sum_\phi |\operatorname{image}(\phi)\cap[m]|
+                   \prod_{r=1}^C p_{\phi(r)}^{b_r},
+ \qquad A_m=N_m DI_b-I_b DN_m.
+\]
+
+\begin{theorem}
+Suppose $b_1=\cdots=b_C=d$ is a positive integer. Under the ordered-gap
+substitution $p_i=x_i+\cdots+x_N$, every coefficient of $A_m$ is
+nonnegative, for every $N,C,m$.
+\end{theorem}
+\begin{proof}
+Put $w_i=p_i^d$, let $Z=e_C(w_1,\ldots,w_N)$, and let
+$E_k^{ij}=e_k((w_\ell)_{\ell\notin\{i,j\}})$, using $e_0=1$ and
+$e_k=0$ outside the possible degree range.  Then $I_b=C!Z$.
+Choose a $C$-element subset with probability proportional to
+$\prod_{i\in S}w_i$, and write $X_i=\mathbf1_{\{i\in S\}}$,
+$H=\sum_{i\le m}X_i$.  The logarithmic score for the derivative $D$ is
+\[
+ L=d\sum_i\frac{X_i}{p_i}.
+\]
+Thus $D(N_m/I_b)=\Cov(H,L)$ and $A_m=-I_b^2\Cov(H,L)$.
+
+The fixed-cardinality identity $\sum_iX_i=C$ gives
+\[
+ \Cov(H,L)=d\sum_{i\le m<j}
+ \left(\frac1{p_j}-\frac1{p_i}\right)\Cov(X_i,X_j).
+\]
+The elementary subset formulas yield, by direct expansion,
+\[
+ -Z^2\Cov(X_i,X_j)
+ =w_iw_j\left[(E_{C-1}^{ij})^2-E_{C-2}^{ij}E_C^{ij}\right].
+\]
+Consequently the exact polynomial identity is
+\[
+ \boxed{
+ A_m=d(C!)^2\sum_{i\le m<j}
+ (p_i-p_j)p_i^{d-1}p_j^{d-1}
+ \left[(E_{C-1}^{ij})^2-E_{C-2}^{ij}E_C^{ij}\right].
+ }
+\]
+
+For completeness, $e_k(z)^2-e_{k-1}(z)e_{k+1}(z)$ is coefficientwise
+nonnegative in the $z$ variables.  Every relevant monomial is
+$z_A^2z_B$, where $A,B$ are disjoint and $|B|=2h=2(k-|A|)$.
+Its coefficient is
+\[
+ \binom{2h}{h}-\binom{2h}{h-1}
+ =\frac1{h+1}\binom{2h}{h}\ge0.
+\]
+These are Catalan numbers, with the convention that a binomial
+coefficient outside its usual range is zero.  Apply this with
+$k=C-1$.  Substituting $w_\ell=p_\ell^d$ preserves nonnegative
+coefficients.  Finally, for $i<j$,
+\[
+ p_i-p_j=x_i+\cdots+x_{j-1},\qquad
+ p_i=x_i+\cdots+x_N.
+\]
+Every factor in the boxed expression has nonnegative gap coefficients.
+\end{proof}
+
+\paragraph{Strict inequality and real exponents.}
+The same identity proves the numerical sign for every real $d>0$ on
+positive ordered inputs, whether or not the expression is a polynomial.
+If $1\le C<N$, $1\le m<N$, and $p$ is nonconstant, the bracket is
+strictly positive and a cross pair has $p_i>p_j$, so $A_m>0$.
+For $C=N$ the selected set is deterministic and $A_m=0$.
+The cases $m=0,N$ also give zero.  Therefore, throughout the nontrivial
+equal-exponent case, every proper top-$m$ cache hit count strictly
+decreases under common positive translation of the request weights.
+
+\paragraph{Scope.}
+The proof uses the product-weight fixed-size subset law specific to
+equal exponents.  For unequal exponents, the derivative score is a
+conditional average over assignments of the unequal exponents to the
+selected labels, and the displayed pairwise reduction does not follow.
+\end{document}

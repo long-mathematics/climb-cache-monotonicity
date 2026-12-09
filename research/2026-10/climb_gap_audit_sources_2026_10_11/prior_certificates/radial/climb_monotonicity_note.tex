@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small CLIMB monotonicity}\fancyhead[R]{\small Research note / 10 October 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Cov}{Cov}\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\per}{per}\DeclareMathOperator{\MA}{MA}
+\DeclareMathOperator{\Sym}{Sym}\DeclareMathOperator{\csch}{csch}
+\newcommand{\E}{\mathbb E}\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf1}\newcommand{\R}{\mathbb R}
+\title{CLIMB monotonicity:\\a correlation reduction and exact radial certificates}
+\author{Research working note}
+\date{10 October 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The all-capacity radial and log-radial monotonicity problems remain open in this note. We prove a useful structural reduction: the unordered finite CLIMB cache has a homogeneous strongly Rayleigh law, and every such fixed-size law is positively associated under Gale order. Consequently, coordinatewise monotonicity of the mean energy of an internal staircase permutation would imply log-radial cache monotonicity for every catalogue size. We prove a sharp uniform half-unit lower bound for the local derivative when all other log-popularities tie. Separately, exact symbolic certificates prove strict ordinary radial monotonicity for capacities at most five in every dimension. The capacity-five certificate requires one averaged monomial-weighted square in addition to Muirhead differences. All conjectural implications are explicitly separated from proved results.
+\end{abstract}
+
+\section{Model and scope}
+There are $N$ items and an ordered cache of capacity $1\le C<N$. A hit moves the requested item one position toward the front (unless it is already first). A miss evicts the bottom item and inserts the requested item at the bottom. This is the finite-cache CLIMB model considered in the earlier working fork and in the original caching literature~\cite{vm}.
+
+For positive unnormalized popularities $x=(x_1,\ldots,x_N)$, the stationary weight of an ordered cache $(i_1,\ldots,i_C)$ is
+\begin{equation}\label{eq:law}
+ w_x(i_1,\ldots,i_C)=\prod_{r=1}^C x_{i_r}^{C-r+1},\qquad
+ Z_C(x)=\sum_{i_1,\ldots,i_C\ \mathrm{distinct}}w_x(i_1,\ldots,i_C).
+\end{equation}
+Detailed balance follows directly. Swapping adjacent items $i,j$ changes the weight by $x_j/x_i$, exactly the ratio of their request rates. Replacing bottom item $i$ by missing item $j$ has the same weight ratio and the same rate ratio. The chain is irreducible for positive popularities.
+
+Write $s=\sum_i x_i$, $p_i=x_i/s$, and $S$ for the unordered cached set. The stationary hit probability is
+\[
+ H_C(x)=\E_x\sum_{i\in S}p_i.
+\]
+It is homogeneous of degree zero. Padding the exponents gives $(C,C-1,\ldots,1,0,\ldots,0)$. This differs from the prefix marginal of a full TRANS list with exponents $(N-1,N-2,\ldots,0)$, except when $C=N-1$.
+
+The two target curves are
+\begin{align*}
+ p_\theta&=(1-\theta)u+\theta q,\quad u=(1/N,\ldots,1/N),\quad 0\le\theta\le1,\\
+ p_i(\beta)&=\frac{e^{\beta a_i}}{\sum_j e^{\beta a_j}},\quad \beta\ge0.
+\end{align*}
+Ordinary radial monotonicity is equivalent to $D H_C\le0$, where $D=\sum_i\partial_{x_i}$ is common dilution. Indeed,
+\[
+ \frac{q+t\one}{1+Nt}=u+\frac{q-u}{1+Nt}.
+\]
+
+\paragraph{A compact exact miss formula.}
+Let $m_\lambda$ denote the ordinary monomial symmetric polynomial, counting each distinct monomial once. For
+\[
+ \delta_C=(C,C-1,\ldots,1),\qquad
+ \mu_C=(C,C-1,\ldots,2,1,1),
+\]
+with zeros padded to length $N$, we have
+\begin{equation}\label{eq:miss}
+ 1-H_C(x)=\frac{2m_{\mu_C}(x)}{s\,m_{\delta_C}(x)}.
+\end{equation}
+For $C=1$, interpret $\mu_1=(1,1)$. Each miss-marked ordered cache produces a monomial with two exponent-one labels: the bottom item and the requested absent item. Interchanging those two labels gives exactly the factor two.
+
+\paragraph{Relation to earlier work.}
+The earlier v5 working fork (the unified-defect version) records local permanent certificates through $C=7$ and explicitly leaves the all-$C$ step open. Those ancillary certificates were not independently re-audited here. The direct $C\le5$ result below is an independently verified alternative argument, not a claimed improvement in the previous capacity range.
+
+\section{The unordered cache law and the right correlation order}
+For exactly $C$ positive numbers, put
+\[
+ R_C(y_1,\ldots,y_C)=\per[y_i^{\,r}]_{i,r=1}^C.
+\]
+The unordered cache-set probability is proportional to $R_C(x_S)$.
+
+\begin{lemma}\label{lem:stable}
+For arbitrary positive slot weights $b_1,\ldots,b_C$, the set generating polynomial
+\[
+ W_x(z)=\MA\prod_{r=1}^C\left(\sum_{i=1}^N x_i^{b_r}z_i\right)
+\]
+is real stable and homogeneous of degree $C$. In particular the CLIMB cache-set law, obtained with $b_r=r$, is homogeneous strongly Rayleigh.
+\end{lemma}
+\begin{proof}
+The coefficient of $z^S$ is the permanent of the slot-by-item matrix restricted to $S$: the multiaffine truncation retains exactly the injective assignments. Each original linear factor is nonzero when all $z_i$ lie in the upper half-plane, so their product is stable.
+
+Here is an elementary proof that truncating one variable to degree at most one preserves stability. If $f$ has degree at most $d\ge1$ in $z$, form $Rf(u)=u^d f(-1/u)$. The map $u\mapsto-1/u$ preserves the upper half-plane. Differentiation preserves stability or yields zero, hence
+\[
+ G(u)=\partial_u^{d-1}Rf(u)=d!f(0)u-(d-1)!f_z(0)
+\]
+is stable or zero. Applying inversion again gives
+\[
+ -\frac{z}{(d-1)!}G\left(-\frac1{dz}\right)=f(0)+zf_z(0).
+\]
+Apply this operation one variable at a time. The final polynomial is nonzero because $C\le N$ and the weights are positive.
+\end{proof}
+
+For $k$-subsets of a totally ordered ground set, Gale order compares their sorted entries coordinatewise. Equivalently, it is generated by replacing a selected element by a larger unselected element.
+
+\begin{theorem}[Association in Gale order]\label{thm:gale}
+Every homogeneous strongly Rayleigh measure on fixed-size subsets is positively associated under Gale order. Thus, if $f$ and $g$ are increasing for this order,
+\[
+ \Cov(f(S),g(S))\ge0.
+\]
+In fact, hereditary negative association and fixed cardinality suffice.
+\end{theorem}
+\begin{proof}
+Induct on ground-set size and condition on whether its largest element $n$ is present. Both conditional measures are homogeneous strongly Rayleigh, hence the two conditional covariances are nonnegative by induction. The required conditioning closure and negative association are standard strongly Rayleigh facts~\cite{bbl}.
+
+Negative association implies that the remaining-set law conditional on $n\notin S$ stochastically dominates its law conditional on $n\in S$ in ordinary inclusion order. Couple the remaining sets as $T_1\subset T_0$. Their sizes differ by one, so $T_0\setminus T_1=\{j\}$ for some $j<n$. Equivalently this is the stochastic covering property~\cite{pp}. Therefore $T_1\cup\{n\}$ is Gale-above $T_0$.
+
+The conditional means of both $f$ and $g$ increase when the indicator of $n\in S$ changes from zero to one. The covariance of these two conditional means is nonnegative. The law of total covariance finishes the induction. Degenerate membership probabilities simply reduce the ground set.
+\end{proof}
+
+This argument concerns the projection onto unordered fixed-size sets. It makes no assertion of FKG association for the full permutation law.
+
+\section{A precise reduction for log-radial monotonicity}
+For $a\in\R^C$, let $R=(R_1,\ldots,R_C)$ range over permutations of $(1,\ldots,C)$, with
+\[
+ \Pp_a(R)=\frac{\exp(\sum_i a_iR_i)}{\mathcal Z_C(a)},\qquad
+ L_a=\sum_i a_iR_i,\qquad g_C(a)=\E_a L_a.
+\]
+Exponential-family differentiation gives the exact identity
+\begin{equation}\label{eq:thermal}
+ \partial_{a_i}g_C(a)=\E_aR_i+\Cov_a(R_i,L_a).
+\end{equation}
+
+\begin{conjecture}[Local thermal monotonicity]\label{conj:thermal}
+For every $C$, every $a\in\R^C$, and every $i$,
+\[
+ \E_aR_i+\Cov_a(R_i,L_a)\ge0.
+\]
+The stronger bound $\partial_{a_i}g_C(a)\ge1/2$ is a numerically supported candidate, not a theorem here.
+\end{conjecture}
+
+\begin{theorem}[Local thermal monotonicity implies log-radial CLIMB monotonicity]\label{thm:reduction}
+If Conjecture~\ref{conj:thermal} holds at capacity $C$, then for every $N>C$, $H_C(p(\beta))$ is nondecreasing in $\beta\ge0$. Its derivative is strictly positive for $\beta>0$ when the $a_i$ are not all equal.
+\end{theorem}
+\begin{proof}
+Fix $\beta>0$. Let $F_\beta(S)=\sum_{i\in S}p_i(\beta)$ and $L=\sum_{r=1}^C r a_{I_r}$ for the ordered cache, using the reverse slot indexing. Differentiation yields
+\begin{equation}\label{eq:hprime}
+ H_C'(\beta)=\E F_\beta'(S)+\Cov(F_\beta(S),L).
+\end{equation}
+Let $q_i=\Pp(i\in S)$. If $a_i>a_j$, swapping labels $i,j$ in states containing exactly one of them shows $q_i>q_j$: each paired weight ratio is $(x_i/x_j)^r>1$. Consequently
+\begin{align*}
+ \E F_\beta'(S)
+ &=\sum_i p_iq_i(a_i-\bar a),\qquad \bar a=\sum_i p_i a_i\\
+ &=\sum_{i<j}p_ip_j(q_i-q_j)(a_i-a_j)\ge0,
+\end{align*}
+strictly when the popularity vector is nonconstant.
+
+Conditioning on $S$ gives
+\[
+ \E[L\mid S]=\frac1\beta g_C(\beta a_S).
+\]
+Under the conjecture, this is increasing in the selected log-popularities, hence Gale-increasing when items are ordered by $a_i$. The function $F_\beta(S)$ is also Gale-increasing. Lemma~\ref{lem:stable} and Theorem~\ref{thm:gale} imply
+\[
+ \Cov(F_\beta(S),L)
+ =\Cov\left(F_\beta(S),\E[L\mid S]\right)\ge0.
+\]
+Equation~\eqref{eq:hprime} proves the assertion for $\beta>0$; continuity includes $\beta=0$.
+\end{proof}
+
+The reduction has removed the catalogue size from the difficult inequality. It has not proved that inequality. Arbitrary positive slot exponents cannot replace the consecutive staircase: for two slots $b=(1,M)$ the minimum local gradient is approximately $1-0.09984(M-1)$ and is negative for $M\ge12$.
+
+\section{A sharp bound when all other items tie}
+\begin{proposition}\label{prop:tied}
+At a vector where all $a_j$, $j\ne i$, have the same value,
+\[
+ \partial_{a_i}g_C(a)>\frac12.
+\]
+The constant $1/2$ is sharp uniformly over capacities and such vectors.
+\end{proposition}
+\begin{proof}
+A common shift lets us set $a_i=0$ and $a_j=d$ for $j\ne i$. The tagged rank has truncated-geometric law
+\[
+ \Pp(R_i=r)=\frac{e^{-dr}}{\sum_{s=1}^C e^{-ds}},\qquad r=1,\ldots,C.
+\]
+Because $L=d(C(C+1)/2-R_i)$, the derivative equals
+\[
+ \psi_C(d)=\E R_i-d\Var(R_i).
+\]
+For $d\ne0$, direct differentiation of the geometric sum gives
+\begin{equation}\label{eq:psi}
+ \psi_C(d)=\frac{C+1}{2}+\frac12h(d/2)-\frac C2h(Cd/2),\quad
+ h(u)=\coth u-u\csch^2u.
+\end{equation}
+For $u>0$, $0<h(u)<1$. The lower inequality is equivalent to $\sinh u\cosh u>u$; the upper follows from $(1-e^{-2u})/2<u$. For $d>0$,
+\[
+ \psi_C(d)=\frac12+\frac{h(d/2)+C(1-h(Cd/2))}{2}>\frac12.
+\]
+Oddness of $h$ gives $\psi_C(-d)>C/2$ for $d>0$, and $\psi_C(0)=(C+1)/2$. Finally take $d=C^{-1/2}$ and $C\to\infty$: $h(d/2)\to0$ and $C(1-h(Cd/2))\to0$.
+\end{proof}
+
+For $C=2$, the hypothesis covers every coordinate of every vector, so Theorem~\ref{thm:reduction} proves log-radial monotonicity for capacity two and every $N>2$. The same is immediate for capacity one. For larger capacities, numerical optimization through $C=8$ found its smallest local gradients with a single lower coordinate and all others tied; this is evidence, not a global minimization proof. Averaging arbitrary other coordinates is not a valid pointwise smoothing argument.
+
+\subsection{Extension to every two-level selected profile}
+The same calculation has a finite-block version. Suppose $m$ of the $C$ selected log-popularities are zero and the other $C-m$ equal $d>0$. Let $T$ be the sum of the ranks assigned to the lower group. Its partition sum is
+\[
+ Z_{C,m}(d)=e^{-dm(m+1)/2}
+ \prod_{j=1}^m\frac{1-e^{-d(C-m+j)}}{1-e^{-dj}}.
+\]
+This is the generating function for $m$-subsets of $\{1,\ldots,C\}$ weighted by their rank sum; the product also follows from the subset recursion according to membership of $C$.
+
+By symmetry, the thermal derivative of each lower coordinate is $(\E T-d\Var T)/m$. Define
+\[
+ f(t)=\frac1{e^t-1}-\frac{t e^t}{(e^t-1)^2}
+     =\frac{h(t/2)-1}{2}\in(-1/2,0).
+\]
+Differentiating the product gives
+\begin{align*}
+ \E T-d\Var T
+ &=\frac{m(m+1)}2+\sum_{j=1}^m j f(dj)
+   -\sum_{j=1}^m(C-m+j)f(d(C-m+j))\\
+ &>\frac{m(m+1)}4.
+\end{align*}
+Thus every lower-coordinate derivative exceeds $(m+1)/4\ge1/2$. For the higher coordinates, writing $T_+$ for the higher rank sum, each derivative is $(\E T_++d\Var T_+)/(C-m)>0$. Hence the local thermal monotonicity statement holds at every two-level selected profile, in arbitrary capacity. This remains a special-profile result.
+
+\section{Repairing the earlier ordinary-radial reduction}
+Put
+\[
+ \Psi_C(y)=D_{\one}\log R_C(y),\qquad
+ D_{\one}=\sum_{r=1}^C\partial_{y_r}.
+\]
+The local sufficient condition from the earlier fork is
+\begin{equation}\label{eq:oldlocal}
+ \partial_{y_j}\Psi_C(y)\le0\qquad(j=1,\ldots,C).
+\end{equation}
+The Gale-association theorem now supplies the correlation argument needed to pass from this condition to the full set law.
+
+Indeed, under common dilution, the log-derivative of the set weight is $\Psi_C(x_S)$, while the unnormalized hit mass $F(S)=\sum_{i\in S}x_i$ has derivative $C$. If~\eqref{eq:oldlocal} holds, $\Psi_C(x_S)$ is Gale-decreasing and $F(S)$ is Gale-increasing. Thus
+\[
+ D\E F=C+\Cov(F,\Psi_C(x_S))\le C.
+\]
+The same label-swap argument as above gives $q_i\ge q_j$ whenever $x_i\ge x_j$, strictly for a strict popularity comparison. Hence
+\[
+ H_C-\frac CN=\frac1{Ns}\sum_{i<j}(x_i-x_j)(q_i-q_j)\ge0,
+\]
+strictly for a nonconstant positive vector. It follows that
+\[
+ D H_C=\frac{\Cov(F,\Psi_C(x_S))+C-NH_C}{s}<0
+\]
+away from uniform.
+
+The all-capacity assertion~\eqref{eq:oldlocal} remains open here. The stripped permanent $V_C=R_C/(\prod_i y_i)$ and the earlier unit-slack / deletion-covariance proposals are not silently promoted to theorems.
+
+\section{An independently certified direct radial theorem}
+Define
+\[
+ A_C(x)=\sum_{\text{ordered caches}}w_x\sum_{i\in S}x_i,
+ \qquad B_C(x)=sZ_C(x).
+\]
+Then $H_C=A_C/B_C$. With $D=\sum_i\partial_{x_i}$, put
+\begin{equation}\label{eq:Q}
+ Q_C=A_C\,DB_C-B_C\,DA_C,\qquad -DH_C=\frac{Q_C}{B_C^2}.
+\end{equation}
+This retains the whole derivative, including terms that compensate one another.
+
+For a partition $\lambda$ padded to length $N$, define
+\[
+ M_\lambda(x)=\frac{m_\lambda(x)}{m_\lambda(\one)}
+ =\frac1{N!}\sum_{\sigma\in\mathfrak S_N}\prod_{i=1}^N x_{\sigma(i)}^{\lambda_i}.
+\]
+Muirhead gives $M_\lambda\ge M_\mu$ if $\lambda$ majorizes $\mu$.
+
+\begin{theorem}[Exact finite-capacity result]\label{thm:finite}
+For $1\le C\le\min(5,N-1)$ and nonconstant positive $x$, $Q_C(x)>0$. Thus every nonconstant ordinary ray away from uniform strictly increases the stationary finite-cache CLIMB hit probability.
+\end{theorem}
+\begin{proof}[Certificate structure and verification]
+Capacity one follows from $H_1=\sum_i x_i^2/s^2$. For the other capacities the exact identities supplied in the companion archive have the form
+\begin{equation}\label{eq:blocks}
+ Q_C(x)=\sum_{j=0}^C (N)_{\underline{C+1+j}}\,P_{C,j}^{(N)}(x),
+\end{equation}
+where $(N)_{\underline k}$ is the falling factorial and each $P_{C,j}^{(N)}$ is a fixed rational linear combination of normalized monomial means. A block whose required support exceeds $N$ is omitted; its falling factorial is zero. For $C=2,3,4$, every block is a positive sum of Muirhead differences. For $C=5$, there is additionally one midpoint term which is an averaged monomial-weighted square. A strictly positive Muirhead difference in block zero proves strictness for every $N\ge C+1$.
+
+The archive gives all coefficients and two independent exact reconstruction algorithms. One expands injective sums into power sums by set-partition M\"obius inversion. The other multiplies injective monomial sums by partial matchings of their slots and differentiates them directly. Both reconstruct~\eqref{eq:Q} symbolically in $N$ and check the positive certificate identities. Neither relies on numerical evaluations of $x$ or finitely many catalogue sizes.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Capacity & Degree of $Q_C$ & Muirhead differences & Additional squares\\
+\midrule
+2 & 7 & 10 & 0\\
+3 & 13 & 60 & 0\\
+4 & 21 & 356 & 0\\
+5 & 31 & 2092 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The capacity-two identity in full}
+Let $s_k=\sum_i x_i^k$. Then
+\begin{align*}
+ A&=s_1s_3+s_2^2-2s_4,&B&=s_1(s_1s_2-s_3),\\
+ DA&=(N-8)s_3+7s_1s_2,&DB&=(2N-3)s_1s_2+2s_1^3-Ns_3.
+\end{align*}
+For $Q=A\,DB-B\,DA$,
+\[
+ \frac Q{N(N-1)(N-2)}=P_0+(N-3)P_1+(N-3)(N-4)P_2,
+\]
+where
+\begin{align*}
+ P_0={}&2(M_{52}-M_{322})+6(M_{43}-M_{322}),\\
+ P_1={}&(M_{421}-M_{4111})+2(M_{331}-M_{3211})\\
+ &+(M_{511}-M_{2221})+3(M_{421}-M_{2221})+6(M_{322}-M_{2221}),\\
+ P_2={}&(M_{3211}-M_{22111})+2(M_{31111}-M_{22111})
+       +2(M_{2221}-M_{22111}).
+\end{align*}
+Every left partition majorizes its corresponding right partition. Omit $P_1,P_2$ for $N=3$ and $P_2$ for $N=4$.
+
+\subsection{Why capacity five needs exponent convexity}
+The exceptional nonnegative term is $M_\alpha+M_\gamma-2M_\mu$, where
+\begin{align*}
+ \alpha&=(8,6,4,4,2,2,2,1,1,1),\\
+ \gamma&=(8,4,4,4,4,2,2,1,1,1),\\
+ \mu&=(8,5,4,4,3,2,2,1,1,1)=\tfrac12(\alpha+\gamma).
+\end{align*}
+The map $\lambda\mapsto M_\lambda(x)$ is convex (indeed log-convex), being an average of exponentials of linear functions of $\lambda$. Thus this term is nonnegative. More concretely, with
+\[
+ \nu=(8,4,4,4,2,2,2,1,1,1),
+\]
+it is exactly
+\begin{equation}\label{eq:square}
+ M_\alpha+M_\gamma-2M_\mu=\Sym\left[x^\nu(x_2-x_5)^2\right]\ge0.
+\end{equation}
+Here $\Sym$ is the normalized permutation average, with trailing zeros as needed.
+
+This enlarges the cone of positive pairwise Muirhead differences. An exact upper-ideal functional in the archive takes block values $(216,512,230,18,-1,0)$. Writing $t=N-6$, its value on $Q_5/(N)_{\underline6}$ is
+\[
+ -t^4+24t^3+165t^2+324t+216,
+\]
+which equals $-3564$ at $N=36$. Any positive pairwise Muirhead certificate has nonnegative value under that functional. This obstructs that cone, not the radial theorem; the square~\eqref{eq:square} repairs it.
+
+\section{An entropy decomposition for further work}
+There is a useful additional proved one-dimensional inequality.
+\begin{lemma}\label{lem:lc}
+If $q_r>0$, $1\le r\le C$, is a log-concave probability mass function and $m=\E R$, then
+\[
+ m+\Cov(R,\log q_R)\ge C(C+1-m)q_C>0.
+\]
+\end{lemma}
+\begin{proof}
+Set $V_r=-\log q_r$ and
+\[
+ \psi_1=0,\qquad \psi_r=(r-1)\left(\frac{q_{r-1}}{q_r}-1\right),\quad r\ge2.
+\]
+Log-concavity says $\Delta V_r=V_{r+1}-V_r$ is nondecreasing. Consequently
+\[
+ \psi_{r+1}-\psi_r\ge e^{\Delta V_r}-1\ge\Delta V_r.
+\]
+Thus $\psi-V$ is increasing and Chebyshev's covariance inequality gives $\Cov(R,V)\le\Cov(R,\psi)$. Summation by parts gives
+\[
+ \E\psi=1-Cq_C,\quad \E[R\psi]=2m-C(C+1)q_C,
+\]
+so $\Cov(R,\psi)=m-C(C+1-m)q_C$.
+\end{proof}
+
+For the internal permutation law, let $q_r=\Pp(R_i=r)$ and let $\mathcal H_r$ be the entropy of the remaining assignment conditional on $R_i=r$. The exact identity is
+\begin{equation}\label{eq:entropy}
+ \partial_{a_i}g_C
+ =m+\Cov(R_i,\log q_{R_i})-\Cov(R_i,\mathcal H_{R_i}).
+\end{equation}
+It follows from $\E[L\mid R_i=r]=\log\mathcal Z_C+\log q_r-\mathcal H_r$. The minus sign in the entropy correction is essential. Establishing suitable rank log-concavity and controlling this entropy covariance would be another route to~\eqref{eq:thermal}. No general result of that kind is proved here. Conditioning instead on the entire relative order of the other items produces arbitrary rank potentials and loses the compensation; it does not supply a valid universal geometric-mixture proof.
+
+\section{What transferred from the requested sources}
+\paragraph{The new repository.}
+Paper II's conditional permanental assignment law supplies the relevant conditional viewpoint. Paper VI's exponential-clock / occupancy-Jacobian proof and Paper VII's Gumbel crossing proof concern LRU's size-biased ordering~\cite{long,repo}; the conditioning needed to obtain CLIMB is not innocuous. The fixed-size set projection and Gale coupling provide a concrete replacement for the missing correlation step.
+
+\paragraph{Recent arXiv work.}
+Coester's March 2026 TRANS manuscript~\cite{coester} suggests additive-gap coefficient positivity and reversible combinatorial injections; its full-list exponents and objective are different. McSwiggen--Sahi's September revision~\cite{ms} emphasizes convexity in the exponent partition. That viewpoint directly inspired the capacity-five repair, although the specific square is elementary and needs no deep theorem from that preprint. Recent Schur-ratio derivative inequalities~\cite{schur} provide a pair-tableau proof pattern, but CLIMB uses monomial symmetric functions, so those theorems do not apply verbatim. Sra's October 2026 complete-homogeneous ratio manuscript~\cite{sra} supplies queueing and curvature ideas; its $h_k/h_{k-1}$ structure is different from $m_{\delta_C}$.
+
+\paragraph{The OpenAI manuscript corpus.}
+We inspected the conditional-bijection argument in \emph{Conditional permutations in a revealed switching environment}, and the joining-budget and size-biased reserve arguments in \emph{Sharp binary information contraction on the discrete cube}~\cite{openai}. Their useful lesson here is to retain the conditional law and the compensating terms before applying convexity. We do not use any claimed famous-conjecture resolution as a black-box CLIMB theorem. In particular, a label-independent fair-switch conditional kernel cannot be substituted for CLIMB's label-dependent Gibbs law.
+
+\paragraph{The next mathematical target.}
+The shortest candidate for an all-capacity log-radial proof is now exactly
+\[
+ \boxed{\ \E_aR_i+\Cov_a\left(R_i,\sum_j a_jR_j\right)\ge0,
+ \qquad R\text{ a Gibbs permutation of }1,\ldots,C.\ }
+\]
+The stronger half-unit bound has the correct extremal limit and is proved for the tied-rest family. A proof for arbitrary vectors would close Theorem~\ref{thm:reduction}. This note does not contain that final proof.
+
+\begin{thebibliography}{10}
+\bibitem{vm} S. Vanichpun and A. M. Makowski, \emph{Comparing Strength of Locality of Reference: Popularity, Majorization, and Some Folk Theorems}, IEEE INFOCOM, 2004. \url{https://www.cs.kent.edu/~javed/class-IAD06S/papers-2004/17_4.pdf}.
+\bibitem{bbl} J. Borcea, P. Br\"and\'en, T. M. Liggett, \emph{Negative Dependence and the Geometry of Polynomials}, J. Amer. Math. Soc. 22 (2009), 521--567. \url{https://arxiv.org/abs/0707.2340}.
+\bibitem{pp} R. Pemantle and Y. Peres, \emph{Concentration of Lipschitz Functionals of Determinantal and Other Strong Rayleigh Measures}, arXiv:1108.0687, version 3, 2013. Proposition 2.2. \url{https://arxiv.org/abs/1108.0687}.
+\bibitem{coester} C. Coester, \emph{Transposition is Nearly Optimal for IID List Update}, arXiv:2603.10244, 2026. \url{https://arxiv.org/abs/2603.10244}.
+\bibitem{ms} C. McSwiggen and S. Sahi, \emph{Majorization Inequalities from Logarithmic Convexity}, arXiv:2605.12680v3, 24 September 2026. \url{https://arxiv.org/abs/2605.12680}.
+\bibitem{schur} H.-C. Herbig, D. Herden, H. Kolehmainen, C. Seaton, \emph{The Partial Derivative of Ratios of Schur Polynomials and Applications to Symplectic Quotients}, arXiv:2504.19466v3, 2026. \url{https://arxiv.org/abs/2504.19466}.
+\bibitem{sra} S. Sra, \emph{A Proof of McLeod's 1959 Conjecture on Complete Homogeneous Symmetric Ratios}, arXiv:2610.07302v1, 5 October 2026. \url{https://arxiv.org/abs/2610.07302}.
+\bibitem{long} C. D. Long, \emph{Radial Extremality for LRU Caching and the Fill--Holst Conjecture}, arXiv:2605.26107, 2026. \url{https://arxiv.org/abs/2605.26107}.
+\bibitem{repo} C. D. Long, \emph{Nonuniform Random Permutations}, repository sources, especially Papers II, VI, and VII, consulted 10 October 2026. \url{https://github.com/long-mathematics/nonuniform-random-permutations}.
+\bibitem{openai} OpenAI mathematics preprints, \emph{Conditional permutations in a revealed switching environment}, 26 September 2026, and \emph{Sharp binary information contraction on the discrete cube}, 24 September 2026. Source corpus: \url{https://github.com/openai/math}; discovery index: \url{https://kisonecat.github.io/openai-math/index.html}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,61 @@
+% Standalone LaTeX fragment; needs only amsmath in the parent document.
+\section*{A counterexample to adjacent common-noise comparisons}
+This statement concerns our precise proposed strengthening, not an
+unidentified implementation of a ``noise-token'' test.
+Let $N=5$, $b=(1,M,M)$, $\rho=1$, and $M\ge2$.  Put
+$p=(a,c,t,t,t)$, where $a=x+y+t$ and $c=y+t$, and write
+$F=I_bP_1=\sum_k f_kt^k$ and $G=I_{(b,1)}=\sum_k g_kt^k$.
+We claim
+\[
+ [x^{2M+1}y^2](g_{M+1}f_M-g_Mf_{M+1})
+ =72(-M^2+5M+2).
+\]
+In particular, it is negative for every integer $M\ge6$.
+
+To enumerate $I_b$, choose the unordered pair of labels carrying exponent
+$M$.  Its four types $(a,c),(a,t),(c,t),(t,t)$ have multiplicities
+$1,3,3,3$.  Order the two $M$ slots in two ways and multiply by the sum
+of the remaining three weights.  This gives
+\[
+ I_b=6\bigl[t a^Mc^M+a^Mt^M(c+2t)+c^Mt^M(a+2t)
+                 +t^{2M}(a+c+t)\bigr].
+\]
+For $G$, the same four pair types have the same multiplicities; the
+factor for ordering the two $M$ slots and the two exponent-$1$ slots is
+$2!2!=4$.  Multiply by the second elementary symmetric polynomial of
+the three remaining weights.  Thus
+\[
+ G=12\bigl[t^2a^Mc^M+a^Mt^{M+1}(2c+t)
+            +c^Mt^{M+1}(2a+t)+t^{2M}(ac+(a+c)t)\bigr].
+\]
+Since $P_1=a+c+3t$, extracting the indicated $t$ coefficients and then
+the lowest powers of $y$ yields
+\begin{align*}
+ f_M&=6(M+1)x^{M+1}y+O(y^2),
+ &f_{M+1}&=24x^{M+1}+O(y),\\
+ g_M&=6M(M-1)x^My^2+O(y^3),
+ &g_{M+1}&=12(M+2)x^My+O(y^2).
+\end{align*}
+For completeness, the first coefficient is $6M+6$: the first term of
+$I_b$ uses one $y$ from $c^M$, while the second uses $y$ from $c+2t$.
+For $f_{M+1}$ at $y=0$, the first two terms contribute $6+18=24$;
+the other terms start at $t^{2M}$, which has higher degree than
+$t^{M+1}$ for $M\ge2$.  For $g_M$ the only contribution of $y$ degree
+at most two is $12\binom M2=6M(M-1)$ from the first term of $G$.
+For $g_{M+1}$ at $y$ degree one, the first two terms contribute
+$12M+24$.  The remaining terms have too high a $t$ degree at the
+specified $y$ degree.  This also proves all stated lower $y$ coefficients
+vanish.  Therefore the required coefficient is
+\[
+ 6(M+1)\,12(M+2)-24\,6M(M-1)=72(-M^2+5M+2).
+\]
+For $M=6$ it is $-288$.  Since it is the first nonzero power of $y$,
+the actual ratio $g_{M+1}/f_{M+1}$ is smaller than $g_M/f_M$ for
+sufficiently small positive $y/x$.  For the explicit choice $(x,y)=(100,1)$,
+direct labeled-injection enumeration gives
+\[
+ \frac{g_6}{f_6}=\frac{113581199330}{3114395174321}
+ >\frac{185678399596}{5123493531027}=\frac{g_7}{f_7}.
+\]
+This refutes the adjacent-noise strengthening.  It does not refute
+coefficient positivity of the full radial numerator $FDG-GDF$.

@@ -1,0 +1,29 @@
+User-provided Claude notes, 10 October 2026. Claims to audit; original scripts and logs are not attached.
+
+No all-N proof yet, but this run found a certificate that settles the linear radial statement exactly for every cache size with N <= 7. By our earlier threads' status (C = 3 complete, C >= 4 open), these are the first C >= 4 cases. The same certificate suggests one clean conjecture that would give both the radial and the log-radial theorems.
+
+Linear radial is natural because its derivative is a polynomial inequality. Take cache exponents b=(C,...,1) and request exponent rho=1. I(b)=sum over injective phi of product p_phi(r)^b_r, P_rho=sum p_j^rho; miss M=G/F, F=I(b) P_rho, G=I(b,rho); D=sum partial/partial p_i; Q=F DG-G DF. Radial monotonicity from uniform is exactly Q>=0 by degree-zero homogeneity.
+
+Gap variables p_i=x_i+...+x_N give D=partial/partial x_N. Every coefficient of Q is a nonnegative integer in every case computed. Q vanishes to second order at uniform, which rules out Schur and Polya certificates, but gap monomials vanish there too.
+
+Reported rigorous computations: all 1<=C<N<=7; N=8 C<=5; N=9 C<=4; N=10 C<=3. Up to11.8 million gap monomials, zero negative. Thus C4 for N<=9, C5 for N<=8, C6 for N7.
+
+Reported universal two-term split Q=P_rho S+rho I(b) T1. T1=P_rho I(b,rho-1)-P_(rho-1)I(b,rho) is a sum of terms (p_i p_j)^(rho-1)(p_i^b_r-p_j^b_r)(p_i-p_j) times monomials, hence gap-positive for every N. This is the missed-requests-are-less-popular half. S is the sharper-cache-misses-less half and is open. C1 for all N,b,rho follows by log-convexity of power sums.
+
+Core conjecture: for any positive integer exponent vector b and any m, let N_m=sum_phi |image(phi) intersection [m]| w(phi). Then N_m DI-I DN_m has nonnegative gap coefficients. In words, moving toward uniform, cache holds fewer top-m items. Held for all14 exponent systems tried (N<=7,everym); implies S>=0.
+
+Arbitrary exponents: Q gap positivity held for every (b;rho) tried, not just staircase.
+
+Log-radial link: system (m b;m rho) in variables p^(1/m) is path p -> (p^(1/m)+epsilon)^m. As m->infinity this converges to tempering p^(1/(1+epsilon)). Thus Q>=0 for all m-fold staircases gives log-radial. Checked exactly for m<=8 smallN and numerically along paths.
+
+Likelihood-ratio refinement: splitting each token into signal or uniform noise, P(miss | k noise tokens) is nondecreasing in k, coefficientwise, in all10 systems tested. No additional definition or script supplied in user message.
+
+Two suggested routes: Coester-style injection on words for core; finite LP certificate in two-block power sums uniform in N and m.
+
+Log-radial decoupling: log M(beta)=F(beta,beta), F(s,t)=Psi(s delta+t e)-Psi(s delta)-Psi(t e)+const, Psi log-permanent. F_t<=0 easy; F_s<=0 same hit-count monotonicity as June.
+
+Numerical N<=7,unproved: free-slot item stochastically decreasing as other positions sharpen for any t>=0; every expected Bruhat height increases with beta; one-point marginal matrix P(sigma(i)=j) is TP2 with all log-odds ratios increasing in beta.
+
+Reported dead ends: termwise position ratios fail C>=3; Schur-convexity of mean energy in exponents; pairwise negative quadrant dependence; signs of single-cycle/single-path switching sums; moreTP2 implies moreconcordant; raising one exponent alone fails coefficientwise N5,b=(4,3,2,1),topposition.
+
+Sources: Coester Transposition is Nearly Optimal for IID List Update arxiv2603.10244; Skandera-Soskin Permanental inequalities for totally positive matrices arxiv2406.00963; https://kisonecat.github.io/openai-math/index.html ; https://github.com/long-mathematics/nonuniform-random-permutations . Original claimed script climb_gap_positivity.py and three logs not attached.

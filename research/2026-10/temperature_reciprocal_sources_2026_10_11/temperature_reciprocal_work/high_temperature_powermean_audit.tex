@@ -1,0 +1,347 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\per}{\operatorname{per}}
+\title{A uniform high-temperature theorem for the deleted-rank power-mean flow}
+\author{Independent derivation and proof audit}
+\date{11 October 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Scope.}
+This note proves a local theorem for every fixed nonconstant nonnegative
+competitor shape.  It includes the entire power-mean parameter interval,
+including its geometric-mean endpoint.  The temperature neighborhood is
+allowed to depend on the shape and on the capacity.  No universal
+all-temperature covariance sign is asserted.
+
+\section{Definitions and statement}
+
+Fix $C\geq 3$, put $n=C-1$, and take a nonconstant vector
+$c=(c_1,\ldots,c_n)\in[0,\infty)^n$.  Define
+\[
+ \mu=\frac1n\sum_{j=1}^n c_j,
+ \qquad B_j=\sum_{i=1}^n(c_i-\mu)^j\quad (j=2,3).
+\]
+In particular, $\mu>0$ and $B_2>0$.  The tagged item has parameter zero.
+For a deleted rank $r\in\{1,\ldots,C\}$ let
+\[
+ Z_r(x)=\per\bigl(e^{x c_j s}\bigr)_
+ {j\in\{1,\ldots,n\},\ s\in\{1,\ldots,C\}\setminus\{r\}}.
+\]
+For $p>0$ and $\varepsilon\geq0$ define the probability law
+\[
+ \nu_{\varepsilon,p}(r)
+ =\frac{Z_r(\varepsilon p)^{1/p}}
+ {\sum_{s=1}^C Z_s(\varepsilon p)^{1/p}}.
+\]
+Its continuous extension to $p=0$ will be proved below and is
+\begin{equation}\label{eq:geometric}
+ \nu_{\varepsilon,0}(r)
+ =\frac{e^{-\varepsilon\mu r}}
+ {\sum_{s=1}^C e^{-\varepsilon\mu s}}.
+\end{equation}
+For $1\leq k\leq C$, set $h_k(r)=\min(r,k)$ and
+\[
+ F_k(\varepsilon,p)=\E_{\nu_{\varepsilon,p}}h_k(R).
+\]
+
+\begin{theorem}[Uniform high-temperature power-mean flow]\label{thm:main}
+For each fixed $c$ as above there is $\varepsilon_0(c)>0$ such that,
+whenever $0<\varepsilon<\varepsilon_0(c)$,
+\[
+ \partial_p F_k(\varepsilon,p)>0
+ \qquad(2\leq k\leq C,\ 0\leq p\leq1).
+\]
+Consequently, for every nonconstant increasing concave function $f$ on
+$\{1,\ldots,C\}$, its expectation under $\nu_{\varepsilon,p}$ is strictly
+increasing in $p\in[0,1]$.
+
+More precisely, uniformly for $0\leq p\leq1$ as $\varepsilon\to0$,
+\begin{align}
+ \partial_pF_C(\varepsilon,p)
+ &=\frac{C(C+1)}{360}\varepsilon^3
+ \left((C+2)\mu B_2+p(C+1)B_3\right)
+ +O_c(\varepsilon^5),\label{eq:mean}\\
+ \partial_pF_k(\varepsilon,p)
+ &=\frac{B_2 k(k-1)(C-k)(C-k+1)}{24n(n-1)}
+ \varepsilon^2+O_c(\varepsilon^3),
+ \quad 2\leq k<C.\label{eq:caps}
+\end{align}
+The derivative at an endpoint is understood through the smooth extension.
+The function $F_1$ is identically one.
+\end{theorem}
+
+\section{Removing the apparent singularity at \texorpdfstring{$p=0$}{p=0}}
+
+Let
+\[
+ f_r(x)=\log\frac{Z_r(x)}{n!}.
+\]
+This function is real analytic for real $x$ near zero, and $f_r(0)=0$.
+The common factor $(n!)^{1/p}$ cancels from the normalized law.  Its
+remaining log weights are
+\begin{equation}\label{eq:ell}
+ \ell_r(\varepsilon,p)
+ =\frac{f_r(\varepsilon p)}p
+ =\varepsilon\int_0^1 f_r'(s\varepsilon p)\,ds.
+\end{equation}
+The integral defines a real analytic extension at $p=0$.  For all $r$
+simultaneously, $\ell_r$ is jointly real analytic on a neighborhood of
+$\{0\}\times[0,1]$.  Thus its Taylor expansions in $\varepsilon$, and
+their $p$ derivatives, have remainders uniform over $p\in[0,1]$.
+The same is true after exponentiation and normalization, since the
+normalizing denominator is positive and equals $C$ at $\varepsilon=0$.
+
+Write the first three uniform-assignment energy cumulants as
+\[
+ u_r=f_r'(0),\qquad v_r=f_r''(0),\qquad w_r=f_r'''(0).
+\]
+Equation~\eqref{eq:ell} gives the uniform expansions
+\begin{align}
+ \ell_r(\varepsilon,p)
+ &=\varepsilon u_r+\frac{\varepsilon^2p}{2}v_r
+ +\frac{\varepsilon^3p^2}{6}w_r+O_c(\varepsilon^4),\label{eq:ellseries}\\
+ \partial_p\ell_r(\varepsilon,p)
+ &=\frac{\varepsilon^2}{2}v_r
+ +\frac{\varepsilon^3p}{3}w_r+O_c(\varepsilon^4).
+ \label{eq:score}
+\end{align}
+For every observable $h$ independent of $p$,
+\begin{equation}\label{eq:flowidentity}
+ \partial_p\E_{\nu_{\varepsilon,p}}h
+ =\Cov_{\nu_{\varepsilon,p}}(h,\partial_p\ell_R).
+\end{equation}
+All these identities extend to $p=0$.
+
+\section{Conditional energy cumulants}
+
+Put
+\[
+ M=\frac{C+1}{2},\qquad z_r=r-M,
+ \qquad S=\sum_{r=1}^Cz_r^2=\frac{C(C^2-1)}{12}.
+\]
+The uniform energy mean in the deleted-rank fiber is
+\begin{equation}\label{eq:u}
+ u_r=\mu\left(\frac{C(C+1)}2-r\right).
+\end{equation}
+Hence $u_r$ differs from $-\mu z_r$ by a common constant.
+In particular, \eqref{eq:geometric} follows from
+$\ell_r(\varepsilon,0)=\varepsilon u_r$.  Uniformly in $p$,
+\begin{equation}\label{eq:firsttilt}
+ \nu_{\varepsilon,p}(r)
+ =\frac1C\bigl(1-\varepsilon\mu z_r\bigr)+O_c(\varepsilon^2).
+\end{equation}
+
+The remaining $n$ ranks, after centering about their own mean, have
+second and third power sums
+\begin{align}
+ S_{2,r}&=S-\frac Cn z_r^2,\label{eq:s2}\\
+ S_{3,r}&=\frac{3S}{n}z_r-\frac{C(C+1)}{n^2}z_r^3.
+ \label{eq:s3}
+\end{align}
+For completeness, the remaining values $z_s$, $s\ne r$, have sum
+$-z_r$, so their centered values are $z_s+z_r/n$.  Expanding their
+squares and cubes, using
+$\sum_s z_s=\sum_s z_s^3=0$, gives \eqref{eq:s2}--\eqref{eq:s3}.
+
+\begin{lemma}[Uniform permutation cumulants]\label{lem:cumulants}
+For $n\geq2$,
+\begin{equation}\label{eq:v}
+ v_r=\frac{B_2}{n-1}S_{2,r}
+ =\frac{B_2 S}{n-1}-\frac{CB_2}{n(n-1)}z_r^2.
+\end{equation}
+For $n\geq3$,
+\begin{align}
+ w_r&=\frac{n B_3}{(n-1)(n-2)}S_{3,r}\nonumber\\
+ &=\frac{B_3}{(n-1)(n-2)}
+ \left(3S z_r-\frac{C(C+1)}n z_r^3\right).
+ \label{eq:w}
+\end{align}
+If $n=2$, then $B_3=0$ and $w_r=0$.
+\end{lemma}
+
+\begin{proof}
+Let $a_i=c_i-\mu$, and let $t_1,\ldots,t_n$ be the centered remaining
+ranks.  The centered energy has the same law as
+$X=\sum_i a_i t_{\pi(i)}$ for a uniform permutation $\pi$.
+Both $(a_i)$ and $(t_i)$ sum to zero.  With
+$T_j=\sum_i t_i^j$, the second-moment identities
+\[
+ \E t_{\pi(i)}^2=\frac{T_2}{n},\qquad
+ \E t_{\pi(i)}t_{\pi(j)}=-\frac{T_2}{n(n-1)}\quad(i\ne j)
+\]
+give $\E X^2=B_2T_2/(n-1)$.
+
+For $n\geq3$, the corresponding third moments are
+\[
+ \E t_{\pi(i)}^3=\frac{T_3}{n},\qquad
+ \E t_{\pi(i)}^2t_{\pi(j)}=-\frac{T_3}{n(n-1)},\qquad
+ \E t_{\pi(i)}t_{\pi(j)}t_{\pi(k)}
+ =\frac{2T_3}{n(n-1)(n-2)}
+\]
+for distinct indices in the latter two expressions.  The corresponding
+ordered sums of products of the $a_i$ are $B_3$, $-B_3$, and $2B_3$.
+It follows that
+\[
+ \E X^3=B_3T_3
+ \left(\frac1n+\frac3{n(n-1)}+\frac4{n(n-1)(n-2)}\right)
+ =\frac{nB_3T_3}{(n-1)(n-2)}.
+\]
+Since $\E X=0$, these are the second and third cumulants.
+For $n=2$, the two possible centered energies are opposites, so the
+third cumulant vanishes; the centered pair $(a_1,a_2)$ also has $B_3=0$.
+\end{proof}
+
+\section{The mean derivative}
+
+Write $\E_0$ and $\Cov_0$ for the uniform law on the deleted rank.
+Its centered moments are
+\begin{align}
+ m_2=\E_0z_R^2&=\frac{C^2-1}{12},\nonumber\\
+ m_4=\E_0z_R^4&=\frac{(C^2-1)(3C^2-7)}{240},\label{eq:moments}\\
+ \Var_0(z_R^2)&=\frac{(C^2-1)(C^2-4)}{180}.\nonumber
+\end{align}
+Let $D=CB_2/[n(n-1)]$.  Then $v_r=v_0-Dz_r^2$ for a common
+constant $v_0$, and $\Cov_0(R,v_R)=0$ by reflection symmetry.
+The first-order tilt in \eqref{eq:firsttilt} yields
+\begin{equation}\label{eq:covv}
+ \Cov_{\nu_{\varepsilon,p}}(R,v_R)
+ =\varepsilon\mu D\Var_0(z_R^2)+O_c(\varepsilon^2),
+\end{equation}
+uniformly in $p$.  To see the coefficient directly, the first derivative
+of this covariance at $\varepsilon=0$ is the third joint cumulant
+\[
+ \kappa_0(z_R,v_R,-\mu z_R)
+ =-\mu\Cov_0(z_R^2,v_R)
+ =\mu D\Var_0(z_R^2).
+\]
+The identities in \eqref{eq:moments}, substituted in \eqref{eq:w}, give
+\begin{equation}\label{eq:covw}
+ \Cov_0(R,w_R)=\E_0[z_Rw_R]
+ =\frac{C(C+1)^2}{120}B_3.
+\end{equation}
+For $n=2$ this identity remains valid because both sides vanish.
+
+Combining \eqref{eq:score}, \eqref{eq:flowidentity},
+\eqref{eq:covv}, and \eqref{eq:covw} gives
+\begin{align*}
+ \partial_pF_C
+ &=\frac{\varepsilon^3}{2}\mu D\Var_0(z_R^2)
+ +\frac{\varepsilon^3p}{3}\Cov_0(R,w_R)+O_c(\varepsilon^4)\\
+ &=\frac{C(C+1)}{360}\varepsilon^3
+ \left((C+2)\mu B_2+p(C+1)B_3\right)+O_c(\varepsilon^4).
+\end{align*}
+Here we used $n=C-1$ to cancel the factors $(C-1)(C-2)$.
+
+The stronger remainder in \eqref{eq:mean} follows from an exact symmetry.
+Reflecting every assigned rank gives
+\[
+ Z_r(-x)=e^{-x(C+1)\sum_jc_j}Z_{C+1-r}(x).
+\]
+The displayed factor is common to all $r$.  Consequently,
+\[
+ \nu_{-\varepsilon,p}(r)=\nu_{\varepsilon,p}(C+1-r),
+ \qquad
+ F_C(-\varepsilon,p)=C+1-F_C(\varepsilon,p).
+\]
+These relations hold also at $p=0$ by the analytic extension.  Thus
+$\partial_pF_C$ is odd in $\varepsilon$.  Joint analyticity on a
+neighborhood of $\{0\}\times[0,1]$ makes the resulting
+$O_c(\varepsilon^5)$ remainder uniform in $p$.
+
+\section{Capped ranks and increasing-concave order}
+
+\begin{lemma}[A uniform-rank covariance]\label{lem:cap}
+For $1\leq k\leq C$,
+\begin{equation}\label{eq:capcov}
+ \Cov_0(h_k(R),z_R^2)
+ =-\frac{k(k-1)(C-k)(C-k+1)}{12C}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $h_k(r)=r-(r-k)_+$ and $\Cov_0(R,z_R^2)=0$, with $L=C-k$,
+\[
+ \Cov_0(h_k(R),z_R^2)
+ =-\frac1C\sum_{l=1}^{L}l\left((k+l-M)^2-m_2\right).
+\]
+Using the elementary sums of $l$, $l^2$, and $l^3$, the sum on the
+right before multiplication by $-1/C$ equals
+\begin{align*}
+ &L(L+1)\left(
+ \frac{L(L+1)}4+\frac{(k-M)(2L+1)}3
+ +\frac{(k-M)^2-m_2}{2}\right)\\
+ &\hspace{4em}=\frac{k(k-1)L(L+1)}{12},
+\end{align*}
+where $M=(C+1)/2$ and $m_2=(C^2-1)/12$.
+This includes the endpoint cases $k=1$ and $k=C$.
+\end{proof}
+
+By \eqref{eq:score} and \eqref{eq:flowidentity},
+\[
+ \partial_pF_k
+ =\frac{\varepsilon^2}{2}\Cov_0(h_k(R),v_R)
+ +O_c(\varepsilon^3).
+\]
+Using $v_r=v_0-Dz_r^2$ and Lemma~\ref{lem:cap} gives
+\eqref{eq:caps}, uniformly in $p$.  Its leading coefficient is strictly
+positive for $2\leq k<C$.
+
+For the mean coefficient, nonnegativity of the $c_j$ supplies the exact
+identity
+\begin{equation}\label{eq:positivity}
+ B_3+\mu B_2=\sum_j c_j(c_j-\mu)^2\geq0.
+\end{equation}
+Therefore, for $0\leq p\leq1$,
+\begin{align*}
+ (C+2)\mu B_2+p(C+1)B_3
+ &\geq\bigl(C+2-p(C+1)\bigr)\mu B_2\\
+ &\geq\mu B_2>0.
+\end{align*}
+The uniform remainders and the finite number of capped ranks now imply
+one common $\varepsilon_0(c)>0$ for which all derivatives in
+Theorem~\ref{thm:main} are positive on the full closed interval $[0,1]$.
+
+Finally, let $f$ be increasing and concave on the discrete ranks, so its
+increments $d_j=f(j+1)-f(j)$ are nonnegative and nonincreasing.  The exact
+decomposition
+\[
+ f(r)=f(1)+d_{C-1}(r-1)
+ +\sum_{k=2}^{C-1}(d_{k-1}-d_k)(\min(r,k)-1)
+\]
+has nonnegative coefficients.  If $f$ is nonconstant, at least one
+coefficient is positive.  Applying the proved derivative signs to this
+decomposition completes the proof of Theorem~\ref{thm:main}.
+
+\section{Audit conclusions and qualifications}
+
+\begin{itemize}
+\item The cubic mean coefficient and the quadratic capped-rank
+coefficients are exactly as stated in Theorem~\ref{thm:main}.  No
+coefficient requires a factor of $p$ beyond the one explicitly multiplying
+$B_3$.
+\item The mean remainder is uniformly $O_c(\varepsilon^5)$, using
+reflection symmetry together with joint analyticity.  The capped-rank
+remainders are uniformly $O_c(\varepsilon^3)$.
+\item The analytic continuation at $p=0$ is essential: the theorem is
+proved directly in $(\varepsilon,p)$ and does not substitute an unbounded
+escort exponent $1/p$ into an asymptotic estimate for fixed escort
+exponents.
+\item Strictness holds for capped ranks $2\leq k\leq C$ and for every
+nonconstant increasing concave observable.  The cap $k=1$ is constant.
+The assumptions exclude $C=2$ and constant shapes; in a constant shape
+all fiber entropies are equal and the normalized power-mean flow is
+independent of $p$.
+\item The result is local in $\varepsilon$ for each fixed shape.  It gives
+no shape-uniform threshold and no conclusion at arbitrary temperature.
+\end{itemize}
+
+\end{document}

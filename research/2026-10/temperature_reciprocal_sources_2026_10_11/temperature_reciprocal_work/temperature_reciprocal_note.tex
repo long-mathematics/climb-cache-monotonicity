@@ -1,0 +1,616 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,51,77}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\icv}{\mathrel{\preceq_{\mathrm{icv}}}}
+\newcommand{\one}{\mathbf 1}
+\title{\vspace{-1em}\textcolor{ink}{Temperature-sensitive reciprocal columns}\\[.4em]
+\large A power-mean comparison for the minimum-tag entropy inequality}
+\author{Research note and independent mathematical audit}
+\date{11 October 2026}
+\begin{document}
+\maketitle\thispagestyle{plain}
+
+\begin{abstract}
+The universal minimum-tag entropy covariance sign remains open.
+This note isolates a temperature-sensitive comparison of the entire
+deleted-rank cofactor vector: normalized cofactor power means should
+increase in increasing-concave order as the power parameter runs from
+zero to one. Its endpoint derivative gives the desired Shannon
+covariance sign. We prove this comparison near the zero-power endpoint
+for every fixed nonconstant profile, throughout the full power interval
+for sufficiently weak fixed profiles, and at every positive power when
+one competitor is higher than all the equal remaining competitors.
+The upper endpoint one is sharp uniformly in capacity. Exact examples
+show why pointwise differentiation of reciprocal-column log-concavity,
+even with a fixed positive background, cannot prove the target.
+\end{abstract}
+
+\section{The proposed universal comparison}
+
+Let $C=n+1\ge3$, let item $0$ be a tag of parameter zero, and let
+$b=(b_1,\ldots,b_n)\ge0$ be the competitor parameters. Ranks are exactly
+$1,\ldots,C$. For $t>0$, define
+\begin{align}
+ Z_r(t)&=\per\bigl(e^{t b_js}\bigr)_{j\in[n],\ s\in[C]\setminus\{r\}},
+ &q_r(t)&=\frac{Z_r(t)}{\sum_s Z_s(t)},\label{eq:Z}\\
+ H_r(t)&=\log Z_r(t)-t\,\partial_t\log Z_r(t).
+ \label{eq:entropy}
+\end{align}
+Here $H_r$ is the Shannon entropy of the labeled competitor assignment
+conditional on the tag occupying rank $r$; all logarithms are natural.
+
+The useful temperature-sensitive object is
+\begin{equation}\label{eq:nu}
+ \boxed{\quad
+ \nu_{p,r}=\frac{Z_r(p)^{1/p}}{\sum_s Z_s(p)^{1/p}},\qquad p>0.
+ \quad}
+\end{equation}
+Using $(Z_r(p)/n!)^{1/p}$ gives the same normalized law and makes these
+literal power means of the conditional assignment weights.
+For laws on $\{1,\ldots,C\}$, write $\lambda\icv\rho$ when
+$\E_\lambda f\le\E_\rho f$ for every increasing concave function $f$.
+Equivalently, it is enough to test $f_k(r)=\min(r,k)$ for $2\le k\le C$.
+Indeed an increasing concave sequence is a constant plus a nonnegative
+linear combination of these $C-1$ sequences.
+
+\paragraph{Universal target (TC).}
+For every $b\ge0$,
+\begin{equation}\label{eq:TC}
+ \boxed{\qquad
+ 0<p\le q\le1\quad\Longrightarrow\quad\nu_p\icv\nu_q.
+ \qquad}
+\end{equation}
+This is a conjecture in general. The statements proved below are clearly
+separated from it. The mean-only version, testing just $f(r)=r$, would
+already suffice for the original entropy target.
+
+\begin{proposition}[The exact derivative]\label{prop:derivative}
+For every fixed rank function $f$ and every $p>0$,
+\begin{equation}\label{eq:derivative}
+ \frac{d}{dp}\E_{\nu_p}f(R)
+ =-\frac1{p^2}\Cov_{\nu_p}(f(R),H_R(p)).
+\end{equation}
+In particular, the $p=1$ endpoint of the mean comparison gives
+\[
+ (E_{\min})\qquad \Cov_{q(1)}(R,H_R(1))\le0.
+\]
+\end{proposition}
+\begin{proof}
+Differentiate the log of the unnormalized weight:
+\[
+ \frac{d}{dp}\left(\frac{\log Z_r(p)}p\right)
+ =-\frac{H_r(p)}{p^2}.
+\]
+The derivative of a normalized expectation is its covariance with the
+unnormalized log-weight derivative. The finite sum is smooth, so a
+nondecreasing comparison up to $p=1$ supplies the same nonnegative
+left derivative there.
+\end{proof}
+
+For general parameters $a$, put $L=\sum_i a_iR_i$. The established
+thermal identity is
+\[
+ \partial_{a_i}\E L
+ =\E R_i+\Cov(R_i,\log q_{R_i})-\Cov(R_i,H_{R_i}).
+\]
+For a minimum tag, decreasing log-concavity and the monotone varentropy
+bound \cite{melbourne} give, with $m=\E R_i$,
+\[
+ m+\Cov(R_i,\log q_{R_i})\ge m-\sqrt{m(m-1)}>\tfrac12.
+\]
+Thus (TC) would prove the sharp half-unit thermal bound for minimum
+tags. Extending from minimum tags to every tag remains a separate step.
+
+\section{How the reciprocal columns enter}
+
+The established static comparison is
+\begin{equation}\label{eq:static}
+ \per(B,x,x^{-1})^2
+ \ge\per(B,x,\one)\per(B,\one,x^{-1})
+\end{equation}
+for a nonnegative $n\times(n-2)$ background $B$ and positive $x$.
+Writing $\per(B,u,v)=u^TKv$, its proof uses the one-positive-eigenvalue
+signature of the permanent-minor quadratic. Balance $x$ and $x^{-1}$
+so that $x^TK\one=\one^TKx^{-1}=M$, and put
+$c=(x+x^{-1})/2\ge\one$, $s=(x-x^{-1})/2$. Then
+$\one^TKs=0$, hence $s^TKs\le0$, and
+\[
+ x^TKx^{-1}=c^TKc-s^TKs\ge c^TKc\ge\one^TKc=M.
+\]
+The signature follows by applying positive directional derivatives to
+$\prod_i z_i$; the resulting stable quadratic has that signature.
+This is the standard stability mechanism behind \eqref{eq:static}.
+
+Consecutive columns $r-1,r,r+1$ row-scale to $x^{-1},\one,x$, so
+\[
+ \delta_r(p):=2\log Z_r(p)-\log Z_{r-1}(p)-\log Z_{r+1}(p)\ge0.
+\]
+The law $\nu_p$ is consequently log-concave at every power. It is also
+decreasing: swapping a minimum tag one rank upward decreases each
+corresponding assignment weight. Define the effective adjacent slopes
+\[
+ v_j(p)=\frac1p\log\frac{Z_j(p)}{Z_{j+1}(p)},\qquad 1\le j<C.
+\]
+They satisfy the exact constraints
+\begin{equation}\label{eq:slopes}
+ 0\le v_1(p)\le\cdots\le v_{C-1}(p),\qquad
+ \sum_{j=1}^{C-1}v_j(p)=\sum_{j=1}^{n}b_j.
+\end{equation}
+The sum identity follows by translating the rank sets at the two
+endpoints: $Z_1(p)=e^{p\sum b_j}Z_C(p)$.
+
+For any increasing $f$, put
+\[
+ W_{f,j}(p)=\Cov_{\nu_p}\bigl(f(R),\one_{\{R>j\}}\bigr)\ge0.
+\]
+Since $H_{j+1}-H_j=p^2v_j'(p)$, summation of adjacent differences gives
+\begin{equation}\label{eq:weighted}
+ \boxed{\quad
+ \frac{d}{dp}\E_{\nu_p}f(R)
+ =-\sum_{j=1}^{C-1}W_{f,j}(p)v_j'(p).
+ \quad}
+\end{equation}
+For $f(r)=r$, $W_{f,j}=\sum_{r\le j}\nu_{p,r}(m-r)$, where
+$m=\E_{\nu_p}R$. Formula \eqref{eq:weighted} is the weighted thermal
+comparison the reciprocal slopes must satisfy. Individual slope-gap
+derivatives may have either sign.
+
+\section{Equivalent escort formulation and finite cooling}
+
+For $\beta>0$ and $\gamma>0$, write
+\[
+ \pi_{\beta,\gamma}(r)
+ =\frac{Z_r(\beta)^\gamma}{\sum_s Z_s(\beta)^\gamma}.
+\]
+The universal target (TC) is equivalent to the covariance cone
+\begin{equation}\label{eq:cone}
+ \boxed{\quad
+ \Cov_{\pi_{\beta,\gamma}}(\min(R,k),H_R(\beta))\le0,
+ \quad 2\le k\le C,\quad\gamma\ge1.
+ \quad}
+\end{equation}
+One direction uses $\beta=p$, $\gamma=1/p$. Conversely, for any given
+$b,\beta,\gamma$, apply (TC) to
+$\widehat b=\gamma\beta b$ at $p=1/\gamma$. The conditional law and
+entropy there are exactly those at $b,\beta$.
+
+This cone has a useful finite-temperature consequence. Fix $\alpha\ge1$
+and interpolate
+\[
+ p_t(r)=\frac{Z_r(t\beta)^{\alpha/t}}
+ {\sum_s Z_s(t\beta)^{\alpha/t}},\qquad 1\le t\le\alpha.
+\]
+Then
+\begin{equation}\label{eq:interpolation}
+ \frac{d}{dt}\E_{p_t}f(R)
+ =-\frac{\alpha}{t^2}\Cov_{p_t}(f(R),H_R(t\beta)).
+\end{equation}
+Thus \eqref{eq:cone} would imply
+\begin{equation}\label{eq:finite}
+ \boxed{\qquad
+ \frac{q(\beta)^\alpha}{\sum_rq_r(\beta)^\alpha}
+ \icv q(\alpha\beta),\qquad \alpha\ge1.
+ \qquad}
+\end{equation}
+The left side raises the current rank probabilities to a power; the
+right side cools the full assignment model and then takes its rank
+marginal. The entire path is needed for this proof: its current escort
+exponent is $\alpha/t\ge1$. Differentiating only the endpoint comparison
+at $\alpha=1$ gives the $\gamma=1$ sign and does not prove the full cone.
+
+\section{A theorem at the zero-power endpoint}
+
+We first record the elementary order lemma used in both positive results.
+
+\begin{lemma}[Symmetric pairs and centered intervals]\label{lem:pairs}
+Let $w$ be a positive decreasing law on $\{1,\ldots,C\}$, and let $f$
+be increasing and concave. Put $M=(C+1)/2$. Then
+\begin{equation}\label{eq:paircov}
+ \Cov_w(f(R),(R-M)^2)\le0.
+\end{equation}
+Also, if $I=[a,b]$ and $a+b\ge C+1$, then
+\begin{equation}\label{eq:interval}
+ \E_w[f(R)\mid R\in I]\ge\E_w f(R).
+\end{equation}
+The covariance in \eqref{eq:paircov} is strict when $C\ge3$, $w$ is
+strictly decreasing, and $f$ is nonconstant.
+\end{lemma}
+\begin{proof}
+For the pair $M-y,M+y$, its conditional $f$-mean is
+\[
+ A(y)-\rho(y)D(y),\quad
+ A(y)=\frac{f(M-y)+f(M+y)}2,\quad
+ D(y)=\frac{f(M+y)-f(M-y)}2,
+\]
+where $\rho(y)=(w_{M-y}-w_{M+y})/(w_{M-y}+w_{M+y})$.
+Concavity makes $A$ nonincreasing in $y$; monotonicity makes $D$
+nonnegative and nondecreasing; decreasing $w$ makes $\rho$ nonnegative
+and nondecreasing. The pair mean is therefore nonincreasing in $y$,
+which proves \eqref{eq:paircov} by conditioning on $|R-M|$.
+For strictly decreasing $w$ and nonconstant increasing concave $f$, the
+outermost pair has a strictly smaller mean than an inner pair, giving
+strictness. Nonconstant concavity guarantees $f(2)>f(1)$.
+
+Removing outer symmetric pairs increases the average. If $a\le M$,
+first retain $[a,C+1-a]$ and then add its right-hand extension through
+$b$; both operations increase the average. If $a>M$, use
+$\E_w f(R)\le f(\E_wR)\le f(M)\le f(a)$.
+\end{proof}
+
+Set
+\[
+ \mu=\frac1n\sum_jb_j,\qquad B_2=\sum_j(b_j-\mu)^2,
+ \qquad z_r=r-M.
+\]
+\begin{theorem}[Initial increase for every fixed profile]\label{thm:boundary}
+The power-mean law extends analytically to $p=0$, where
+\[
+ \nu_{0,r}=\frac{e^{-\mu r}}{\sum_se^{-\mu s}}.
+\]
+For every increasing concave $f$,
+\begin{equation}\label{eq:boundaryder}
+ \left.\frac{d}{dp}\E_{\nu_p}f(R)\right|_{p=0}
+ =-\frac{CB_2}{2(C-1)(C-2)}\Cov_{\nu_0}(f(R),z_R^2).
+\end{equation}
+For each fixed nonconstant $b\ge0$, there is $\varepsilon(b)>0$ such
+that $\nu_p\icv\nu_q$ whenever $0\le p\le q<\varepsilon(b)$, with
+strict inequality for every nonconstant increasing concave test and
+$p<q$. No profile-independent or capacity-independent threshold is
+asserted.
+\end{theorem}
+\begin{proof}
+At zero temperature parameter the conditional assignments are uniform.
+Let $u_r$ and $V_r$ be their energy mean and variance. Finite permutation
+moments give, with $T=C(C+1)/2$ and $S=C(C^2-1)/12$,
+\[
+ u_r=\mu(T-r),\qquad
+ V_r=\frac{B_2}{n-1}\left(S-\frac Cn z_r^2\right).
+\]
+For completeness, the variance formula follows by centering the $n$
+competitor parameters and the $n$ remaining ranks. In a uniform
+permutation the diagonal second moment is $B_2/n$ and each off-diagonal
+second moment is $-B_2/[n(n-1)]$, so the assignment variance is the
+product of the two centered square sums divided by $n-1$.
+
+The expansion
+\[
+ \frac{\log Z_r(p)}p=\frac{\log(n!)}p+u_r+\frac p2V_r+O(p^2)
+\]
+has a common singular term, which cancels on normalization. It proves
+the limiting law and \eqref{eq:boundaryder}. For nonconstant $b\ge0$,
+$B_2>0$ and $\mu>0$, so $\nu_0$ is strictly decreasing. Lemma
+\ref{lem:pairs} gives a strictly positive derivative for each capped
+rank test. There are only $C-1$ such tests; continuity gives one common
+positive interval, and their nonnegative linear combinations give the
+entire increasing-concave cone.
+\end{proof}
+
+\section{A theorem over the full power interval for weak profiles}
+
+\begin{theorem}[Uniformity in the power parameter]\label{thm:weak}
+Fix a nonconstant shape $c\ge0$. For all sufficiently small
+$\varepsilon>0$, the profile $b=\varepsilon c$ satisfies (TC) throughout
+the entire interval $0\le p\le1$, with strict increase for nonconstant
+increasing concave tests. The smallness threshold may depend on $c$ and
+$C$.
+\end{theorem}
+\begin{proof}
+In this proof let $\mu=n^{-1}\sum c_j$ and
+$B_\ell=\sum(c_j-\mu)^\ell$. Remove the common term $\log(n!)/p$ from
+the log-weights. The remaining expression is analytic jointly in
+$(\varepsilon,p)$, including $p=0$:
+\[
+ \ell_r(\varepsilon,p)
+ =\varepsilon u_r+\frac{\varepsilon^2p}{2}V_r
+  +\frac{\varepsilon^3p^2}{6}K_{3,r}+\cdots.
+\]
+Here $u_r,V_r,K_{3,r}$ are the uniform conditional energy cumulants for
+the shape $c$. Therefore the expansions below, and their $p$
+derivatives, have remainders uniform for $p\in[0,1]$.
+
+For $2\le k<C$, writing $F_k(\varepsilon,p)=\E_{\nu_p}\min(R,k)$,
+\begin{equation}\label{eq:weakcap}
+ \partial_pF_k
+ =\frac{B_2 k(k-1)(C-k)(C+1-k)}{24(C-1)(C-2)}\varepsilon^2
+ +O(\varepsilon^3).
+\end{equation}
+This follows from the variance formula and the uniform-rank identity
+\[
+ \Cov_0(\min(R,k),z_R^2)
+ =-\frac{k(k-1)(C-k)(C+1-k)}{12C}.
+\]
+For the uncapped mean, the quadratic term vanishes by reflection and
+\begin{equation}\label{eq:weakmean}
+ \partial_pF_C
+ =\frac{C(C+1)}{360}\varepsilon^3
+ \bigl[(C+2)\mu B_2+p(C+1)B_3\bigr]+O(\varepsilon^5).
+\end{equation}
+To verify its coefficient explicitly, the centered rank cube sum after
+deleting $r$ is
+\[
+ S_{3,r}=\frac{3S}{n}z_r-\frac{C(C+1)}{n^2}z_r^3.
+\]
+For $n\ge3$, $K_{3,r}=nB_3S_{3,r}/[(n-1)(n-2)]$; for $n=2$ both
+$B_3$ and the third cumulant vanish. The cubic derivative coefficient is
+\[
+ -\frac\mu2\Cov_0(z_R^2,V_R)
+ +\frac p3\E_0[z_RK_{3,R}].
+\]
+Substitute $\E_0z_R^2=(C^2-1)/12$ and
+$\E_0z_R^4=(C^2-1)(3C^2-7)/240$ to get \eqref{eq:weakmean}.
+Reflection sends $F_C(-\varepsilon,p)$ to $C+1-F_C(\varepsilon,p)$,
+so its derivative is odd in $\varepsilon$, explaining the fifth-order
+remainder.
+
+Uniform positivity comes from
+\begin{align*}
+ &(C+2)\mu B_2+p(C+1)B_3\\
+ &\qquad=[C+2-p(C+1)]\mu B_2
+    +p(C+1)\sum_jc_j(c_j-\mu)^2
+ \ge\mu B_2>0\qquad(0\le p\le1).
+\end{align*}
+Every leading coefficient is bounded away from zero on the compact
+power interval. Choose $\varepsilon$ small enough for the finitely many
+capped tests; integrating their strictly positive derivatives proves
+the claim. This proof does not substitute an unbounded escort exponent
+into a nonuniform fixed-exponent remainder.
+\end{proof}
+
+\section{An all-capacity, all-power theorem for one higher competitor}
+
+\begin{theorem}\label{thm:onehigh}
+Suppose $b=(u,\ldots,u,u+d)$, with $u\ge0$ and $d>0$. Then
+\[
+ 0<p<q<\infty\quad\Longrightarrow\quad\nu_p\icv\nu_q,
+\]
+strictly for every nonconstant increasing concave test function.
+Consequently \eqref{eq:finite} holds for every $\beta>0$ and
+$\alpha\ge1$ in this family, strictly when $\alpha>1$.
+\end{theorem}
+
+\begin{proof}
+Fix a physical parameter $t>0$ and absorb it into $u,d$. Put
+\[
+ S=\sum_{j=1}^Ce^{dj},\qquad a_j=\frac{e^{dj}}S,\qquad
+ h_0=-\sum_ja_j\log a_j,\qquad \eta=\sum_jja_j>M.
+\]
+Conditional on tag rank $r$, only the high competitor's position is
+nontrivial. Thus, up to the common label entropy $\log((C-2)!)$,
+\[
+ H_r=f(a_r),\qquad
+ f(a)=\frac{h_0+a\log a}{1-a}+\log(1-a).
+\]
+For its continuous interpolation $h(x)=f(e^{dx}/S)$,
+\begin{equation}\label{eq:onehighder}
+ h'(x)=g(x)(x-\eta),\qquad
+ g(x)=\frac{d^2e^{dx}/S}{(1-e^{dx}/S)^2}>0.
+\end{equation}
+The function $g$ is strictly increasing. Also $h(1)=h(C)$ by translation
+of the surviving consecutive rank set. Hence $h$ decreases and then
+increases, and $d_r:=H_1-H_r$ is nonnegative with zero endpoints.
+
+We need the direction of the skew. Let
+$F(y)=h(M+y)-h(M-y)$, $0\le y\le(C-1)/2$, and write
+$g_\pm=g(M\pm y)$. Then
+\[
+ F'(y)=(g_++g_-)
+ \left[y\frac{g_+-g_-}{g_++g_-}-(\eta-M)\right].
+\]
+The bracket is strictly increasing: $g_+/g_-$ increases, as does $y$.
+It starts negative, while $F$ is zero at both endpoints. Therefore
+$F$ first decreases and then increases to zero; in particular $F\le0$.
+Thus
+\[
+ d_r\le d_{C+1-r}\qquad(r\le M).
+\]
+Every nonempty positive superlevel set of $d_r$ is consequently an
+interval $[a,b]$ satisfying $a+b\ge C+1$.
+
+For \emph{any} decreasing positive law $w$, Lemma \ref{lem:pairs} and
+layer cake now give
+\[
+ \Cov_w(f_*(R),d_R)
+ =\int_0^\infty\Cov_w(f_*(R),\one_{\{d_R>s\}})\,ds\ge0
+\]
+for every increasing concave test $f_*$. Thus
+$\Cov_w(f_*(R),H_R)\le0$. For strictly decreasing $w$ and nonconstant
+$f_*$ this is strict: $d_2>0$, and for $0<s<d_2$ the superlevel interval
+is $[2,C-1]$, whose conditional mean of $f_*$ is strictly larger.
+
+The cofactors satisfy
+$Z_r(t)\propto e^{-tu r}(\sum_je^{tdj}-e^{tdr})$, so all their positive
+powers are strictly decreasing. We may therefore take $w=\nu_p$ in
+\eqref{eq:derivative}, for every $p>0$, or $w=p_t$ in
+\eqref{eq:interpolation}. This proves both conclusions.
+\end{proof}
+
+This includes every nonconstant minimum-tag profile at $C=3$. If all
+competitors are equal, $H_r$ is constant in $r$ and $\nu_p$ is the same
+geometric law for all $p$, giving equality instead.
+
+\section{Exact obstructions delimit the universal statement}
+
+\subsection{The upper power endpoint is sharp in capacity}
+
+The mean expansion \eqref{eq:weakmean} is valid near $\varepsilon=0$ for
+every fixed positive $p$. Take a shape with one zero and $n-1$ ones:
+$c=(0,1,\ldots,1)$. Its bracket in \eqref{eq:weakmean} is
+\[
+ \frac{n-1}{n^2}\bigl[(n^2+2n-3)-p(n^2-4)\bigr].
+\]
+For every fixed $p>1$, this is negative in sufficiently large capacity.
+In the small explicit case $C=5$, $c=(0,1,1,1)$, $p=2$,
+\begin{equation}\label{eq:sharp}
+ \left.\partial_p\E_{\nu_p}R\right|_{p=2}
+ =-\frac3{64}\varepsilon^3+O(\varepsilon^5)<0
+\end{equation}
+for sufficiently small $\varepsilon>0$. Thus the proposed upper endpoint
+one cannot be increased by any capacity-independent amount.
+
+Equivalently, for fixed $\gamma>0$ the escort covariance has expansion
+\[
+ \Cov_{\pi_{\beta,\gamma}}(R,H_R(\beta))
+ =-\frac{C(C+1)}{360}
+ [\gamma(C+2)\mu B_2+(C+1)B_3]\beta^3+O(\beta^5).
+\]
+Every fixed $\gamma<1$ fails in sufficiently large capacity. For
+$C=5$, $b=(0,1,1,1)$, $\gamma=1/2$, the coefficient is $+3/128$.
+
+\subsection{A local reciprocal defect can decrease}
+
+The natural pointwise strengthening $p\delta_r'(p)\ge\delta_r(p)$
+is false, because it would require conditional-entropy convexity:
+\[
+ p\delta_r'(p)-\delta_r(p)=H_{r-1}(p)+H_{r+1}(p)-2H_r(p).
+\]
+Take $C=4$, $b=(0,0,\log4)$, and put $x=4^p$. Apart from a common
+factor $2!$, the cofactors are
+\[
+ \bigl(x^2(1+x+x^2),\ x(1+x^2+x^3),\
+ x(1+x+x^3),\ x(1+x+x^2)\bigr).
+\]
+Direct differentiation gives
+\begin{equation}\label{eq:localcounter}
+ \delta_2(1)=\log\frac{729}{644}>0,\qquad
+ \delta_2'(1)=-\frac{313}{13041}\log4<0.
+\end{equation}
+The failure is exact by signs alone. Capacity four is minimal: at
+$C=3$, with competitor difference $d$, one has
+$H_1=H_3=h(pd)$ and $H_2=h(2pd)$, where
+$h(t)=\log(1+e^{-t})+t/(1+e^t)$ decreases for $t\ge0$.
+
+The same example illustrates why the global comparison can nevertheless
+work. Its two normalized power laws are
+\[
+ \nu_{1/2}=\frac{(196,169,121,49)}{535},\qquad
+ \nu_1=\frac{(28,27,23,7)}{85}.
+\]
+Their capped-mean differences are all strictly positive:
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$k$&2&3&4\\\midrule
+$\E_{\nu_1}\min(R,k)-\E_{\nu_{1/2}}\min(R,k)$
+ &$336/9095$&$656/9095$&$572/9095$\\\bottomrule
+\end{tabular}
+\end{center}
+Ordinary stochastic dominance fails: the probability of rank four
+decreases from $49/535$ to $7/85$. Increasing-concave order permits this
+upper-tail contraction. Also,
+$\exp\{\delta_2(1)-2\delta_2(1/2)\}=617463/656903<1$.
+
+\subsection{Freezing the background does not fix the local inequality}
+
+Take the positive background column $B=(100,1,100)^T$, so
+\[
+ K=\begin{pmatrix}0&100&1\\100&0&100\\1&100&0\end{pmatrix},
+ \qquad x(p)=(1,10^p,10^{2p})^T.
+\]
+For the reciprocal defect of \eqref{eq:static}, common scaling of $x$
+cancels. Setting $c=\cosh(p\log10)$ gives
+\[
+ \delta_K(p)=2\log\frac{200c+2c^2-1}{100+101c}.
+\]
+At $p=1$,
+\[
+ \delta_K=2\log\frac{70667}{40670},\qquad
+ \delta_K'=\frac{119999022}{287402689}\log10<\delta_K.
+\]
+An elementary exact certificate uses
+$\log10<5/2$ and $\log R\ge2(R-1)/(R+1)$:
+\[
+ \delta_K'<\frac{299997555}{287402689}
+ <\frac{119988}{111337}\le\delta_K.
+\]
+The successful theorem must use the coupled cofactor family beyond a
+single fixed-background reciprocal quadratic.
+
+\section{Literature transfer, evidence, and the remaining gap}
+
+Br\"and\'en--Huh's normalized coefficient-power theorem
+\cite[Proposition 3.25]{bh} preserves the Lorentzian property for powers
+in $[0,1]$. This is relevant to the proposed interval, but does not
+compare physical temperature with coefficient powering after a
+permanent contraction. For a permanent-minor entry, the two operations
+are
+\[
+ K_{ij}(p)=\sum_\sigma e^{pE^{ij}_\sigma},\qquad
+ K_{ij}(1)^p=\left(\sum_\sigma e^{E^{ij}_\sigma}\right)^p.
+\]
+Their derivative discrepancy at one is exactly
+\[
+ \left.\partial_p\{K_{ij}(1)^p-K_{ij}(p)\}\right|_{p=1}
+ =K_{ij}(1)H^{ij}.
+\]
+The missing theorem must control the normalization and rank weighting
+of this discrepancy, not just the signature of either matrix.
+
+The October 3, 2026 preprint of Pan--Skandera--Wang
+\cite[Theorems 8.17--8.18]{psw} proves a Bruhat-monotone bijection and
+the balanced complementary-principal-permanent comparison for all TNN
+matrices. It applies to ordered exponential assignment matrices at each
+fixed temperature, but supplies no derivative sign.
+
+The covariance-trace argument in the OpenAI perfect-matching entropy
+manuscript \cite{openai} suggests a separate variational route. A
+companion derivation in the source package proves a finite-maximizer
+reduction by block compactification and an exact elliptic identity for
+$E_{\min}$. Its forcing term has no established sign, and tied minimum
+parameters require a boundary argument. It does not close (TC).
+
+\paragraph{Independent checks.}
+The source package records 560 exact rational permutation-moment checks
+of the covariance coefficients, exact rational and integer certificates
+for the local obstructions, and independent checks of the zero-power
+derivative. A new grouped search tested 7,000 profiles at capacities
+$4$ through $140$, with 261,656 capped-mean tests per comparison family
+and escort exponents between approximately $1.010013$ and $32.565049$.
+No verified counterexample to the proposed escort cone or finite
+increasing-concave comparison was found. The most sensitive apparent
+violations were independently recomputed at 160 digits and had the
+desired signs. These are numerical evidence, not all-dimensional
+proofs.
+
+\paragraph{The precise remaining task.}
+Prove the nonnegative derivative in \eqref{eq:derivative}, or its
+weighted-slope form \eqref{eq:weighted}, for an arbitrary nonnegative
+competitor profile throughout $0<p\le1$. The current proofs cover a
+profile-dependent neighborhood of $p=0$, the full interval for weak
+fixed profiles, and the entire positive-power axis for one higher
+competitor. Pointwise reciprocal growth, arbitrary increasing test
+functions, and powers above one are excluded by exact obstructions.
+The universal Shannon sign and the all-tag half-unit thermal theorem
+are not claimed here.
+
+\begin{thebibliography}{9}
+\bibitem{bh} P. Br\"and\'en and J. Huh,
+\emph{Lorentzian polynomials}, arXiv:1902.03719, version 8,
+17 July 2024. \url{https://arxiv.org/abs/1902.03719}.
+\bibitem{psw} S. Pan, M. Skandera, and J. Wang,
+\emph{Permanental inequalities and unit interval orders},
+arXiv:2610.04809, 3 October 2026.
+\url{https://arxiv.org/abs/2610.04809}.
+\bibitem{openai} OpenAI, \emph{Entropy and Face Dimension of the
+Perfect-Matching Polytope}, manuscript dated 23 September 2026,
+Section 3, ``Entropy and the covariance trace,'' in the
+\texttt{openai/math} collection.
+\url{https://kisonecat.github.io/openai-math/index.html}.
+\bibitem{melbourne} J. Melbourne and G. Palafox-Castillo,
+\emph{A discrete complement of Lyapunov's inequality and its information
+theoretic consequences}, arXiv:2111.06997.
+\url{https://arxiv.org/abs/2111.06997}.
+\end{thebibliography}
+\end{document}

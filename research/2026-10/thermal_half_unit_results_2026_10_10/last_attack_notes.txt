@@ -1,0 +1,93 @@
+LAST ATTACK NOTES: ENTROPY COVARIANCE AND ARBITRARY-MODE SOFTMAX
+
+Status: the deleted-rank log-concavity and C=3 thermal proofs are complete
+in the accompanying .tex files. The discrete statements below remain
+conjectural unless explicitly labelled proved.
+
+1. Minimum-tag entropy covariance (unproved).
+
+For tagged a_i <= all competitors, its rank marginal p_r is decreasing:
+the bijection that swaps the tagged item at rank r+1 with the item at
+rank r multiplies the Gibbs weight by exp(a_j-a_i) >= 1.
+The new permanent lemma additionally proves that p is log-concave.
+
+If H_r is conditional assignment entropy, then exactly
+
+  d_i = E_p R + Cov_p(R,log p_R) - Cov_p(R,H_R).
+
+Thus Cov_p(R,H_R) <= 0 would combine with the independently proved
+decreasing-log-concave softmax half lemma to give the thermal half-unit
+bound for a minimum-parameter tag. Direct cofactor/entropy numerical
+optimization in C=3,...,7 with tagged log 0 and all competitors in [0,6]
+found no positive covariance beyond roundoff. The optimized values
+approached zero at tied competitors. This is evidence, not a proof.
+
+Endpoint entropy identity H_1=H_C is exact. Full discrete convexity of
+H_r is false (root found an explicit C=4 profile); it must not be used.
+
+2. A possible arbitrary-mode softmax reduction (unproved).
+
+For positive log-concave weights q on {1,...,C}, let
+
+  S(q) = E_q R + Cov_q(R,log q_R),
+
+where expectations use normalized weights. Let k be a mode, and define
+q*_r=q_k for r<k and q*_r=q_r for r>=k. Then q* is decreasing and
+log-concave. The conjectural global comparison is
+
+  S(q) >= S(q*).
+
+If valid, it immediately extends the decreasing-log-concave half lemma
+to arbitrary log-concave weights. No reversal appeared in 50,000 random
+concave-log profiles, nor in targeted fixed-interior-mode optimizations
+through length 20. These tests do not prove the comparison.
+
+A warning: the natural path b_r(alpha)=alpha*b_r for r<k and b_r(alpha)
+=b_r for r>=k, with b_k=0, is NOT monotone for S. A negative derivative
+occurs at alpha approximately 0.70481814 for the concave log profile
+
+ (-5.05219390,-2.54597962,-0.066189299,-0.00511153989,0,
+  -0.0331240978,-0.509804958,-1.27454914,-2.40378141,
+  -4.28193997,-6.98557811,-9.89011341,-14.7640657,-19.8761600).
+
+The derivative dS/dalpha is approximately -0.00422. Thus a local
+derivative proof along that path would be invalid even if the global
+comparison is true.
+
+3. Continuous analogue (proved under usual differentiability and
+integrability assumptions).
+
+Let V be convex on [0,infinity), and X_beta have density proportional
+to exp(-beta V(x)). Then Y_beta=beta X_beta is stochastically increasing
+in beta. Indeed its density is
+
+  f_beta(y)=exp[-beta V(y/beta)]/(beta Z(beta)).
+
+Its logarithmic beta derivative, up to a constant in y, is
+
+  -V(x)+x V'(x), where x=y/beta.
+
+This is increasing in x because its derivative is x V''(x)>=0. Hence
+the derivative of E phi(Y_beta) is nonnegative for every increasing
+phi for which differentiation is justified. In particular,
+
+  E X + Cov(X,log f(X)) >= 0.
+
+The discrete S(q)>=1/2 conjecture resembles a half-cell correction of
+this fact. There is no literal moving-lattice stochastic-order proof:
+for a decreasing geometric sequence, the CDF of beta(R-1/2) increases
+smoothly between lattice-crossing thresholds and has downward jumps
+at those thresholds. The continuous argument therefore does not
+automatically transfer to the discrete setting.
+
+4. Varentropy caution.
+
+The monotone hypothesis in Var(log q_R)<1 cannot simply be dropped.
+For the two-sided geometric weights q_k proportional to exp(-2|k|),
+
+ Var(log q_R)
+ =8 exp(-2)(1+exp(-4))/(1-exp(-4))^2
+ =1.14403600258... > 1.
+
+An arbitrary tagged rank marginal can have an interior mode, so it
+requires an additional argument beyond the monotone varentropy theorem.

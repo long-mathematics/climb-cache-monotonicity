@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\sech}{\operatorname{sech}}
+\begin{document}
+\title{An elementary thermal half-unit bound for three ranks}
+\author{Working proof for independent audit}
+\date{}
+\maketitle
+
+Let $a=(a_1,a_2,a_3)\in\mathbb R^3$. On the six permutations $R$ of
+$(1,2,3)$, put
+\[
+ Z(a)=\sum_R e^{a\cdot R},\qquad
+ \mathbb P_a(R)=Z(a)^{-1}e^{a\cdot R},\qquad
+ g(a)=\E_a(a\cdot R).
+\]
+Direct differentiation gives
+\[
+ d_i(a):=\partial_{a_i}g(a)
+ =\E_aR_i+\Cov_a(R_i,a\cdot R).
+\]
+
+\begin{theorem}
+For every $a\in\mathbb R^3$ and $i\in\{1,2,3\}$,
+\[
+ d_i(a)\ge 1-\frac{3}{e^2}-\frac{\log2}{8}
+ =0.5073507\ldots>\frac12.
+\]
+The proof is uniform over all profiles, including tied coordinates.
+\end{theorem}
+
+\begin{lemma}[A three-state softmax bound]
+For real $m,\ell$, let $U(m,\ell)$ be the mean of the three numbers
+$m,-m,\ell$ under weights proportional to their exponentials. Then
+\[
+ |\partial_m U(m,\ell)|\le 1+3e^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+Write the logits as $b_+=m,b_-=-m,b_0=\ell$ and their probabilities as
+$p_j=e^{b_j}/\sum_k e^{b_k}$. Let
+$H=-\sum_jp_j\log p_j\ge0$. The coefficients
+\[
+ c_j=p_j(1+b_j-U)=p_j(1+\log p_j+H)
+\]
+satisfy $\sum_jc_j=1$ and
+\[
+ c_j\ge p_j(1+\log p_j)\ge-e^{-2};
+\]
+the last bound follows by minimizing $p(1+\log p)$ over $p>0$.
+Since the velocities of the logits with respect to $m$ are $1,-1,0$,
+\[
+ \partial_mU=c_+-c_-=1-c_0-2c_-\le1+3e^{-2}.
+\]
+Interchanging $+$ and $-$ gives the lower bound.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+By symmetry it suffices to treat $i=1$. Introduce relative coordinates
+\[
+ a_2=a_1+m+h,\qquad a_3=a_1+m-h.
+\]
+The centered rank set is $(-1,0,1)$, so
+\[
+ Z(a)=2e^{2(a_1+a_2+a_3)}
+ \bigl(\cosh(a_1-a_2)+\cosh(a_1-a_3)+\cosh(a_2-a_3)\bigr).
+\]
+Consequently
+\[
+ g(a)=2(a_1+a_2+a_3)+q(m,h),
+\]
+where
+\[
+ q(m,h)=
+ \frac{2m\sinh m\cosh h+2h\cosh m\sinh h+2h\sinh2h}
+ {2\cosh m\cosh h+\cosh2h}.
+\]
+When $a_1$ varies with $a_2,a_3$ fixed, $\partial_{a_1}m=-1$ and
+$\partial_{a_1}h=0$. Thus
+\[
+ d_1(a)=2-\partial_mq(m,h).
+\]
+
+Put
+\[
+ k(h)=\frac{\cosh2h}{2\cosh h}>0,\qquad
+ \ell(h)=\log(2k(h)),\qquad \alpha(h)=h\tanh h.
+\]
+A direct rearrangement of the preceding expression for $q$ gives
+\[
+ q(m,h)=\alpha(h)+
+ \frac{m\sinh m+h k'(h)}{\cosh m+k(h)}.
+\]
+Define
+\[
+ f(z)=z\tanh z-\log\cosh z,
+ \qquad \varepsilon(h)=f(2h)-f(h).
+\]
+Since
+\[
+ \frac{hk'(h)}{k(h)}-\ell(h)
+ =2h\tanh2h-h\tanh h-\log\cosh2h+\log\cosh h
+ =\varepsilon(h),
+\]
+we obtain the exact decomposition
+\[
+ q(m,h)=\alpha(h)+U(m,\ell(h))+
+ \frac{k(h)\varepsilon(h)}{\cosh m+k(h)}.
+\]
+Indeed the softmax partition for the logits $m,-m,\ell$ is
+$2(\cosh m+k)$, and its mean is
+\[
+ U(m,\ell)=\frac{m\sinh m+k\ell}{\cosh m+k}.
+\]
+Differentiating only in $m$ therefore yields
+\[
+ \partial_mq(m,h)=\partial_mU(m,\ell(h))-
+ \frac{k(h)\varepsilon(h)\sinh m}{(\cosh m+k(h))^2}.
+\]
+
+It remains to bound this explicit correction. The function $f$ is even
+and $f'(z)=z\sech^2z$ for $z\ge0$, so
+\[
+ 0\le\varepsilon(h)=\int_{|h|}^{2|h|}z\sech^2z\,dz
+ \le\frac12\log2.
+\]
+For $h=0$ the integral and the correction vanish. For $h\ne0$, the
+inequality follows from
+\[
+ \cosh z\ge1+\frac{z^2}{2}\ge\sqrt2\,z,
+ \qquad z^2\sech^2z\le\frac12,
+\]
+and integration against $dz/z$ over the displayed interval. Also
+\[
+ \frac{k|\sinh m|}{(\cosh m+k)^2}
+ \le\frac{k\cosh m}{(\cosh m+k)^2}\le\frac14.
+\]
+The lemma now gives
+\[
+ |\partial_mq(m,h)|
+ \le1+\frac{3}{e^2}+\frac{\log2}{8}
+ <\frac32.
+\]
+For an entirely rational check of the strict final comparison, the
+elementary Taylor bounds $e^2>22/3$ and $\log2<7/10$ give
+$3/e^2+(\log2)/8<9/22+7/80=437/880<1/2$.
+Substituting into $d_1=2-\partial_mq$ proves the asserted bound.
+\end{proof}
+
+\paragraph{Scope.}
+This is a complete analytic proof for three ranks. It does not assert
+the proposed universal bound for arbitrary rank count. The constants
+are deliberately elementary and are not asserted to be sharp.
+\end{document}

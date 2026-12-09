@@ -1,0 +1,203 @@
+\section{Independent temperature-sensitive diagnostics}
+
+Let $Z_r(\beta)$ be the deleted-rank cofactor for a minimum tag,
+$q_r(\beta)=Z_r(\beta)/\sum_s Z_s(\beta)$, and
+$H_r(\beta)=(1-\beta\partial_\beta)\log Z_r(\beta)$.
+All numerical observations below are explicitly distinguished from theorems.
+
+\subsection{An exact obstruction to a pointwise reciprocal strengthening}
+
+Write $D_r(\beta)=2\log Z_r(\beta)-\log Z_{r-1}(\beta)-\log Z_{r+1}(\beta)$.
+Reciprocal-column log-concavity gives $D_r(\beta)\ge0$, but the proposed
+temperature strengthening $D_r(\alpha\beta)\ge\alpha D_r(\beta)$ is false.
+Take $C=4$ and competitors $(0,0,\log2)$.  Ignoring a common factor $2!$,
+\[
+ (Z_1(1),Z_2(1),Z_3(1),Z_4(1))=(28,26,22,14),
+\qquad
+ (Z_1(2),Z_2(2),Z_3(2),Z_4(2))=(336,324,276,84).
+\]
+Consequently
+\[
+ \exp\{D_2(2)-2D_2(1)\}
+ =\frac{617463}{656903}<1.
+\]
+The infinitesimal statement also fails at $\beta=1$:
+\[
+ (1-\beta\partial_\beta)D_2\big|_{\beta=1}
+ =2H_2-H_1-H_3
+ =\log\frac{169}{77}-\frac{1132}{1001}\log2>0.
+\]
+The last sign is equivalently the exact integer comparison
+$169^{1001}>77^{1001}2^{1132}$, verified by integer arithmetic.
+Thus $D_2(\beta)/\beta$ locally decreases there.
+
+\subsection{A plausible aggregate temperature cone}
+
+For $\gamma\ge1$ let $q_r^{[\gamma]}(\beta)$ be proportional to
+$Z_r(\beta)^\gamma$.  A stronger, currently unproved universal target is
+\begin{equation}\label{eq:escort-icv-covariance}
+ \operatorname{Cov}_{q^{[\gamma]}(\beta)}
+       (\min(R,k),H_R(\beta))\le0
+ \quad (2\le k\le C,\ \gamma\ge1).
+\end{equation}
+Its $k=C,\gamma=1$ case is $E_{\min}$.  It is equivalent to the same
+inequality for every increasing concave function of the rank.
+
+This target implies a finite temperature comparison, not just an
+infinitesimal sign.  Given $\alpha\ge1$ and base temperature $\beta>0$,
+interpolate
+\[
+ p_r(t)=\frac{Z_r(t\beta)^{\alpha/t}}
+              {\sum_s Z_s(t\beta)^{\alpha/t}},\qquad 1\le t\le\alpha.
+\]
+For any $f$,
+\[
+ \frac{d}{dt}\mathbb E_{p(t)}f(R)
+ =-\frac{\alpha}{t^2}
+       \operatorname{Cov}_{p(t)}(f(R),H_R(t\beta)).
+\]
+Here $p(1)$ is the $\alpha$-escort of $q(\beta)$, while
+$p(\alpha)=q(\alpha\beta)$, and $\alpha/t\ge1$.  Therefore
+\eqref{eq:escort-icv-covariance} would imply that the full-temperature law
+$q(\alpha\beta)$ dominates the escort of $q(\beta)$ in increasing-concave
+order.  In particular it implies the previously proposed escort-mean
+comparison.
+
+\subsection{The escort exponent one is asymptotically sharp}
+
+Put $n=C-1$, $\mu=n^{-1}\sum_j b_j$, and
+$B_\ell=\sum_j(b_j-\mu)^\ell$.  The same finite-sum expansion used for
+$E_{\min}$ gives, for fixed $\gamma>0$,
+\[
+ \operatorname{Cov}_{q^{[\gamma]}(\beta)}(R,H_R(\beta))
+ =-\frac{C(C+1)}{360}
+   \left[\gamma(C+2)\mu B_2+(C+1)B_3\right]\beta^3+O(\beta^5).
+\]
+The odd remainder follows from rank reflection under $\beta\mapsto-\beta$.
+For $\gamma\ge1$ and nonconstant nonnegative competitors, the bracket is
+strictly positive, since its $\gamma=1$ value equals
+\[
+ \mu B_2+(C+1)\sum_j b_j(b_j-\mu)^2>0.
+\]
+For a truncated rank $2\le k\le C-1$, the leading term is even stronger:
+\[
+ \operatorname{Cov}_{q^{[\gamma]}(\beta)}(\min(R,k),H_R(\beta))
+ =-\frac{B_2\,k(k-1)(C-k)(C+1-k)}{24(C-1)(C-2)}\beta^2
+  +O(\beta^3).
+\]
+Indeed the rank-dependent quadratic entropy term is
+$C B_2\beta^2(R-(C+1)/2)^2/[2(C-1)(C-2)]$, and under the uniform rank law
+\[
+ \operatorname{Cov}_0\left(\min(R,k),(R-(C+1)/2)^2\right)
+ =-\frac{k(k-1)(C-k)(C+1-k)}{12C}.
+\]
+
+No fixed exponent $\gamma<1$ can satisfy the all-capacity covariance
+target.  Take competitors $(0,1,\ldots,1)$, with $n-1$ ones.  The cubic
+bracket becomes
+\[
+ \frac{n-1}{n^2}
+ \left[\gamma(n^2+2n-3)-(n^2-4)\right],
+\]
+which is negative once $n$ is sufficiently large.  Thus the covariance
+is positive for sufficiently small positive temperature.  This proves
+that the exponent threshold $\gamma\ge1$ in the proposed universal cone
+cannot be lowered by a capacity-independent amount.
+
+\subsection{An all-temperature theorem for one higher competitor}
+
+The existing proof for competitors $(u,\ldots,u,u+d)$, $u\ge0$, $d>0$,
+has a useful stronger consequence: \eqref{eq:escort-icv-covariance} holds
+for every $\gamma>0$, and the finite increasing-concave comparison holds
+for every $\alpha\ge1$.
+
+To see this, recall the established entropy-shape statement in this
+family.  The deficits $d_r=H_1-H_r$ are nonnegative, vanish at both
+endpoints, and each nonempty positive superlevel set is an interval
+$[a,b]$ with $a+b\ge C+1$.  The previous mean-rank interval lemma extends
+to every increasing concave $f$: for any decreasing positive rank law
+$w$,
+\[
+ \mathbb E_w[f(R)\mid a\le R\le b]\ge\mathbb E_w f(R).
+\]
+Here is a direct proof.  Put $M=(C+1)/2$.  The conditional average of $f$
+on a symmetric pair $M-x,M+x$ has the form
+\[
+ A(x)-\rho(x)\delta(x),\qquad
+ A(x)=\frac{f(M-x)+f(M+x)}2,\quad
+ \delta(x)=\frac{f(M+x)-f(M-x)}2,
+\]
+where $\rho(x)=[w_{M-x}-w_{M+x}]/[w_{M-x}+w_{M+x}]$.
+Concavity makes $A$ nonincreasing, monotonicity makes $\delta$ nonnegative
+and nondecreasing, and decreasing $w$ makes $\rho$ nonnegative and
+nondecreasing.  Thus removing outer symmetric pairs increases the
+average.  If $a\le M$, first retain the symmetric interval
+$[a,C+1-a]$ and then add the right-hand ranks through $b$; both operations
+increase the average.  If $a>M$, Jensen's inequality and
+$\mathbb E_wR\le M$ give the result immediately.
+
+Layer cake now gives
+$\operatorname{Cov}_w(f(R),d_R)\ge0$, hence
+$\operatorname{Cov}_w(f(R),H_R)\le0$, for every decreasing positive $w$.
+Apply this with $w=q^{[\gamma]}(\beta)$ and then with the interpolating
+$p(t)$ above.  The inequalities are strict for a nonconstant increasing
+concave $f$, positive temperature, and $\alpha>1$ in the finite comparison.
+
+\subsection{Numerical evidence, not proof}
+
+The independent diagnostic scripts tested 7,000 grouped competitor
+profiles, every truncation $2\le k\le C$, and random escort powers at
+least one.  No verified counterexample was found to either the
+instantaneous escort-weighted comparison or the finite temperature
+comparison.  The largest apparent wrong signs were independently
+checked at 160 decimal digits and had the desired signs.  In particular,
+one apparent $+1.34\cdot10^{-20}$ covariance was actually
+$-5.5465\cdot10^{-40}$, and the worst apparent finite reversal was
+actually $+1.930204579\cdot10^{-16}$.
+
+A separate differential-evolution search used 83,108 exact finite-sum
+DP evaluations over 23 configurations of $3$ through $12$ competitors,
+opening a single adjacent rank gap by an amount between zero and one.
+The energy/suffix-sum covariance controlling entropy decrease remained
+positive; the smallest value found was $7.81\cdot10^{-9}$.
+This supports, but does not prove, entropy decrease along that special
+rank-gap path and endpoint entropy maximality.
+
+\subsection{Common-shift coefficient tests}
+
+At a fixed minimum-zero competitor shape put $z_r=Z_r(1)$ and
+$d_r=H_1-H_r$.  A common competitor shift $u\ge0$ changes the tag law to
+$q_r(u)\propto z_r x^r$, $x=e^{-u}\in(0,1]$, without changing $d$.
+The cleared numerator of $\operatorname{Cov}(R,d_R)$ is
+\[
+ P(x)=\sum_{k=3}^{2C-1}c_kx^k,
+ \qquad c_k=\sum_{\substack{r<s\\r+s=k}}
+ (s-r)z_rz_s(d_s-d_r).
+\]
+The coefficients need not have one sign change.  Already $C=5$ with
+competitors $(0,\log8,\log8,\log64)$, and normalized $z=q$, gives
+\[
+ (c_3,\ldots,c_9)\approx
+ (0.0672900,\ 0.00578577,\ -0.00248858,\ 0,
+ 0.0000388840,\ -0.00000141254,\ -0.000000256691).
+\]
+Reflection gives $c_6=0$ and $c_7=-c_5/64$ exactly.  Direct enumeration
+of the twelve distinct competitor words, with integer weights and
+80-digit outward interval arithmetic, verifies every displayed nonzero
+sign.  All coefficient prefix sums are nevertheless strictly positive
+in this example.
+
+The weaker conjecture $S_k:=\sum_{j=3}^k c_j\ge0$ survived a quick
+1,501-profile search (including the known multivalley profile and
+random minimum-zero profiles with two through five groups).  The same
+check included replacing $z$ by a positive power $z^\gamma$ with
+$\gamma\ge1$.  Prefix positivity would imply the desired sign for all
+common shifts, by the exact Abel identity
+\[
+ P(x)=(1-x)\sum_{k=3}^{2C-2}S_k x^k+S_{2C-1}x^{2C-1}\ge0,
+ \qquad 0<x\le1.
+\]
+It also implies positivity of every coefficient of
+$(1+y)^{2C-4}[P(x)/x^3]_{x=1/(1+y)}$, since the binomial weights in each
+coefficient decrease with the original degree.  Neither prefix
+positivity nor this Bernstein-coefficient alternative is proved here.

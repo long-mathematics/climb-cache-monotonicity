@@ -1,0 +1,726 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,51,77}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}\fancyhead[L]{\small CLIMB: the minimum-tag entropy inequality}
+\fancyhead[R]{\small 11 October 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\cE}{\mathcal E}
+\title{\vspace{-1em}\textcolor{ink}{The minimum-tag entropy inequality}\\[0.4em]
+ \large Reciprocal-column structure, rigorous temperature regions,\\
+ and the remaining universal comparison}
+\author{Research note and independent computational audit}
+\date{11 October 2026}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+The universal Shannon conditional-entropy covariance sign for a minimum
+tag remains open. This note proves strict negativity near infinite
+temperature and near zero temperature along every fixed nonconstant
+minimum-tag competitor profile, in every capacity. It also proves local
+stability around every positive equal-competitor profile, gives an
+explicit low-temperature region for a unique minimum, and proves the
+full sign at every temperature when one competitor is higher than all
+the equal remaining competitors. A cofactor-power mean inequality
+is isolated as a possible global bridge. Two exact obstructions delimit
+that bridge: nonconsecutive ranks can reverse the Shannon sign, and
+every fixed R\'enyi order greater than one reverses the analogous sign
+in sufficiently large capacity. Numerical searches and finite exact
+certificates are separated from the all-dimensional proofs.
+\end{abstract}
+
+\section{The target and the thermal implication}
+
+Let $R=(R_0,\ldots,R_n)$ be a permutation of $1,\ldots,C$, where
+$C=n+1$ and item $0$ is the tag. Shift all parameters so that the tag
+has parameter zero. For a minimum tag the competitors satisfy
+$b_1,\ldots,b_n\ge0$. At inverse temperature $\beta$ the law is
+\[
+ P_\beta(R)=\frac{\exp(\beta\sum_{j=1}^n b_jR_j)}{Z(\beta)}.
+\]
+Define the deleted-rank permanents, marginal probabilities, and
+conditional entropies by
+\begin{align}
+ Z_r(\beta)&=\per\bigl(e^{\beta b_j s}\bigr)_{
+ j\in[n],\,s\in[C]\setminus\{r\}},&
+ q_r(\beta)&=\frac{Z_r(\beta)}{\sum_sZ_s(\beta)},\\
+ H_r(\beta)&=\log Z_r(\beta)-\beta\,\partial_\beta\log Z_r(\beta).
+ \label{eq:H}
+\end{align}
+All entropies use natural logarithms and labeled assignments. Our target is
+\[
+ \boxed{\quad
+ (E_{\min})\qquad
+ \cE_b(\beta):=\Cov_{q(\beta)}(R_0,H_{R_0}(\beta))\le0
+ \quad(b\ge0,\ \beta>0).
+ \quad}
+\]
+The choice of consecutive ranks is part of the statement.
+
+For general parameters $a$, put $L_a=\sum_i a_iR_i$ and
+$g(a)=\E_aL_a$. The exact entropy decomposition is
+\begin{equation}
+ \partial_{a_i}g
+ =\E R_i+\Cov(R_i,\log q_{R_i})-\Cov(R_i,H_{R_i}).
+ \label{eq:thermal}
+\end{equation}
+The minus sign before conditional entropy is essential. The established
+marginal argument, using decreasing log-concavity and the monotone
+varentropy bound of Melbourne and Palafox-Castillo \cite{melbourne},
+gives, with $m=\E R_i$,
+\[
+ m+\Cov(R_i,\log q_{R_i})
+ \ge m-\sqrt{m(m-1)}>\frac12.
+\]
+Consequently a proof of $E_{\min}$ yields the sharp half-unit thermal
+bound for minimum tags. Extending this conclusion to every tag is a
+separate step; no ordering of the thermal gradient is assumed here.
+
+\paragraph{Current rigorous status.}
+For every fixed nonconstant $b\ge0$, $\cE_b(\beta)<0$ for all sufficiently
+small positive $\beta$ and all sufficiently large $\beta$. If the
+competitors are all equal, $H_r=\log(n!)$ for every $r$ and
+$\cE_b\equiv0$. Thus a counterexample along a fixed nonconstant ray,
+if one exists, must occur at intermediate temperature. The thresholds
+are not asserted to be uniform over profiles.
+
+\section{What reciprocal columns prove}
+
+\begin{lemma}[Reciprocal-column permanent inequality]
+For a nonnegative $n\times(n-2)$ matrix $B$ and a positive vector $x$,
+\[
+ \per(B,x,x^{-1})^2
+ \ge \per(B,x,\one)\per(B,\one,x^{-1}).
+ \label{eq:reciprocal}
+\]
+\end{lemma}
+\begin{proof}
+First let $B$ be positive. Write $\per(B,u,v)=u^TKv$, where
+$K_{ii}=0$ and $K_{ij}$ is the permanent obtained by deleting rows $i,j$
+of $B$. The quadratic signature fact is
+\[
+ \one^TKs=0\ \Longrightarrow\ s^TKs\le0.
+\]
+It follows directly from stability: apply the positive directional
+derivatives corresponding to the columns of $B$ to $\prod_jz_j$.
+The resulting stable quadratic is $\frac12z^TKz$. The polynomial
+$t\mapsto\frac12(s+t\one)^TK(s+t\one)$ is real-rooted, and the displayed
+implication follows from its discriminant. Positive directional
+derivatives preserve stability: for $F(t)=p(z+tb)$, all roots lie in
+the lower half-plane, so $F'(0)/F(0)$ has negative imaginary part.
+This is the elementary stability mechanism underlying the argument;
+see also \cite{bbl}.
+
+Rescale $x\mapsto tx$, $x^{-1}\mapsto t^{-1}x^{-1}$ so that
+$x^TK\one=\one^TKx^{-1}=M$. Set
+$c=(x+x^{-1})/2\ge\one$ and $s=(x-x^{-1})/2$. Then
+\[
+ x^TKx^{-1}=c^TKc-s^TKs\ge c^TKc\ge\one^TKc=M.
+\]
+Squaring proves the claim; approximation handles nonnegative $B$.
+\end{proof}
+
+Row-scaling the three rank columns $r-1,r,r+1$ makes them
+$x^{-1},\one,x$. Therefore
+\[
+ Z_r(\beta)^2\ge Z_{r-1}(\beta)Z_{r+1}(\beta).
+\]
+Every interior inequality is strict unless the competitors are all
+equal. Thus the tagged rank is log-concave in every capacity. For a
+minimum tag it is decreasing: exchanging the tag at $r$ with the item
+at $r+1$ multiplies the weight by $e^{-\beta b_j}\le1$.
+
+The entropy derivative in \eqref{eq:H} is not controlled by
+log-concavity alone. In particular, differentiating a valid permanent
+inequality does not preserve its sign without additional information.
+
+\section{A global cofactor-power comparison}
+
+Fix $b\ge0$ at inverse temperature one and, for $\alpha>0$, define
+\[
+ m_{\rm full}(\alpha)=
+ \frac{\sum_r rZ_r(\alpha)}{\sum_r Z_r(\alpha)},\qquad
+ m_{\rm escort}(\alpha)=
+ \frac{\sum_r rZ_r(1)^\alpha}{\sum_r Z_r(1)^\alpha}.
+\]
+The second expression is the mean after raising the tagged-rank
+probabilities to the power $\alpha$ and renormalizing. Both means
+agree at $\alpha=1$, and differentiation gives the exact identity
+\begin{equation}
+ m_{\rm full}'(1)-m_{\rm escort}'(1)
+ =-\Cov_q(R,H_R).
+ \label{eq:escortder}
+\end{equation}
+Hence the global comparison
+\begin{equation}
+ \boxed{\quad m_{\rm full}(\alpha)\ge m_{\rm escort}(\alpha)
+ \qquad(\alpha\ge1)\quad}
+ \label{eq:escortconj}
+\end{equation}
+would imply $E_{\min}$. It is a conjectural strengthening, not a theorem
+of this note. The relevant weights change with $\alpha$; replacing them
+by the original $q$ gives false R\'enyi statements (Section~\ref{sec:renyi}).
+
+For $\alpha=2$, let $x_j=e^{b_j}\ge1$ and abbreviate $Z_r(x)=
+\per(x_j^s)_{j,\,s\ne r}$. Clearing positive denominators reduces
+\eqref{eq:escortconj} to the polynomial inequality
+\begin{align}
+ F(x)={}&
+ \left(\sum_r rZ_r(x^2)\right)\left(\sum_s Z_s(x)^2\right)
+ -\left(\sum_r Z_r(x^2)\right)\left(\sum_s sZ_s(x)^2\right)
+ \ge0. \label{eq:F}
+\end{align}
+At $C=3$ an exact factorization is
+\[
+ F=2x_1^5x_2^5(x_1-x_2)^2(x_1x_2-1)(x_1x_2+1)
+ (x_1^2+x_1x_2+x_2^2)\ge0.
+\]
+For $C=4,5$, ordered substitutions
+$x_j=\prod_{k\le j}(1+u_k)$, $u_k\ge0$, give exact finite certificates
+with all residual coefficients nonnegative. These certify
+\eqref{eq:escortconj} at $\alpha=2$ in those capacities only.
+They supply neither all capacities nor the derivative at $\alpha=1$.
+
+\section{A strict all-capacity high-temperature theorem}
+
+Set
+\[
+ \mu=\frac1n\sum_jb_j,\qquad
+ c_j=b_j-\mu,\qquad B_k=\sum_jc_j^k.
+\]
+\begin{theorem}\label{thm:high}
+For $C\ge3$ and any fixed real competitor profile,
+\begin{equation}
+ \boxed{\quad
+ \cE_b(\beta)=
+ -\frac{C(C+1)}{360}
+ \bigl[(C+2)\mu B_2+(C+1)B_3\bigr]\beta^3
+ +O(\beta^5).
+ \quad} \label{eq:cubic}
+\end{equation}
+If $b\ge0$ is nonconstant, its cubic coefficient is strictly negative.
+\end{theorem}
+\begin{proof}
+Write $z_r=r-(C+1)/2$ and let $\E_0$ denote uniform averaging over the
+$C$ possible deleted ranks. The uniform conditional mean energy is
+$\mu(C(C+1)/2-r)$, so
+\[
+ q_r(\beta)=C^{-1}(1-\beta\mu z_r)+O(\beta^2).
+\]
+For a rank set $s_1,\ldots,s_n$, center its ranks and let $S_k$ be the
+sum of their $k$th powers. Uniform permutation moments give
+\[
+ \kappa_2=\frac{B_2S_2}{n-1},\qquad
+ \kappa_3=\frac{nB_3S_3}{(n-1)(n-2)}\quad(n\ge3).
+\]
+These follow by expanding the powers and using zero sums; for the
+third moment, the sums over three distinct indices equal $2B_3$ and
+$2S_3$. For $n=2$, the third cumulant and $B_3$ vanish.
+
+Put $S=C(C^2-1)/12$. Deleting rank $r$ gives
+\[
+ S_{2,r}=S-\frac{C}{n}z_r^2,\qquad
+ S_{3,r}=\frac{3S}{n}z_r-\frac{C(C+1)}{n^2}z_r^3.
+\]
+The entropy expansion is
+\[
+ H_r=\log(n!)+\beta^2A_r+\beta^3D_r+O(\beta^4),
+\quad
+ A_r=-\frac{B_2S_{2,r}}{2(n-1)},\quad
+ D_r=-\frac{nB_3S_{3,r}}{3(n-1)(n-2)}.
+\]
+Set $D_r=0$ for $n=2$. The quadratic covariance vanishes by reflection.
+Including the first-order change of the marginal and of its mean, the
+cubic coefficient is
+\[
+ -\mu\Cov_0(z_R^2,A_R)+\E_0[z_RD_R].
+\]
+Use
+\[
+ \E_0z_R^2=\frac{C^2-1}{12},\qquad
+ \E_0z_R^4=\frac{(C^2-1)(3C^2-7)}{240}.
+\]
+The two contributions are respectively
+$-C(C+1)(C+2)\mu B_2/360$ and
+$-C(C+1)^2B_3/360$, proving the coefficient.
+
+Reflecting all ranks by $R_j\mapsto C+1-R_j$ identifies the negative
+temperature law with the reflected positive-temperature law.
+Conditional entropies reflect too, so $\cE_b(-\beta)=-\cE_b(\beta)$.
+Analyticity upgrades the remainder to $O(\beta^5)$.
+Finally, the decisive identity is
+\begin{equation}
+ (C+2)\mu B_2+(C+1)B_3
+ =\mu B_2+(C+1)\sum_j b_j(b_j-\mu)^2. \label{eq:positive}
+\end{equation}
+For nonconstant $b\ge0$, both $\mu>0$ and $B_2>0$, making this strictly
+positive, regardless of the sign of $B_3$.
+\end{proof}
+
+\section{Stability around every equal-competitor profile}
+
+\begin{theorem}\label{thm:ties}
+Fix $B>0$, $C\ge3$, and centered perturbations $\sum_jv_j=0$. For
+competitors $b_j=B+\varepsilon v_j$ at inverse temperature one, let
+$q^{(B)}_r\propto e^{-Br}$ and $z_r=r-(C+1)/2$. Then
+\[
+ \Cov(R,H_R)=
+ \varepsilon^2\frac{C\sum_jv_j^2}{2n(n-1)}
+ \Cov_{q^{(B)}}(R,z_R^2)+O(\varepsilon^3).
+\]
+The displayed covariance is strictly negative. Thus $E_{\min}$ holds
+throughout a sufficiently small neighborhood of every positive
+equal-competitor profile, with equality for equal competitors.
+\end{theorem}
+\begin{proof}
+Conditional on any deleted rank, the common parameter $B$ changes the
+energy by a constant. The conditional entropy expansion is therefore
+the second-cumulant calculation above with perturbations $v$:
+its nonconstant quadratic term is
+$C(\sum v_j^2)z_r^2/[2n(n-1)]$. The marginal has no first-order change,
+since the conditional uniform perturbation mean is zero.
+
+To prove the sign, write $Y=|z_R|$. Under $q^{(B)}$, the $Y$ weights
+are proportional to $\cosh(BY)$, with a fixed multiplicity adjustment
+at zero. Hence
+\[
+ \frac{d}{dB}\E_{q^{(B)}}z_R^2
+ =\Cov(Y^2,Y\tanh(BY))>0.
+\]
+Both functions increase strictly on the nonnegative support and that
+support has at least two values. Exponential differentiation also gives
+$d_B\E z_R^2=-\Cov(R,z_R^2)$, proving the sign. In the centered
+perturbation space the quadratic form is a negative constant times
+$\sum v_j^2$. A uniform Taylor remainder on its unit sphere gives
+the neighborhood assertion.
+\end{proof}
+
+\section{Low temperature: an explicit bound and a tied-block expansion}
+
+\subsection{A finite-spectrum entropy bound}
+
+\begin{lemma}\label{lem:W}
+For a Gibbs law on $N\ge2$ states with nonnegative losses $\ell$ and
+at least one zero-loss state,
+\[
+ \E\ell\le\kappa_N:=W((N-1)/e).
+\]
+The bound is sharp for arbitrary such spectra.
+\end{lemma}
+\begin{proof}
+For any $x\ge0$, $(x-\kappa_N)e^{-x}\le e^{-1-\kappa_N}$.
+Select one ground state and sum this inequality over the other $N-1$
+states:
+\[
+ \sum(\ell-\kappa_N)e^{-\ell}
+ \le-\kappa_N+(N-1)e^{-1-\kappa_N}=0.
+\]
+Divide by the partition sum. Equality occurs for one loss zero and
+the other losses all $1+\kappa_N$.
+\end{proof}
+
+\subsection{Widening a rank gap}
+
+Let the distinct competitor values have multiplicities $m_1,\ldots,m_p$,
+let $\Delta$ be their smallest positive adjacent difference, and put
+$N=n!/\prod_a m_a!$. Collapse equal labels to their parameter words;
+every word has the same label multiplicity, contributing a constant
+entropy.
+
+\begin{proposition}\label{prop:gap}
+If the available ranks have all gaps at least one and
+$\beta\Delta>\kappa_N$, then widening any rank gap strictly decreases
+the conditional assignment entropy.
+\end{proposition}
+\begin{proof}
+The increasing word is the unique ground word. Its energy loss $D$
+relative to any other word is at least $\Delta$, as is seen by
+adjacent inversion corrections. Widen a gap after position $k$ by $t$.
+The loss becomes
+\[
+ D_t(\sigma)=D_0(\sigma)+tA_k(\sigma),\qquad
+ A_k(\sigma)=\sum_{j>k}b_j-\sum_{j>k}b_{\sigma(j)}\ge0,
+\]
+where $b$ in the first sum is sorted. The ground word has $A_k=0$.
+For $\ell=\beta D_t$, Lemma~\ref{lem:W} gives
+$\ell(\sigma)\ge\beta\Delta>\E\ell$ on every nonground word. Thus
+\[
+ \Cov(\ell,A_k)=
+ \sum_{\sigma\ne\mathrm{ground}}
+ P(\sigma)A_k(\sigma)(\ell(\sigma)-\E\ell)>0.
+\]
+Some word has $A_k>0$ because the competitors are nonconstant and the
+cut is nontrivial. Differentiating entropy gives
+$dH/dt=-\beta\Cov(\ell,A_k)<0$.
+\end{proof}
+
+Endpoint omissions leave translated consecutive rank sets, so
+$H_1=H_C$. An interior omission opens precisely one gap from one to two.
+Proposition~\ref{prop:gap} therefore gives $H_r<H_1$ for every interior
+$r$ under its temperature condition.
+
+\begin{corollary}[Unique minimum]\label{cor:unique}
+Suppose $b_{\min}>0$ and the competitors are nonconstant. If
+\[
+ \boxed{\quad
+ \beta\Delta>W((N-1)/e),\qquad
+ \beta b_{\min}\ge\log2,
+ \quad}
+\]
+then $\cE_b(\beta)<0$.
+\end{corollary}
+\begin{proof}
+The tag-swap bijection gives
+$q_{r+1}\le e^{-\beta b_{\min}}q_r$. With
+$t=e^{-\beta b_{\min}}\le1/2$, its survival probabilities satisfy
+$\Pr(R\ge r)\le t^{r-1}$, and hence
+$m=\E R<1/(1-t)\le2$ for finite $C$. Set $d_r=H_1-H_r$.
+The endpoint values vanish and the interior values are positive, so
+\begin{equation}
+ \Cov(R,H_R)=-\sum_{r=2}^{C-1}q_r(r-m)d_r<0.
+ \label{eq:deficit}
+\end{equation}
+\end{proof}
+
+\subsection{Tied minima}
+
+\begin{theorem}\label{thm:lowties}
+Suppose exactly $k\ge2$ of the full $C$ parameters equal the minimum
+zero, including the tag, and at least one parameter is positive.
+Let $d$ be the smallest positive parameter. For some profile-dependent
+$\epsilon>0$,
+\[
+ \boxed{\quad
+ \cE_b(\beta)=
+ -\frac{k-1}{2k}(\beta d+1)e^{-\beta d}
+ +O((1+\beta)e^{-(d+\epsilon)\beta}).
+ \quad}
+\]
+\end{theorem}
+\begin{proof}
+Work with distinct competitor words. Their ground label multiplicity
+is $(k-1)!\prod_a m_a!$, independent of the deleted rank.
+For $r\le k$ the positive competitors have the same ground ranks
+$k+1,\ldots,C$. Let $A(\beta)$ be the partition sum of words in which
+no positive competitor crosses below this block. It is the same for
+every such $r$, and $A(\beta)\to1$.
+
+For $r<k$, the unique cheapest crossing swaps a zero at rank $k$ with
+a value $d$ at rank $k+1$; its loss is $d$. For $r=k$, the physical gap
+between $k-1$ and $k+1$ forces every crossing to have loss at least
+$2d$. Bubble sorting proves these lower bounds and uniqueness.
+All spectra are finite, so, for some positive exponent margin,
+\[
+ Z_r^{\rm loss}=A+e^{-\beta d}
+ +O(e^{-(d+\eta)\beta})\ (r<k),\qquad
+ Z_k^{\rm loss}=A+O(e^{-2\beta d}).
+\]
+Apply $1-\beta\partial_\beta$ to their logarithms. The common
+upper-block entropy cancels, yielding
+\[
+ H_r-H_k=(1+\beta d)e^{-\beta d}
+ +O((1+\beta)e^{-(d+\eta')\beta})\qquad(r<k).
+\]
+The common factor $A$ also cancels from marginal normalization:
+$q_r=1/k+O(e^{-\beta d})$ for $r\le k$,
+$\sum_{r>k}q_r=O(e^{-\beta d})$, and
+$m=(k+1)/2+O(e^{-\beta d})$.
+
+For every deleted rank the ground word is unique. Thus all
+conditional word entropies are $O((1+\beta)e^{-\delta_0\beta})$ for
+some $\delta_0>0$. In the covariance, use $H_k$ as reference. The
+$r>k$ contribution has the extra exponent $\delta_0$; it remains
+negligible even if an upper-block parameter gap is smaller than $d$.
+The leading coefficient is
+\[
+ \frac1k\sum_{r=1}^{k-1}\left(r-\frac{k+1}{2}\right)
+ =-\frac{k-1}{2k}.
+\]
+\end{proof}
+
+Corollary~\ref{cor:unique} and Theorem~\ref{thm:lowties} together prove
+eventual negativity for every nonconstant minimum-tag competitor ray.
+
+\section{A global proof when one competitor is higher}
+
+\begin{lemma}[A decreasing distribution and an interval]\label{lem:interval}
+Let $q$ be a decreasing positive probability mass function on
+$\{1,\ldots,C\}$. If an interval $I=[a,b]$ of integer ranks satisfies
+$a+b\ge C+1$, then $\E[R\mid R\in I]\ge\E R$.
+For strictly decreasing $q$, the inequality is strict whenever $I$ is
+nonempty and proper.
+\end{lemma}
+\begin{proof}
+Put $M=(C+1)/2$. The mean on a symmetric pair $\{M-x,M+x\}$ is
+\[
+ M-x\,\frac{q_{M-x}-q_{M+x}}{q_{M-x}+q_{M+x}}.
+\]
+It decreases as the radius $x$ increases: the left mass increases and
+the right mass decreases. Thus removing outer symmetric pairs raises
+the mean, proving the result for symmetric central intervals.
+If $a\le M$, the given interval is the symmetric interval
+$[a,C+1-a]$ together with ranks farther to its right; adding these
+raises its mean. If $a>M$, every rank in the interval exceeds $M$,
+while a decreasing distribution has mean at most $M$.
+Strictness follows by the same argument.
+\end{proof}
+
+\begin{theorem}\label{thm:onehigh}
+For every $C\ge3$, $u\ge0$, and $d>0$, the tag-zero profile with
+competitors
+\[
+ (u,\ldots,u,u+d)
+\]
+satisfies $\Cov(R,H_R)<0$. This holds at every positive inverse
+temperature, which can be absorbed into $u,d$.
+\end{theorem}
+\begin{proof}
+There is one high competitor. Let
+\[
+ S=\sum_{j=1}^C e^{dj},\qquad
+ p_j=e^{dj}/S,\qquad h_0=-\sum_jp_j\log p_j,\qquad
+ \mu_p=\sum_jjp_j>M=(C+1)/2.
+\]
+The rank marginal is
+$q_r\propto e^{-ur}(S-e^{dr})$, hence strictly decreasing.
+Given omitted rank $r$, the high competitor has the categorical law
+$p$ conditioned to avoid $r$. Apart from the constant label entropy
+$\log((C-2)!)$, its conditional entropy equals
+\[
+ f(p_r)=\frac{h_0+p_r\log p_r}{1-p_r}+\log(1-p_r).
+\]
+Interpolate with $h(x)=f(e^{dx}/S)$ on $[1,C]$. Differentiation gives
+\[
+ h'(x)=g(x)(x-\mu_p),\qquad
+ g(x)=\frac{d^2p(x)}{(1-p(x))^2},
+\]
+where $g$ is positive and strictly increasing. Thus $h$ has one valley.
+Endpoint translation gives $h(1)=h(C)$.
+
+We also need the orientation of that valley. Set
+$F(x)=h(M+x)-h(M-x)$ for $0\le x\le (C-1)/2$. Then
+\[
+ F'(x)=(g(M+x)+g(M-x))
+ \left[
+ x\,\frac{g(M+x)-g(M-x)}{g(M+x)+g(M-x)}
+ -(\mu_p-M)
+ \right].
+\]
+The expression in brackets strictly increases with $x$, because
+$g(M+x)/g(M-x)$ does. Also $F(0)=F((C-1)/2)=0$.
+Hence $F$ first decreases and then increases back to zero, giving
+$F(x)\le0$. Equivalently,
+$H_r\ge H_{C+1-r}$ on the left half.
+
+The deficit $d_r=H_1-H_r$ is nonnegative, is unimodal, vanishes at
+both endpoints, and satisfies $d_r\le d_{C+1-r}$ on the left.
+Every nonempty positive superlevel set $\{r:d_r>t\}$ is therefore
+an interval $[a,b]$ with $a+b\ge C+1$. Lemma~\ref{lem:interval} gives
+\[
+ \Cov(R,\one_{\{d_R>t\}})
+ =\Pr(d_R>t)\bigl(\E[R\mid d_R>t]-\E R\bigr)\ge0.
+\]
+Integrate over $t$. Since a positive range of superlevel sets is
+nonempty and proper, the inequality is strict:
+$\Cov(R,d_R)>0$, or $\Cov(R,H_R)<0$.
+\end{proof}
+
+This includes all nonconstant minimum-tag profiles at $C=3$. In that
+capacity the identity is especially short. If $d=|b_1-b_2|$ and
+$h(t)=\log(1+e^{-t})+t/(1+e^t)$, then
+\[
+ \Cov(R,H_R)=-q_2(q_1-q_3)\,[h(d)-h(2d)]\le0.
+\]
+
+\subsection{A further two-valued comparison}
+
+Entropy decreases when any rank gap widens, at every temperature,
+if the competitors take just two values $u<v$. To see this, let
+$X_j$ indicate the high value at slot $j$. Its fixed-size subset law is
+$P(X)\propto\prod_j e^{\beta(v-u)s_jX_j}$.
+Its off-diagonal covariances $C_{jl}$ are nonpositive. Indeed,
+\[
+ C_{jl}=\frac{w_jw_l}{Z^2}
+ (e_{h-2}e_h-e_{h-1}^2)\le0,
+\]
+where the elementary symmetric polynomials omit $j,l$.
+The needed log-concavity is coefficientwise: the relevant monomial
+coefficients are $\binom{2m}{m}$ and $\binom{2m}{m-1}$.
+Since $\sum X_j$ is fixed,
+\[
+ \Cov\left(\sum_j s_jX_j,\sum_{j>k}X_j\right)
+ =\sum_{j>k,\,l\le k}(s_j-s_l)(-C_{jl})\ge0.
+\]
+Entropy differentiation gives the claim. Thus $H_r\le H_1=H_C$ for
+two-valued competitors, and \eqref{eq:deficit} proves $E_{\min}$ when
+$\E R\le2$. This argument does not cover their entire mean range.
+
+\section{Obstructions that identify the essential structure}
+\label{sec:renyi}
+
+\subsection{Every R\'enyi order greater than one eventually fails}
+
+Let $H_r^{(\alpha)}$ be the ordinary order-$\alpha$ R\'enyi entropy of
+the conditional assignment law, still averaged with the original
+Gibbs rank marginal $q(\beta)$. Its cumulant expansion gives
+\[
+ H_r^{(\alpha)}
+ =\log(n!)-\frac{\alpha}{2}\kappa_{2,r}\beta^2
+ -\frac{\alpha(\alpha+1)}6\kappa_{3,r}\beta^3+O(\beta^4).
+\]
+Repeating Theorem~\ref{thm:high} therefore yields
+\begin{align}
+ \Cov_q(R,H_R^{(\alpha)})
+ =-\frac{\alpha C(C+1)}{360}
+ \left[(C+2)\mu B_2+
+ \frac{\alpha+1}{2}(C+1)B_3\right]\beta^3+O(\beta^5).
+ \label{eq:renyi}
+\end{align}
+Take competitors $(0,1,\ldots,1)$ of length $n=C-1$. The bracket is
+\[
+ \frac{n-1}{n^2}
+ \left(\frac{1-\alpha}{2}n^2+2n+2\alpha-1\right).
+\]
+For every fixed $\alpha>1$ it becomes negative at sufficiently large
+$n$, producing a positive covariance near $\beta=0$.
+In particular, for $C=7$, full parameters
+$(0,0,\beta,\beta,\beta,\beta,\beta)$, and order two,
+\[
+ \Cov_q(R,H_R^{(2)})=\frac7{54}\beta^3+O(\beta^5)>0,
+\]
+whereas Shannon gives
+$\Cov_q(R,H_R)=-91\beta^3/324+O(\beta^5)<0$.
+Thus a uniform R\'enyi strengthening, or a general convex-order
+comparison implying it, cannot prove the desired Shannon theorem.
+This does not refute \eqref{eq:escortconj}, which uses different weights.
+
+\subsection{Nonconsecutive rank values reverse the Shannon sign}
+
+Allow available ranks $(1,2,4)$ and full parameters $(0,0,\log2)$,
+with a zero tag. Direct finite sums give
+\[
+ q=(5/11,\,9/22,\,3/22),
+\]
+\[
+ H=\left(\log5-\tfrac85\log2,\quad
+ 2\log3-\tfrac83\log2,\quad
+ \log3-\tfrac23\log2\right).
+\]
+The mean physical rank is $20/11$, and
+\[
+ \Cov(R,H_R)
+ =\frac3{121}\log\frac{2^8\,3^{18}}{5^{15}}>0.
+\]
+Indeed $2^8\,3^{18}=99\,179\,645\,184>30\,517\,578\,125=5^{15}$.
+This example retains a minimum tag and an exponential assignment
+matrix. It demonstrates why the exact consecutive-rank midpoint
+structure must remain in a universal argument, and why conditioning
+away arbitrary lower-ranked items cannot automatically extend a
+minimum-tag theorem.
+
+\subsection{Individual entropy level sets need not have the favorable sign}
+
+The level-set proof of Theorem~\ref{thm:onehigh} has a genuine scope
+restriction. Take $C=4$ and full parameters
+$(0,0,d,d)$, with $d=\log(11/10)$ and the first zero as tag. Then
+\[
+ q=\frac{(40051,37741,35410,33100)}{146302},
+ \qquad \E R=\frac{354163}{146302}>2.
+\]
+The competitors $(0,d,d)$ are the reflected-parameter version of the
+one-high profile $(d,0,0)$. The strict entropy reflection in that proof,
+together with endpoint maximality, gives
+$H_2<H_3<H_1=H_4$. Choose $h=(H_2+H_3)/2$.
+Then $\{H_R\le h\}=\{R=2\}$ and
+\[
+ \Cov(R,\one_{\{H_R\le h\}})
+ =q_2(2-\E R)
+ =-\frac{2323298219}{21404275204}<0.
+\]
+The desired entropy covariance itself remains negative. Thus the
+universal Shannon proof must allow cancellation across entropy
+levels, as well as across rank pairs.
+
+\section{Audit, numerical evidence, and the next lemma}
+
+\paragraph{Exact and independent checks.}
+The cubic Shannon coefficient was independently derived twice and
+checked by direct permutation moments with rational arithmetic in
+311 cases through $C=5$, including negative $B_3$ profiles. The tied
+low-temperature proof was independently audited, including upper-block
+gaps smaller than $d$. The $\alpha=2$ cofactor-power certificates use
+exact integer polynomial arithmetic, with 1,702 nonzero residual
+coefficients at $C=4$ and 126,430 at $C=5$, all positive. These are
+capacity-specific exact certificates, not numerical extrapolations.
+
+\paragraph{Search coverage.}
+A group-count dynamic program was cross-checked against the separate
+full subset dynamic program on 150 small instances, agreeing within
+$1.8\cdot10^{-15}$. It then tested 12,000 random clustered profiles,
+covering $C=3$ through $70$, and the cofactor-power mean comparison
+over a range of powers above one. A further 40 strongly skewed
+cluster optimizations used 56,273 evaluations, including capacities
+above 300. No sign reversal of $E_{\min}$ was found. Apparent
+near-zero reversals were reevaluated independently at 120--150 digits
+and had the favorable sign. These searches are floating-point
+evidence except where exact or interval arithmetic is explicitly
+identified in the source package.
+
+\paragraph{Auxiliary statements not available for a proof.}
+Conditional entropy need not be convex or single-valley; mirrored
+pairs need not contribute separately with the desired sign; the
+variance-integral representation of entropy has integrands with the
+wrong covariance sign; and generic positive association of
+permutation observables is unavailable. The uniform and specific
+independently generated measures in the Bruhat correlation literature
+\cite{jll} do not justify association for this Gibbs law.
+
+\paragraph{The remaining global target.}
+The reciprocal-column theorem controls the cofactor values at each
+temperature. The missing statement must control their temperature
+response after the rank-weighted summation. Equation
+\eqref{eq:escortder}, or the stronger comparison
+\eqref{eq:escortconj}, is a precise formulation of that missing step.
+The high-temperature identity \eqref{eq:positive} shows the exact
+Shannon cancellation that a universal argument has to preserve.
+The low-temperature theorems eliminate both ends of each fixed ray,
+but no interpolation principle filling the intermediate interval is
+proved here.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{melbourne}
+J. Melbourne and G. Palafox-Castillo,
+\emph{A discrete complement of Lyapunov's inequality and its
+information theoretic consequences}, arXiv:2111.06997.
+\url{https://arxiv.org/abs/2111.06997}.
+
+\bibitem{bbl}
+J. Borcea, P. Br\"and\'en, and T. M. Liggett,
+\emph{Negative dependence and the geometry of polynomials},
+arXiv:0707.2340.
+\url{https://arxiv.org/abs/0707.2340}.
+
+\bibitem{jll}
+J. R. Johnson, I. Leader, and E. Long,
+\emph{Correlation for permutations}, arXiv:1909.03770.
+\url{https://arxiv.org/abs/1909.03770}.
+\end{thebibliography}
+\end{document}

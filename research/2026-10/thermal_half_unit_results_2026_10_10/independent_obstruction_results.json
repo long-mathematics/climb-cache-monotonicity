@@ -1,0 +1,31 @@
+{
+  "item_square_roots": [
+    5,
+    8,
+    8,
+    8,
+    9,
+    12,
+    20
+  ],
+  "item_weights": [
+    25,
+    64,
+    64,
+    64,
+    81,
+    144,
+    400
+  ],
+  "tag": 1,
+  "normalized_Q_numerator": "-2811774980753680070330994040466316942793584575526041708075",
+  "normalized_Q_denominator": "665556342180518098606495122464273505379330087086272889618084",
+  "exact_enclosure": [
+    "-422469865067/100000000000000",
+    "-211234932533/50000000000000"
+  ],
+  "normalized_Q_decimal_for_orientation": -0.004224698650668174,
+  "mean_rank_numerator": "2435739815031332205826423409811205750135136545520222208000000",
+  "mean_rank_denominator": "1579800169298873553536438769316388465155180356962353152000000",
+  "scope": "Counterexample to the auxiliary polynomial lower bound only."
+}

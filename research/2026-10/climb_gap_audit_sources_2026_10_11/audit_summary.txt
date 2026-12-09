@@ -1,0 +1,174 @@
+Independent exact audit of CLIMB gap-polynomial claims
+11 October 2026
+
+1. DEFINITIONS AND SIGNS
+
+Let I_b(p) sum the weights product_r p_phi(r)^b_r over labeled-slot
+injections phi:{1,...,C}->{1,...,N}. Every original b_r is a strictly
+positive integer. Write P_rho=sum_i p_i^rho, F=I_b P_rho, G=I_(b,rho),
+and D=sum_i partial/partial p_i. The radial numerator is
+
+    Q = F D G - G D F.
+
+For m=1,...,N-1, N_m is the I_b-weighted count of selected labels <=m.
+The core numerator is
+
+    A_m = N_m D I_b - I_b D N_m.
+
+Use p_i=x_i+...+x_N. Under this substitution D=partial/partial x_N
+exactly. Positive coefficients refer to this ordered gap basis.
+
+Slots remain labeled when exponents repeat. A distinct original monomial
+has coefficient product_a (multiplicity of exponent a)!, with zeros used
+only for unselected item labels. The implementation deliberately rejects
+zero slot exponents: if those are later introduced, their extra injection
+multiplicities must be handled explicitly.
+
+2. EXACT CORE AND Q CHECKS: DEDUPLICATED ACCOUNTING
+
+File                         Runs  Distinct  Core  Q (distinct)
+large_gap_results.json         54      54      54       0
+small_case_results.json       139     139     130       9
+stress_gap_results.json       221     220     170      50
+
+The stress file repeats Q(N=3,b=(1,2),rho=1) once. The large/small files
+overlap in 12 core cases. The small/stress files overlap in 17 cases
+(15 core and 2 Q). The large/stress files are disjoint; triple overlap is
+empty. Every repeated polynomial has the same exact coefficient hash.
+
+UNION: 384 distinct polynomials = 327 core A_m + 57 Q.
+All coefficients are nonnegative in these cases. There are 5,257,004
+nonzero coefficients across these distinct polynomials. This is a sum of
+coefficients checked in different polynomials, not one polynomial's size.
+The largest individual expanded polynomial has 324,577 monomials.
+
+Scope:
+- Small file: all N=3,4; 1<=C<N; sorted b entries in {1,2,3,4}; every
+  m=1,...,N-1. Also staircase Q cases N=2,...,5, C<=3, rho=1.
+- Large-gap file: N=3,C=2, b=(a,M), a in {1,2,3}; M in
+  {a,4,6,8,12,20,32,48,64}; both m=1,2.
+- Stress file: selected unequal-exponent core profiles for N=4,5,6,
+  C<=4 and exponents up to 32, plus selected Q profiles with request
+  exponent rho up to 32. The script lists every selected profile exactly.
+
+This finite evidence is not a universal proof. We have not reproduced
+Claude's claimed large N computations because the originating scripts and
+logs were not supplied. The exact claims and provenance in claude_notes.txt
+must be distinguished from this independent audit.
+
+3. A PRECISE NOISE STRENGTHENING IS FALSE
+
+We separately proposed the following explicit strengthening. Set t=x_N and
+write F(x,t)=sum_k f_k(x)t^k, G(x,t)=sum_k g_k(x)t^k. Ask whether each
+
+    g_(k+1) f_k - g_k f_(k+1)
+
+has nonnegative coefficients in x_1,...,x_(N-1). This is our precise
+formulation; Claude's unspecified 'noise-token' implementation cannot be
+identified with it from the supplied prose.
+
+The first scan planned 216 systems and stopped after recording 205:
+204 systems passed all adjacent minors; the 205th failed at an intermediate
+minor. It computed 2,114 minors. The first negative was N=5,
+b=(1,8,8), rho=1, k=8, coefficient [x_1^17 x_2^2]=-1584.
+
+A targeted localization then checked N=5,b=(1,M,M),rho=1 for M=2,...,8.
+M=2,3,4,5 passed; M=6,7,8 failed at k=M. This does not assert globally
+minimal N, degree, or exponent pattern.
+
+There is a short exact infinite family. Put N=5, b=(1,M,M), rho=1,
+M>=2, set x_3=x_4=0, and abbreviate x=x_1, y=x_2,
+a=x+y+t, c=y+t. Then the five weights are (a,c,t,t,t). Direct selection
+of the two labels carrying exponent M gives
+
+ I_b = 6[ t a^M c^M + a^M t^M(c+2t) + c^M t^M(a+2t)
+           + t^(2M)(a+c+t) ],
+ F = I_b(a+c+3t),
+ G = 12[ t^2 a^M c^M + a^M t^(M+1)(2c+t)
+          + c^M t^(M+1)(2a+t) + t^(2M)(ac+(a+c)t) ].
+
+Here is the enumeration behind both formulas. Choose the unordered pair
+of labels carrying exponent M; its four types are (a,c), (a,t), (c,t),
+and (t,t), with respectively 1,3,3,3 choices. For I_b, order the M slots
+in 2 ways and multiply by the sum of the three remaining label weights.
+For G, order the M slots and the two exponent-1 slots in 2!*2!=4 ways,
+and multiply by the degree-2 elementary symmetric polynomial of the three
+remaining label weights. This yields the displayed expressions exactly.
+
+Consequently, expanding each t-coefficient near y=0,
+
+ f_M     = 6(M+1)x^(M+1)y + O(y^2),
+ f_(M+1) = 24x^(M+1) + O(y),
+ g_M     = 6M(M-1)x^M y^2 + O(y^3),
+ g_(M+1) = 12(M+2)x^M y + O(y^2).
+
+Explicitly, the first line receives 6M from t a^M c^M times the leading
+x in P_1, and 6 from a^M t^M(c+2t) times that same x. In the second
+line set y=0: the first two I_b terms contribute 6+18=24 at t^(M+1),
+while the other two start at t^(2M)>t^(M+1) for M>=2. In the third line
+only t^2 a^M c^M can contribute: its y^2 coefficient is
+12*binom(M,2)=6M(M-1). In the fourth line the first G term contributes
+12M and the second contributes 24. No other term has sufficiently low
+t degree at the indicated y degree. These also show the asserted lower
+y coefficients vanish, rather than simply failing to be displayed.
+
+Thus
+
+ [x^(2M+1)y^2](g_(M+1)f_M-g_M f_(M+1))
+    = 72(-M^2+5M+2),
+
+which is strictly negative for every integer M>=6. The leading y^2 term
+is already negative, so numerical adjacent-ratio monotonicity also fails
+for sufficiently small positive y/x. This obstruction is stronger than a
+single negative coefficient concealed by positive lower-order terms.
+
+For an explicit numerical exact example, take M=6 and (x,y)=(100,1),
+so p=(101+t,1+t,t,t,t). Direct enumeration gives
+
+ g_6/f_6 = 113581199330/3114395174321,
+ g_7/f_7 = 185678399596/5123493531027,
+ g_7 f_6-g_6 f_7 = -4068423192814382367557285904 < 0.
+
+The adjacent ratios therefore decrease from k=6 to k=7. The statement
+still concerns the explicitly defined coefficient conditioning above;
+it is not a counterexample to radial monotonicity or to A_m positivity.
+
+4. RECTANGLE COVARIANCE ASSOCIATION IS FALSE
+
+For the full permutation law with weight product_r p_sigma(r)^b_r, sort
+b and p in decreasing order, and define Bruhat rectangle heights
+H_(k,m)=#{r<=k:sigma(r)<=m}. The proposed shortcut asserting nonnegative
+covariance of every pair of these heights is false already for N=3.
+
+Take b=(2,1,0), p=(100,10,1). In lexicographic order of permutations,
+the exact weights are 100000,10000,10000,100,100,10. Hence
+
+ Z=120210,
+ E H_(1,1)=11000/12021,
+ E H_(2,2)=23021/12021,
+ Cov(H_(1,1),H_(2,2))=-790000/144504441 < 0.
+
+More generally, put p=(q^-2,q^-1,1). The relative weights are
+1,q,q,q^3,q^3,q^4, with Z_rel=1+2q+2q^3+q^4, and
+
+ Cov(H_(1,1),H_(2,2))=q^2(-1+2q+q^2)/Z_rel^2.
+
+This is negative for 0<q<sqrt(2)-1. In particular, the failure includes
+a cache target H_(C=2,m=2) paired with another rectangle. Any proof using
+the derivative's particular weighted sum of rectangles must retain the
+weighted cancellation; individual rectangle covariances have no universal
+nonnegative sign.
+
+5. REPRODUCIBILITY
+
+All audit code uses only the Python standard library. The primary engine
+forms signed polynomials in the original p variables before the triangular
+gap substitution. Selected small checks independently transform first and
+use D=partial_xN. Every negative witness is checked by a separate exact
+one-coefficient formula. exact_obstruction_verifier.py is standalone and
+also enumerates labeled injections/permutations directly.
+
+See README.txt for commands and audit_accounting.json for exact per-file
+counts, overlaps, coefficient totals, and duplicate-hash checks. The saved
+noise results include only minors evaluated before the first negative in
+each failing system. Absence of a later record is not a passing result.

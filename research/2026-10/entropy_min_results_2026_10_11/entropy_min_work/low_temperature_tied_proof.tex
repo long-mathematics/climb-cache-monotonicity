@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\title{Minimum-tag entropy covariance at low temperature: a tied minimum}
+\date{October 11, 2026}
+\maketitle
+
+\begin{theorem}
+Fix a parameter vector $b$ on $C$ labeled items. Exactly $k\geq2$ of its
+entries equal the minimum, which is translated to zero; the tag is one
+of these $k$ items. Suppose at least one entry is positive, and let
+$d=\min\{b_j:b_j>0\}>0$. Under the permutation law proportional to
+$\exp(t\sum_j b_jR_j)$, let $H_r(t)$ be the conditional entropy of the
+other labeled ranks given tagged rank $r$. There is an $\epsilon>0$
+depending on the fixed vector $b$ such that, as $t\to\infty$,
+\[
+ \operatorname{Cov}_t(R,H_R(t))
+ =-\frac{k-1}{2k}(td+1)e^{-td}
+ +O\!\left((1+t)e^{-(d+\epsilon)t}\right).
+\]
+In particular, the covariance is strictly negative for all sufficiently
+large $t$. Here $k$ includes the tag. If $k=C$, all parameters are equal
+and the covariance is identically zero; that case is excluded from the
+asymptotic formula by the requirement of a positive entry.
+\end{theorem}
+
+\begin{proof}
+Collapse equal-valued competitors into groups. The competitor multiset
+consists of $k-1$ zeros and positive groups with distinct values
+$0<c_1=d<c_2<\cdots<c_\ell$, of multiplicities $m_1,\ldots,m_\ell$.
+A group word specifies which value occupies each available rank. Every
+group word has the same number
+\[
+ L=(k-1)!\prod_{j=1}^{\ell}m_j!
+\]
+of labeled realizations. Consequently, the labeled conditional entropy
+is the group-word entropy plus the constant $\log L$, and this constant
+does not affect its covariance with the tagged rank.
+
+For each omitted rank $r$, the unique maximizing group word has its
+values in nondecreasing rank order. Write $M_r$ for its energy and
+$D_r(w)=M_r-E_r(w)\geq0$ for the loss of a group word $w$. The normalized
+conditional partition sum and its entropy are
+\[
+ Z_r(t)=\sum_w e^{-tD_r(w)},\qquad
+ \widetilde H_r(t)=\log Z_r(t)-t\frac{d}{dt}\log Z_r(t).
+\]
+Every non-ground group word has a strictly positive loss. Since the
+word sets are finite, there is a $\delta_0>0$ such that uniformly in $r$,
+\[
+ Z_r(t)=1+O(e^{-\delta_0t}),\qquad
+ \widetilde H_r(t)=O((1+t)e^{-\delta_0t}).                 \tag{1}
+\]
+
+For $r\leq k$, the ground energy is a common value $M$: all positive
+items occupy the ranks $k+1,\ldots,C$. Separate the words into those in
+which all $k-1$ competitor zeros remain in the available ranks at most
+$k$, and the words that cross this boundary. The first class has a
+partition sum $A(t)$ independent of $r$: its positive group word runs
+over the identical rank set $k+1,\ldots,C$. Thus
+\[
+ Z_r(t)=A(t)+B_r(t),\qquad r\leq k,
+\]
+where $A(t)\to1$ and $B_r$ is the crossing contribution.
+
+For $r<k$, the unique cheapest crossing word swaps the zero at rank $k$
+with a value $d$ at rank $k+1$ in the ground word. Its energy loss is
+$d$. To see uniqueness and minimality, bubble-sort any crossing word
+into its increasing ground word, using adjacent available ranks.
+At least one zero--positive interchange is required. Every such
+interchange increases the energy by at least $d$; equality for total
+loss $d$ permits exactly one interchange of unequal values, at two
+consecutive physical ranks. Starting from the ground word, the only
+possibility is the interchange at ranks $k,k+1$, with value $d$.
+Equal-valued interchanges do not produce a different group word.
+
+For $r=k$, the adjacent available ranks on the two sides of the boundary
+are $k-1$ and $k+1$. Any crossing must undo a zero--positive interchange
+across this physical gap of two, so its loss is at least $2d$.
+It follows, by finiteness of the spectra, that for some $\eta>0$,
+\[
+ B_r(t)=e^{-td}+O(e^{-(d+\eta)t})\quad(r<k),\qquad
+ B_k(t)=O(e^{-2dt}).                                    \tag{2}
+\]
+The corresponding differentiated estimates hold as well, because these
+are finite exponential sums. Likewise $A(t)=1+O(e^{-\eta_A t})$ and
+$A'(t)=O(e^{-\eta_A t})$ for some $\eta_A>0$, unless $A\equiv1$, in
+which case the bounds hold for any positive $\eta_A$.
+
+Let $H_A(t)=\log A(t)-tA'(t)/A(t)$. Expanding
+$\log Z_r-\log A=\log(1+B_r/A)$ and differentiating (2) gives, after
+decreasing a positive exponent margin if necessary,
+\[
+ \widetilde H_r(t)-\widetilde H_k(t)
+ =(td+1)e^{-td}+O((1+t)e^{-(d+\eta_1)t}),\qquad r<k,      \tag{3}
+\]
+for some $\eta_1>0$. The common upper-block entropy $H_A$ has canceled.
+
+If $r>k$, placing the zero-valued tag beyond the lowest block incurs a
+ground-energy loss $M-M_r\geq d$. Consequently
+\[
+ q_r=\frac1k+O(e^{-dt})\ (r\leq k),\qquad
+ \sum_{r>k}q_r=O(e^{-dt}),\qquad
+ \mathbb E R=\frac{k+1}{2}+O(e^{-dt}).                    \tag{4}
+\]
+The common factor $A(t)$ cancels from the first estimate: the numerator
+for every $r\leq k$ is $A(t)+O(e^{-dt})$, while the denominator is
+$kA(t)+O(e^{-dt})$.
+
+Use the entropy at $k$ as a reference in the covariance. By (1) and (4),
+the ranks $r>k$ contribute only
+$O((1+t)e^{-(d+\delta_0)t})$. Insert (3) and (4) for the other ranks:
+\[
+ \operatorname{Cov}(R,H_R)
+ =\frac1k\sum_{r=1}^{k-1}\left(r-\frac{k+1}{2}\right)
+   (td+1)e^{-td}
+ +O((1+t)e^{-(d+\epsilon)t}).
+\]
+Finally,
+\[
+ \frac1k\sum_{r=1}^{k-1}\left(r-\frac{k+1}{2}\right)
+ =-\frac{k-1}{2k}.
+\]
+All error exponents have a positive margin because the profile is fixed,
+the word sets are finite, and every non-ground energy loss is positive.
+\end{proof}
+
+\paragraph{Scope.}
+This is a fixed-profile asymptotic theorem for a minimum block of size
+$k\geq2$. It supplies neither a uniform temperature threshold nor an
+all-temperature inequality. A unique minimum ($k=1$) needs a different
+argument because the displayed leading coefficient then vanishes.
+\end{document}
